@@ -1,4 +1,4 @@
-appId: io.github.echoverse_project.ultrasound        # CHANGE to your own reverse-domain id before the first public release; it cannot change later without losing users' local data
+appId: io.github.echoverse_simulator.ultrasound        # CHANGE to your own reverse-domain id before the first public release; it cannot change later without losing users' local data
 productName: EchoVerse
 directories: { output: release }
 files: [ main.cjs, security.cjs, "app/**", package.json ]

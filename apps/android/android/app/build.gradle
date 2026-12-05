@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "io.github.echoverse_project.ultrasound"
+    namespace "io.github.echoverse_simulator.ultrasound"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.echoverse_project.ultrasound"
+        applicationId "io.github.echoverse_simulator.ultrasound"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

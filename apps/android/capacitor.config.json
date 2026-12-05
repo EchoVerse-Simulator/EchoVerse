@@ -1,5 +1,5 @@
 {
-  "appId": "io.github.echoverse_project.ultrasound",
+  "appId": "io.github.echoverse_simulator.ultrasound",
   "appName": "EchoVerse",
   "webDir": "../app/dist",
   "server": {
