@@ -1,0 +1,3 @@
+{ "name": "@usim/scoring", "version": "0.1.0", "license": "Apache-2.0", "type": "module", "main": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run" },
+  "dependencies": { "@usim/case-schema": "*" } }

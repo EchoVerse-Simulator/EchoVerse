@@ -1,0 +1,30 @@
+{
+  "name": "usim",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Case-first ultrasound education simulator: free, offline Windows and Android apps (educational use only; not a medical device)",
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "apps/app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && npm run test:shells",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "validate:content": "npm run validate --workspace tools/validate-case",
+    "check:dist": "node apps/app/scripts/check-dist.mjs",
+    "test:shells": "vitest run --root apps/desktop && vitest run --root apps/android && vitest run --root scripts",
+    "set-app-id": "node scripts/set-app-id.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "overrides": {
+    "rollup": "4.59.0"
+  }
+}

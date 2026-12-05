@@ -1,0 +1,129 @@
+{
+  "caseId": "demo-001-phantom-renal-long-axis",
+  "version": 6,
+  "title": "DEMO: Long-axis view of a synthetic organ phantom",
+  "specialty": "Demo / software test",
+  "difficulty": "beginner",
+  "fidelity": "synthetic",
+  "fidelityNotes": "Synthetic phantom. Not derived from patient data and not physically realistic ultrasound. Not clinically reviewed.",
+  "learningObjectives": [
+    "Select a suitable probe and preset",
+    "Find a long-axis plane showing both poles and the central complex",
+    "Measure the maximum length with calipers",
+    "Select findings and submit an interpretation"
+  ],
+  "briefing": {
+    "patient": "Synthetic phantom (no patient)",
+    "presentation": "Demo scenario for software testing.",
+    "history": "None. This is not a clinical case.",
+    "vitals": "Not applicable",
+    "clinicalQuestion": "Obtain a long-axis view of the phantom organ and measure its length.",
+    "protocol": "Curvilinear probe, abdominal preset, long-axis plane."
+  },
+  "measurementPrompts": [
+    {
+      "taskId": "m1-length",
+      "instruction": "Measure the maximum long-axis length of the organ."
+    }
+  ],
+  "findingOptions": [
+    {
+      "id": "f-organ-outline-smooth",
+      "label": "Smooth organ outline"
+    },
+    {
+      "id": "f-central-echo-complex",
+      "label": "Central echo complex visible"
+    },
+    {
+      "id": "f-anechoic-lesion",
+      "label": "Anechoic focal lesion"
+    }
+  ],
+  "diagnosisOptions": [
+    {
+      "id": "dx-demo-normal-phantom",
+      "label": "Normal appearance (demo phantom)"
+    },
+    {
+      "id": "dx-demo-cyst-phantom",
+      "label": "Simple cyst (demo only)"
+    }
+  ],
+  "availableProbes": [
+    "curvilinear",
+    "linear"
+  ],
+  "availablePresets": [
+    "abdomen",
+    "superficial"
+  ],
+  "reviewStatus": "draft",
+  "scoring": {
+    "weights": {
+      "acquisition": 15,
+      "interpretation": 20,
+      "measurements": 35,
+      "diagnosis": 30,
+      "reasoning": 0
+    },
+    "penalties": {
+      "hintLevel1": 0.05,
+      "hintLevel2": 0.1,
+      "revealLandmark": 0.15,
+      "revealTargetView": 1,
+      "revealAnswerForDiagnosis": true
+    }
+  },
+  "i18n": {
+    "ar": {
+      "title": "تجريبي: منظر طولي لعضو وهمي (نموذج محاكاة)",
+      "specialty": "تجريبي / اختبار البرنامج",
+      "fidelityNotes": "نموذج وهمي (اصطناعي). ليس مشتقًّا من بيانات مرضى، وليس صورة موجات فوق صوتية واقعية فيزيائيًّا. لم تتم مراجعته سريريًّا.",
+      "learningObjectives": [
+        "اختيار المسبار والإعداد المسبق المناسبين",
+        "إيجاد المستوى الطولي الذي يُظهر القطبين والمركّب الصدوي المركزي",
+        "قياس الطول الأقصى باستخدام الفرجار",
+        "اختيار الموجودات وتقديم التفسير"
+      ],
+      "briefing": {
+        "patient": "نموذج وهمي (لا يوجد مريض)",
+        "presentation": "سيناريو تجريبي لاختبار البرنامج.",
+        "history": "لا يوجد. هذه ليست حالة سريرية.",
+        "vitals": "لا ينطبق",
+        "clinicalQuestion": "احصل على منظر طولي للعضو الوهمي وقِس طوله.",
+        "protocol": "مسبار محدَّب، إعداد البطن المسبق، مستوى طولي."
+      },
+      "measurementPrompts": [
+        {
+          "taskId": "m1-length",
+          "instruction": "قِس الطول الأقصى للعضو في المستوى الطولي."
+        }
+      ],
+      "findingOptions": [
+        {
+          "id": "f-organ-outline-smooth",
+          "label": "حدّ العضو أملس"
+        },
+        {
+          "id": "f-central-echo-complex",
+          "label": "المركّب الصدوي المركزي ظاهر"
+        },
+        {
+          "id": "f-anechoic-lesion",
+          "label": "آفة خالية من الصدى"
+        }
+      ],
+      "diagnosisOptions": [
+        {
+          "id": "dx-demo-normal-phantom",
+          "label": "مظهر طبيعي (النموذج التجريبي)"
+        },
+        {
+          "id": "dx-demo-cyst-phantom",
+          "label": "كيسة بسيطة (للتجربة فقط)"
+        }
+      ]
+    }
+  }
+}

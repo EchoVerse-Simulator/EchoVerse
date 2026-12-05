@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EchoVerse</string>
+    <string name="title_activity_main">EchoVerse</string>
+    <string name="package_name">io.github.echoverse_project.ultrasound</string>
+    <string name="custom_url_scheme">io.github.echoverse_project.ultrasound</string>
+</resources>

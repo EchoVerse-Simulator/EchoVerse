@@ -1,0 +1,197 @@
+{
+  "caseId": "demo-001-phantom-renal-long-axis",
+  "version": 6,
+  "views": [
+    {
+      "id": "long-axis-a",
+      "plane": {
+        "centreMm": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "inPlaneUp": [
+          0,
+          1,
+          0
+        ]
+      },
+      "maxCentreDistMm": 15,
+      "maxNormalAngleDeg": 10,
+      "maxInPlaneRotationDeg": 15,
+      "requiredLandmarks": [
+        "upper-pole",
+        "lower-pole",
+        "central-sinus"
+      ]
+    },
+    {
+      "id": "long-axis-b-angled-window",
+      "plane": {
+        "centreMm": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0.1736,
+          -0.9848
+        ],
+        "inPlaneUp": [
+          0,
+          0.9848,
+          0.1736
+        ]
+      },
+      "maxCentreDistMm": 15,
+      "maxNormalAngleDeg": 10,
+      "maxInPlaneRotationDeg": 15,
+      "requiredLandmarks": [
+        "upper-pole",
+        "lower-pole",
+        "central-sinus"
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "upper-pole",
+      "label": "Upper pole (synthetic marker)"
+    },
+    {
+      "id": "lower-pole",
+      "label": "Lower pole (synthetic marker)"
+    },
+    {
+      "id": "central-sinus",
+      "label": "Central echo complex (synthetic marker)"
+    }
+  ],
+  "measurementTasks": [
+    {
+      "id": "m1-length",
+      "structure": "phantom-organ-long-axis",
+      "method": "distance",
+      "unit": "mm",
+      "reference": {
+        "value": 100
+      },
+      "tolerance": {
+        "fullBand": 5,
+        "zeroBand": 15
+      },
+      "requiresCaliperPlacement": true,
+      "sourceRef": "SYNTHETIC: value is defined by the phantom's construction, not a clinical reference range",
+      "expectedPointsMm": [
+        [
+          -50,
+          60
+        ],
+        [
+          50,
+          60
+        ]
+      ],
+      "pointToleranceMm": 6
+    }
+  ],
+  "expectedFindings": [
+    "f-organ-outline-smooth",
+    "f-central-echo-complex"
+  ],
+  "diagnosis": {
+    "primary": {
+      "id": "dx-demo-normal-phantom",
+      "label": "Normal appearance (demo phantom)",
+      "acceptedSynonyms": [
+        "normal phantom",
+        "no abnormality in the phantom"
+      ]
+    },
+    "differentials": [
+      {
+        "id": "dx-demo-cyst-phantom",
+        "label": "Simple cyst (distractor, demo only)",
+        "acceptedSynonyms": []
+      }
+    ]
+  },
+  "explanation": "PLACEHOLDER TEXT. This synthetic phantom exists to exercise the software. It carries no clinical teaching content and must not be used for clinical education or assessment.",
+  "weights": {
+    "acquisition": 15,
+    "interpretation": 20,
+    "measurements": 35,
+    "diagnosis": 30,
+    "reasoning": 0
+  },
+  "penalties": {
+    "hintLevel1": 0.05,
+    "hintLevel2": 0.1,
+    "revealLandmark": 0.15,
+    "revealTargetView": 1,
+    "revealAnswerForDiagnosis": true
+  },
+  "review": {
+    "author": "software-team (not a clinician)",
+    "reviewers": [],
+    "status": "draft",
+    "approvedAt": null,
+    "nextReviewAt": null,
+    "sources": [],
+    "licence": "CC0-1.0 (synthetic, created for this project)",
+    "deidentified": true
+  },
+  "recommendedProbes": [
+    "curvilinear"
+  ],
+  "recommendedPresets": [
+    "abdomen"
+  ],
+  "hints": {
+    "level1": "Look for an oval organ with a bright outline. Rotate the probe until you can see the whole length of it.",
+    "level2": "The long axis runs from side to side in the image. Both ends of the organ and the bright centre should be visible together.",
+    "landmarks": [
+      {
+        "landmarkId": "upper-pole",
+        "text": "One end of the organ appears at the right side of the image."
+      },
+      {
+        "landmarkId": "lower-pole",
+        "text": "The other end of the organ appears at the left side of the image."
+      },
+      {
+        "landmarkId": "central-sinus",
+        "text": "The bright central echo complex sits in the middle of the organ."
+      }
+    ]
+  },
+  "i18n": {
+    "ar": {
+      "explanation": "نص تجريبي. هذا النموذج الاصطناعي موجود فقط لاختبار البرنامج، ولا يحتوي على محتوى تعليمي سريري، ولا يجوز استخدامه للتعليم أو التقييم السريري.",
+      "hints": {
+        "level1": "ابحث عن عضو بيضوي له حدّ ساطع. أدِر المسبار حتى ترى طوله الكامل.",
+        "level2": "يمتد المحور الطولي من جانب إلى آخر في الصورة. يجب أن يظهر طرفا العضو والمركز الساطع معًا.",
+        "landmarks": [
+          {
+            "landmarkId": "upper-pole",
+            "text": "يظهر أحد طرفي العضو عند الجانب الأيمن من الصورة."
+          },
+          {
+            "landmarkId": "lower-pole",
+            "text": "يظهر الطرف الآخر للعضو عند الجانب الأيسر من الصورة."
+          },
+          {
+            "landmarkId": "central-sinus",
+            "text": "يقع المركّب الصدوي المركزي الساطع في وسط العضو."
+          }
+        ]
+      }
+    }
+  }
+}

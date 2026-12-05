@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.echoverse_project.ultrasound",
+  "appName": "EchoVerse",
+  "webDir": "../app/dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "loggingBehavior": "none"
+}

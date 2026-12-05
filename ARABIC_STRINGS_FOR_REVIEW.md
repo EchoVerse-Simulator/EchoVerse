@@ -1,0 +1,86 @@
+# Arabic strings for review
+
+**Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes and need a final read-through. Second native co-reviewer is planned for high-stakes content.
+
+**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
+
+**Counts:** 38 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` only. Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
+
+**Wording decisions (settled by the reviewer on 2026-12-05):** (1) "profile" is not used: the app has no account and no profile; local settings are called "settings" or "local data", and the words "account" and "user account" are not used in the notice, Privacy screen or Settings (a test enforces this). (2) "saved images" is used, not "captured images": "captured" suggests automatic collection, which is the wrong signal in a no-collection notice, and it matches the blueprint's "saved screenshots".
+
+For each row, write OK or the corrected Arabic in the last column.
+
+
+## A. First-launch notice (shown once)
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `notice.title` | Before you start | قبل أن تبدأ | NEW |  | |
+| `notice.collects` | EchoVerse collects no data. Everything — your progress, attempts and saved images — stays on this device. | لا يجمع EchoVerse أي بيانات. كل شيء — تقدّمك ومحاولاتك وصورك المحفوظة — يبقى على هذا الجهاز. | REWORDED 5 Dec (was: صورك الملتقطة) |  | |
+| `notice.network` | The app makes no network connections. | لا يُجري التطبيق أي اتصالات بالشبكة. | NEW |  | |
+| `notice.local` | Local data is unencrypted and protected only by your device's user separation. Uninstalling removes all data. | البيانات المحلية غير مشفّرة ولا يحميها سوى فصل المستخدمين في جهازك. إزالة التطبيق تحذف جميع البيانات. | NEW |  | |
+| `notice.medical` | This app is an educational simulator, not a medical device or a diagnostic tool. | هذا التطبيق محاكٍ تعليمي، وليس جهازًا طبيًا ولا أداة تشخيص. | NEW |  | |
+| `notice.readPrivacy` | Read the full Privacy screen | اقرأ شاشة الخصوصية كاملةً | NEW |  | |
+| `notice.ok` | OK | حسنًا | NEW | The single button that dismisses the notice | |
+
+## B. Privacy screen (Settings → Privacy)
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `privacy.noData.label` | No data is collected | لا تُجمَع أي بيانات | NEW |  | |
+| `privacy.noData.text` | EchoVerse collects no data. It has no sign-in, no registration, no analytics, no crash reporting and no update checks. | لا يجمع EchoVerse أي بيانات. لا يتطلب التطبيق تسجيل دخول ولا تسجيلًا، ولا يتضمّن تحليلات ولا تقارير أعطال ولا فحصًا للتحديثات. | REWORDED 5 Dec (was: لا توجد حسابات ولا تسجيل ...) |  | |
+| `privacy.network.label` | No network connections | لا اتصالات بالشبكة | NEW |  | |
+| `privacy.network.text` | The app makes no network connections and works fully offline. | لا يُجري التطبيق أي اتصالات بالشبكة، ويعمل دون اتصال بالإنترنت بالكامل. | NEW |  | |
+| `privacy.local.label` | Stored on this device | مخزَّنة على هذا الجهاز | NEW |  | |
+| `privacy.local.text` | Your attempts, recorded scanning sessions, saved images, language and display settings are stored only on this device, in the app's own storage. | تُحفظ محاولاتك وجلسات المسح المسجّلة والصور المحفوظة وإعدادات اللغة والعرض على هذا الجهاز فقط، داخل مساحة التخزين الخاصة بالتطبيق. | REWORDED 5 Dec (was: الصور الملتقطة) |  | |
+| `privacy.unencrypted.label` | Not encrypted | غير مشفّرة | NEW |  | |
+| `privacy.unencrypted.text` | Local data is unencrypted and protected only by your device's user separation (the operating system keeps one user's app data apart from another's). Anyone who can sign in to your device as you may be able to read it. | البيانات المحلية غير مشفّرة ولا يحميها سوى فصل المستخدمين في جهازك (يفصل نظام التشغيل بيانات تطبيقات كل مستخدم عن الآخر). وقد يتمكّن أي شخص يستطيع تسجيل الدخول إلى جهازك بصفتك من قراءتها. | REWORDED 5 Dec (was: إلى حساب جهازك) |  | |
+| `privacy.uninstall.label` | Removing your data | حذف بياناتك | NEW |  | |
+| `privacy.uninstall.text` | Uninstalling the app removes all of its data. You can also delete everything from Settings at any time. | إزالة التطبيق تحذف جميع بياناته. ويمكنك أيضًا حذف كل شيء من الإعدادات في أي وقت. | NEW |  | |
+| `privacy.medical.label` | Not a medical device | ليس جهازًا طبيًا | NEW |  | |
+| `privacy.medical.text` | EchoVerse is an educational simulator, not a medical device or a diagnostic tool. | EchoVerse محاكٍ تعليمي، وليس جهازًا طبيًا ولا أداة تشخيص. | NEW |  | |
+| `privacy.contact.label` | Support contact | جهة الدعم | NEW |  | |
+| `privacy.contact.text` | Not yet available (to be announced). | غير متاحة بعد (ستُعلَن لاحقًا). | NEW | Support contact is TBD by decision | |
+| `privacy.title` | Privacy | الخصوصية | CHANGED | was: إشعار الخصوصية | |
+
+## C. Settings (new and changed strings)
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `settings.display` | Display | العرض | NEW |  | |
+| `settings.textSize` | Text size | حجم النص | NEW |  | |
+| `settings.textSize.normal` | Normal | عادي | NEW |  | |
+| `settings.textSize.large` | Large | كبير | NEW |  | |
+| `settings.privacy` | Privacy | الخصوصية | NEW |  | |
+| `settings.privacyOpen` | Open the Privacy screen | افتح شاشة الخصوصية | NEW |  | |
+| `settings.about` | About | حول التطبيق | CHANGED | was: عنك | |
+| `settings.delete` | Delete all data on this device… | حذف جميع البيانات على هذا الجهاز… | CHANGED | was: حذف تقدّمي على هذا الجهاز… | |
+| `settings.deleteConfirm` | This permanently deletes all your attempts, recorded sessions and settings from this device. It cannot be undone, and the first-launch notice will be shown again. | سيؤدي هذا إلى حذف جميع محاولاتك وجلساتك المسجّلة وإعداداتك من هذا الجهاز نهائيًّا. لا يمكن التراجع عن ذلك، وسيظهر إشعار البدء مرة أخرى. | CHANGED | Confirmation dialog text (destructive action); was: سيؤدي هذا إلى حذف جميع محاولاتك وجلساتك المسجّلة على هذا الجهاز نهائيًّا. تسجيلك لا يتأثر. | |
+| `settings.deleteYes` | Yes, delete everything | نعم، احذف كل شيء | CHANGED | Confirmation button; was: نعم، احذف تقدّمي | |
+| `settings.deleted` | All data on this device has been deleted. | تم حذف جميع البيانات على هذا الجهاز. | CHANGED | Status message after deletion; was: تم حذف تقدّمك على هذا الجهاز. | |
+| `settings.deleteFailed` | Could not delete the data. Please try again. | تعذّر حذف البيانات. يرجى المحاولة مرة أخرى. | CHANGED | ERROR STATE (shown if deletion fails); was: تعذّر حذف تقدّمك. يرجى المحاولة مرة أخرى. | |
+
+## D. History screen (attempts list; opened from the header)
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `nav.history` | History | السجل | NEW |  | |
+| `history.title` | Your attempts | محاولاتك | NEW |  | |
+| `history.empty` | You have not made any attempts yet. Open a case and start scanning; your attempts will appear here. | لم تقم بأي محاولة بعد. افتح حالة وابدأ المسح؛ ستظهر محاولاتك هنا. | NEW |  | |
+| `history.started` | Started {date} | بدأت في {date} | NEW | Contains {date}: date is formatted by the app with Western digits and Arabic month names | |
+| `history.status.submitted` | Submitted | تم التسليم | NEW | Status label | |
+| `history.status.in_progress` | Not finished | غير مكتملة | NEW | Status label | |
+| `history.status.abandoned` | Abandoned | متروكة | NEW | Status label | |
+| `history.score` | Score: {score} out of {possible} | الدرجة: {score} من {possible} | NEW | Contains {score} and {possible} | |
+| `history.viewDebrief` | View debrief | عرض التقييم | NEW |  | |
+| `history.backToHistory` | Back to your attempts | العودة إلى محاولاتك | NEW |  | |
+| `history.versions` | Case version {caseVersion} · scoring rules {rules} | إصدار الحالة {caseVersion} · قواعد التقييم {rules} | NEW | Contains {caseVersion} and {rules}; technical line, numbers stay left-to-right | |
+
+## Removed strings
+
+42 strings were removed with the registration screen and its privacy notice (keys starting `registration.`, `validation.`, the old `privacy.*`, and `settings.name/university/number`). They are no longer in the app and need no review.
+
+
+## Reviewer record
+
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  Pending: final read-through of the 4 REWORDED strings  ·  Second reviewer: none yet
