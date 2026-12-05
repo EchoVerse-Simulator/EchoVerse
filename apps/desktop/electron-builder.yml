@@ -1,0 +1,10 @@
+appId: io.github.echoverse_project.ultrasound        # CHANGE to your own reverse-domain id before the first public release; it cannot change later without losing users' local data
+productName: EchoVerse
+directories: { output: release }
+files: [ main.cjs, security.cjs, app-config.json, "app/**", package.json ]
+asar: true
+publish: null                            # no auto-update: the app never checks the internet
+win:
+  target: [ { target: nsis, arch: [ x64 ] } ]
+  # Code signing: set CSC_LINK / CSC_KEY_PASSWORD (see docs/BUILD_AND_RELEASE.md). Unsigned installers show a SmartScreen warning.
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false }

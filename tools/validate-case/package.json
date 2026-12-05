@@ -1,0 +1,3 @@
+{ "name": "@usim/validate-case", "version": "0.1.0", "type": "module", "main": "src/validate.ts",
+  "scripts": { "validate": "tsx src/cli.ts ../../content", "typecheck": "tsc -p .", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@usim/case-schema": "*" } }

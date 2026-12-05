@@ -1,0 +1,26 @@
+# EchoVerse registration endpoint. Free Cloudflare plan; no credit card needed. See docs/registration-worker.md.
+name = "echoverse-registration"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true                      # https://echoverse-registration.<your-subdomain>.workers.dev
+
+[vars]
+# Origins the installed apps present: Windows app (app://bundle) and Android app (https://localhost).
+# For local development add http://localhost:5173 in a .dev.vars file, never here.
+CORS_ORIGINS = "app://bundle,https://localhost"
+RATE_LIMIT_PER_HOUR = "300"             # per client address. Campuses share one public address, so keep this generous
+RETENTION_DAYS = "730"                  # 2 years. The code refuses to keep data longer than this
+
+[[d1_databases]]
+binding = "DB"
+database_name = "echoverse-registrations"
+database_id = "REPLACE_WITH_THE_ID_PRINTED_BY_db:create"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]                  # every day 03:17 UTC: delete expired registrations and old rate-limit rows
+
+[observability]
+enabled = false                         # no request logging: requests contain personal data
+
+# Secret (set once, never committed):  npx wrangler secret put RATE_LIMIT_SALT   (any long random text)

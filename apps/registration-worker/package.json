@@ -1,0 +1,6 @@
+{ "name": "@usim/registration-worker", "version": "0.1.0", "type": "module", "private": true,
+  "description": "EchoVerse registration endpoint: a Cloudflare Worker + D1 database (free plan, no credit card)",
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run",
+    "dev": "npx wrangler dev", "deploy": "npx wrangler deploy", "db:create": "npx wrangler d1 create echoverse-registrations", "db:migrate": "npx wrangler d1 migrations apply echoverse-registrations --remote",
+    "export": "tsx scripts/export-csv.ts", "delete-registration": "tsx scripts/delete-registration.ts" },
+  "dependencies": { "@usim/registration-schema": "*", "zod": "^3.23.8" } }

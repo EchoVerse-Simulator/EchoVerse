@@ -1,0 +1,54 @@
+name: ci
+on: [push, pull_request]
+env:
+  # CI builds use placeholders. Real builds set these from repository secrets/variables.
+  VITE_REGISTRATION_URL: https://echoverse-registration.example.workers.dev/v1/registrations
+  VITE_CONTROLLER_NAME: CI Placeholder
+  VITE_PRIVACY_CONTACT: privacy@example.org
+  VITE_ALLOW_DEMO_CONTENT: "true"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run validate:content
+      - run: npm run build -w apps/app
+      - run: npm run check:dist
+  # The two jobs below produce UNSIGNED test builds. They have not been run by the authors of this repository yet: expect to fix small things on first use.
+  windows-installer:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w apps/app
+      - run: npm install
+        working-directory: apps/desktop
+      - run: npm run dist
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-installer, path: apps/desktop/release/*.exe }
+  android-apk:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build -w apps/app
+      - run: npm install
+        working-directory: apps/android
+      - run: npm run apk:debug
+        working-directory: apps/android
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk-debug, path: apps/android/android/app/build/outputs/apk/debug/*.apk }

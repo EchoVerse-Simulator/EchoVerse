@@ -1,0 +1,17 @@
+{
+  "name": "@usim/sim-core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@usim/case-schema": "*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@usim/scoring": "*"
+  }
+}
