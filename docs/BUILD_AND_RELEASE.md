@@ -1,12 +1,12 @@
 # Building and releasing EchoVerse for Windows and Android
 
-**Status:** the app bundle, the release gate, the Windows shell's security logic and the Android manifest hardening are built and tested. **Building the Windows installer and the Android APK, installing them and running them on real devices has NOT been done** (the authoring environment has no Windows, Android SDK or devices). In particular, **the Android app has never been run without the INTERNET permission**: Capacitor serves the bundle locally and should not need it, but this must be confirmed on a device (if it fails to start, say so; the policy `connect-src 'none'` still blocks all connections). Treat the shell steps as the intended procedure and follow the smoke test.
+**Status:** the app bundle, the release gate, the Windows shell's security logic and the Android manifest hardening are built and tested. The CI `windows-installer` and `android-apk` jobs have produced an unsigned installer and a debug APK (owner-reported for the first run on `main`). **Installing and running them on real devices has NOT been done.** In particular, **the Android app has never been run without the INTERNET permission**: Capacitor serves the bundle locally and should not need it, but this must be confirmed on a device (if it fails to start, say so; the policy `connect-src 'none'` still blocks all connections). Treat the shell steps as the intended procedure and follow the smoke test.
 
 ## 1. One-time setup
-1. **Application id and name.** It is `io.github.echoverse_project.ultrasound` / `EchoVerse`. It can change until the first store upload and is **locked at the release candidate** (afterwards a new id means users lose their local data): `npm run set-app-id -- <new id> EchoVerse`. Android, Windows and Capacitor are updated together and a test checks they agree. Hyphens are not valid in Android ids; use underscores.
+1. **Application id and name.** It is `io.github.echoverse_simulator.ultrasound` / `EchoVerse`. It can change until the first store upload and is **locked at the release candidate** (afterwards a new id means users lose their local data): `npm run set-app-id -- <new id> EchoVerse`. Android, Windows and Capacitor are updated together and a test checks they agree. Hyphens are not valid in Android ids; use underscores.
 2. **No server, no private settings.** There is nothing to deploy and no contact details to configure. The optional `apps/app/.env.production.local` may set `VITE_ALLOW_DEMO_CONTENT=true` for test builds only. (An old file from the registration edition is obsolete; delete it.)
 3. **Read** `docs/SIGNING_AND_DISTRIBUTION.md` (free ways to sign and distribute).
-4. **Support contact:** the Privacy screen says it is TBD. When a project-only address exists, put it in the Privacy strings (`privacy.contact.text` in `en.ts` and `ar.ts`) and raise `FIRST_LAUNCH_NOTICE_VERSION` only if the notice wording itself changed.
+4. **Support contact:** the Privacy screen says it is TBD. The plan is the repository's Issues page shown as text only (no link). Change it in the Privacy strings (`privacy.contact.text` in `en.ts` and `ar.ts`), add the Arabic to `ARABIC_STRINGS_FOR_REVIEW.md`, and raise `FIRST_LAUNCH_NOTICE_VERSION` only if the notice wording itself changed.
 
 ## 2. Build and verify the app bundle (any computer, Node 22)
 ```
@@ -20,13 +20,13 @@ npm run build -w apps/app
 ```
 cd apps/desktop && npm install && npm run dist      # output: apps/desktop/release/*.exe
 ```
-Unsigned installers show a SmartScreen warning (see the signing guide for the free routes; SignPath Foundation needs a public repository). The installer works with no internet. The app never checks for updates; users install new versions manually and keep their data.
+Unsigned installers show a SmartScreen warning (see the signing guide; SignPath Foundation needs a public repository, and its identity requirements are not yet confirmed from its own terms). The installer works with no internet. The app never checks for updates; users install new versions manually and keep their data. **Uninstall behaviour:** `electron-builder.yml` currently sets `deleteAppDataOnUninstall: false`, which contradicts the notice ("Uninstalling removes all data"); resolve before release (see `CONTENT_GAPS.md`).
 
 ## 4. Android package (needs JDK 17+ and the Android SDK; or the CI `android-apk` job)
 ```
 cd apps/android && npm install && npm run apk:debug     # test build: android/app/build/outputs/apk/debug
 ```
-- **Release signing:** create the keystore once (command in the signing guide), back it up (3-2-1, outside the repository), never commit it (`.gitignore` excludes `*.jks`/`*.keystore`/`keystore.properties`). Add a standard `signingConfigs.release` block to `android/app/build.gradle` that reads a local `keystore.properties` (not yet added or tested), then `npm run apk:release` or `npm run aab:release`.
+- **Release signing:** create the keystore once (command in the signing guide), back it up (3-2-1, outside the repository), never commit it (`.gitignore` excludes `*.jks`/`*.keystore`/`keystore.properties`/`.pfx`/`.p12`/`.pem`/`.key`). Add a standard `signingConfigs.release` block to `android/app/build.gradle` that reads a local `keystore.properties` (not yet added or tested), then `npm run apk:release` or `npm run aab:release`.
 - Raise `versionCode` in `android/app/build.gradle` for every release. Minimum Android is 6.0 (API 23); decide the real minimum after device testing.
 
 ## 5. Smoke test on real devices before every release
@@ -38,7 +38,8 @@ cd apps/android && npm install && npm run apk:debug     # test build: android/ap
 6. Restart the device; data is still there. Install a newer build over the old one; data is still there (this exercises the storage upgrade).
 7. On Android, confirm the app starts with no INTERNET permission (see Status).
 8. Check the 3D view and frame rate on the lowest-end device; use Low-performance mode if needed.
-9. Publish SHA-256 checksums with the installers.
+9. On Windows, uninstall and check whether app data remains (see section 3).
+10. Publish SHA-256 checksums with the installers.
 
 ## 6. Release checklist
-Application id decided (locked at release candidate) · `npm run build -w apps/app` passed (**gates G1–G9 in blueprint 18.1**) · privacy and notice wording reviewed · support contact decided (or still honestly TBD) · Arabic reviewed by the named Arabic reviewer (credentials and date recorded in each case's metadata; second native co-reviewer for high-stakes content) · clinical reviewer named per specialty before any case ships · content licences recorded · signing plan chosen · smoke tests passed on real devices with networking off · versions bumped (`apps/app`, `apps/desktop`, `apps/android` versionName/versionCode) · `CONTENT_GAPS.md` reviewed and no unreviewed content presented as clinical.
+Application id decided (locked at release candidate) · `npm run build -w apps/app` passed (**gates G1–G9 in blueprint 18.1**) · **G10: `npm audit --audit-level=high` clean** · privacy and notice wording reviewed · support contact decided (or still honestly TBD) · Arabic reviewed by the named Arabic reviewer (credentials and date recorded in each case's metadata; second native co-reviewer for high-stakes content) · clinical reviewer named per specialty before any case ships · content licences recorded and credited in the app · signing plan chosen · smoke tests passed on real devices with networking off · versions bumped (`apps/app`, `apps/desktop`, `apps/android` versionName/versionCode) · `CONTENT_GAPS.md` reviewed and no unreviewed content presented as clinical.
