@@ -2,22 +2,23 @@
 
 A free, educational ultrasound practice app for **Windows and Android**. It runs **entirely offline and makes zero network requests**: no registration, no sign-in, no data collected. Cases, simulation, measurements, scoring and progress all live on the learner's device. English and Arabic (right-to-left). **Not a medical device. Not for diagnosis.**
 
-Start here: `HANDOFF_REPORT.md` (full state and next steps). Product requirements: `docs/blueprint/` (v2.2). Design: `ARCHITECTURE.md`, `docs/ARCHITECTURE_PROPOSAL.md`, `docs/adr/`. Open questions and honest limits: `CONTENT_GAPS.md`.
+Start here: `HANDOFF_REPORT.md` (full state and next steps). Product requirements: `docs/blueprint/` (v2.2 plus `V2_3_AMENDMENTS.md`, which wins on conflicts). Design: `ARCHITECTURE.md`, `docs/ARCHITECTURE_PROPOSAL.md` (v2.3), `docs/adr/`. Open-source projects and data we examined: `docs/SOURCE_REGISTER.md`. Open questions and honest limits: `CONTENT_GAPS.md`.
 
-## Status (Milestones 0–6 and 7a done; offline conversion done)
-**Works and is tested:** first-launch notice and Privacy screen, bilingual interface, local progress and **attempt history with reopenable debriefs**, case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers (distance, ellipse), **hints and reveals with costs shown first, case submission, local scoring from the recorded session, and a debrief** (your image next to the expert view). The Windows and Android shell configurations and their security tests; a release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
-**Not built yet:** resume of an unfinished attempt, versioned scorers, progress export/import, accessibility audit, credits screen, more cases, Android motion-sensor probe (see `HANDOFF_REPORT.md` for the plan).
-**Never run on a real device or in a browser by a person:** the 3D scene, the Windows installer, the Android APK, and that the app opens with networking disabled on a real device.
+## Status (Milestones 0-6 and 7a done; offline conversion done)
+**Works and is tested (294 tests):** first-launch notice and Privacy screen, bilingual interface, local progress and attempt history with reopenable debriefs, case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers, hints and reveals with costs shown first, case submission, local scoring, debrief. Windows and Android shell configurations with security tests. A release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
+**Not built yet:** resume of an unfinished attempt, versioned scorers, progress export/import, accessibility audit, credits screen, CT-derived image source, more cases.
+**Known blocker:** `npm audit` reports 2 critical and 2 high findings (all fixes are major upgrades; see `NPM_AUDIT_TRIAGE.md`).
+**Never run by a person on a real device:** the 3D scene, the Windows installer, the Android APK, and that the app opens with networking disabled.
 
 ## Licence
-Source code: **Apache-2.0** (`LICENSE`, `NOTICE`). Case content authored by the project (`content/`): **CC BY 4.0** (`content/LICENSE`) unless a case's own `LICENSES.md` says otherwise. Third-party material keeps its own licence and is recorded per case.
+Source code: **Apache-2.0** (`LICENSE`, `NOTICE`). Case content authored by the project (`content/`): **CC BY 4.0** (`content/LICENSE`) unless a case's own `LICENSES.md` says otherwise. Third-party material keeps its own licence and is recorded per case. Copyright holder: "EchoVerse contributors".
 
 ## Layout
 | Path | What it is |
 |---|---|
 | `apps/app` | The learner app (React + TypeScript + three.js). Built once, packaged twice. |
 | `apps/desktop` | Windows shell (Electron). Separate install. |
-| `apps/android` | Android shell (Capacitor project, id `io.github.echoverse_project.ultrasound`). Separate install. |
+| `apps/android` | Android shell (Capacitor project, id `io.github.echoverse_simulator.ultrasound`). Separate install. |
 | `packages/sim-core` | Probe, image-plane geometry, phantom, synthetic image, machine, measurement maths, session events and facts. |
 | `packages/scoring` | Pure, versioned, explainable scoring with structured feedback. |
 | `packages/case-schema` | Typed case format: learner manifest, answer key, translations. |
@@ -28,8 +29,11 @@ Source code: **Apache-2.0** (`LICENSE`, `NOTICE`). Case content authored by the 
 ## Everyday commands
 ```bash
 npm ci
-npm run typecheck && npm test            # every suite (see HANDOFF_REPORT.md for counts)
+npm run typecheck && npm test            # every suite (294 tests)
 npm run validate:content
-npm run build -w apps/app                           # runs the release gate, then tsc, vite and the dist check; needs no server address or contact details
+npm run build -w apps/app                # runs the release gate, then tsc, vite and the dist check
 ```
-Running the app for development: `npm run dev -w apps/app` (no server exists or is needed). Releasing: `docs/BUILD_AND_RELEASE.md`. Free signing and distribution: `docs/SIGNING_AND_DISTRIBUTION.md`. Getting content: `docs/CONTENT_SOURCING_GUIDE.md`.
+Development: `npm run dev -w apps/app` (no server exists or is needed). Releasing: `docs/BUILD_AND_RELEASE.md`. Signing and distribution: `docs/SIGNING_AND_DISTRIBUTION.md`. Getting content: `docs/CONTENT_SOURCING_GUIDE.md`.
+
+## Branches
+`main` is the offline edition. `archive/registration-service` is a frozen snapshot of an earlier design that had a registration service. It is kept for history only, its CI is expected to fail one old test, and **nothing may ever be deployed from it**.
