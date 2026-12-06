@@ -19,7 +19,7 @@ Replaces v2.2. It records the state after Milestone 6, Milestone 7a, the offline
 | **Network** | **None.** `connect-src 'none'`; Windows filter cancels non-app requests; Android declares no permissions; source scan and built-script scan | Owner's decision |
 | **Image fidelity** | Synthetic phantom today. New tier **"derived from CT (educational approximation)"** behind `ImageSource`, proven first on one organ (ADR 0009) | Fills the 3D-body gap without licensing clinical clips |
 | **Reuse** | Permissive code adapted with notices; GPL/unlicensed/NC/ND never; network, camera, pairing code never (ADR 0008) | Licence safety, invariants |
-| Release gate | G1-G9 (blueprint 18.1) plus **G10 dependency security** (failing today) | Cannot ship with high/critical findings |
+| Release gate | G1-G9 (blueprint 18.1) plus **G10 dependency security** (passes since the 6 Dec upgrade; enforced in CI) | Cannot ship with high/critical findings |
 | CI | `ci.yml` on every push: typecheck, tests, content gate, build, check-dist; unsigned Windows installer and debug APK as artifacts | Owner builds on GitHub Actions |
 
 ## 2. Open-source findings in one paragraph
@@ -36,7 +36,8 @@ See `docs/SOURCE_REGISTER.md`. The closest project is Insonate (MIT, TypeScript,
 | 7a | Attempt history | done |
 | publish | Anonymous public repo, licences, id rename | **done** (6 Dec) |
 | docs | Source Register, ADR 0008/0009, v2.3 amendments | **done** (6 Dec) |
-| next | Dependency security (G10), then Milestone 7 rest (credits screen first), device tests of CI builds with networking off, CT-derived spike, Milestone 8 | planned |
+| deps | vite 8, vitest 5, zod 4, Electron 45, electron-builder 26; G10 enforced in CI | **done** (Electron 45 unverified on Windows) |
+| next | Milestone 7 rest (credits screen first), device tests of CI builds with networking off, CT-derived spike, Milestone 8 | planned |
 
 ## 5. What I need from the owner
 See `HANDOFF_REPORT.md` section 12.

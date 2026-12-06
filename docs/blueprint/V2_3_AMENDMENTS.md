@@ -24,7 +24,7 @@ Add a CT-to-tissue-class step (crop, smooth organ masks, classify voxels, mesh) 
 Open-source projects examined are listed with verified licences in `docs/SOURCE_REGISTER.md`. Reuse follows ADR 0008: permissive code may be adapted with notices; GPL, unlicensed, non-commercial/no-derivatives material is never used; network/camera/pairing code is never taken. Clinical content is never adopted from a repository.
 
 ## Section 18.1 (release gate): add G10
-**G10 — dependency security:** `npm audit --audit-level=high` reports 0 high and 0 critical findings. **Currently failing** (2 critical, 2 high; all need major upgrades; see `NPM_AUDIT_TRIAGE.md`). G10 must pass before the release candidate.
+**G10 — dependency security:** `npm audit --audit-level=high` reports 0 high and 0 critical findings. **Passes since the 6 Dec upgrade** (root 0, Android 0, desktop 0 high/critical; see `NPM_AUDIT_TRIAGE.md`) and is enforced in CI. The audit covers the root workspaces **and** both shells (the desktop shell had never been audited before).
 
 ## Section 22 (build status): replaced
 See `HANDOFF_REPORT.md` v3 sections 4, 8 and 11.

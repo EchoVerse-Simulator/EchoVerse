@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@usim/case-schema": "*",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@usim/scoring": "*"

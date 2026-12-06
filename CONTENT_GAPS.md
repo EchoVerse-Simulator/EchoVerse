@@ -25,7 +25,7 @@ Versioned scorers, resume of an unfinished attempt, credits screen, progress exp
 - **Known inconsistency:** the notice says uninstalling removes all data, but the Windows installer config has `deleteAppDataOnUninstall: false`. Unresolved.
 - No performance measurement on low-end devices; no install-size budget.
 - No legal review of "educational simulator, not a medical device" or the Privacy screen.
-- `npm audit`: 7 findings (2 critical, 2 high, 3 moderate); all fixes are major upgrades (`NPM_AUDIT_TRIAGE.md`). Release blocker (gate G10).
+- `npm audit`: 0 high or critical findings in all three places after the 6 Dec upgrade (gate G10 passes; `NPM_AUDIT_TRIAGE.md`). **Electron 45 and the `tar` override in the installer build are untested on Windows.**
 
 ## Limits of the design (by decision, ADR 0001)
 - Scores can be altered by a determined user; the answer key ships in the app. Never present scores as official.

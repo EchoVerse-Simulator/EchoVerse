@@ -1,27 +1,25 @@
-# npm audit triage (5 December 2026)
+# npm audit triage (updated 6 December 2026)
 
-`npm audit` on the offline edition: **7 vulnerabilities (3 moderate, 2 high, 2 critical)**, the same 7 as before the cleanup (none came from the removed registration code). Checked with `npm audit --json` after `npm ci`.
+## Result after the dependency upgrade (this change)
+| Scope | Before | After |
+|---|---|---|
+| Root workspaces (app, packages, tools) | 7 (2 critical, 2 high, 3 moderate) | **0** |
+| `apps/android` (own lockfile) | 1 high (`tar`, in Capacitor's CLI, build-time) | **0** |
+| `apps/desktop` (had **no lockfile**, so was never audited or pinned) | 24 (1 critical, 12 high, 11 moderate) with the old Electron 33 / electron-builder 25 | **11 moderate, 0 high, 0 critical** (build tooling only) |
 
-| Package | Severity | Direct? | Ships in the app? | Issue (short) | Fix available |
-|---|---|---|---|---|---|
-| `vitest` | **critical** | direct (root devDependency) | **No** (test runner) | file read/execution when the **Vitest UI server** is listening; mocker path traversal; inherits tinypool/vite-node | only `vitest@5.1.2` (**semver-major**) |
-| `tinypool` | **critical** | transitive (of vitest) | **No** | prototype-pollution gadget to code execution through worker options passed to `run()` | only via `vitest@5.1.2` (major) |
-| `vite` | high | direct (apps/app devDependency) | **No** (build tool; output contains none of it) | path traversal in the dev server's optimised-deps handling; `launch-editor` Windows issues | only `vite@8.4.1` (**major**) |
-| `zod` | high | direct (`case-schema`, `sim-core`) | **Yes** (validates bundled case content and the app's own session events) | memory exhaustion when validating oversized constrained collections | only `zod@4.6.7` (**major**, API changes) |
-| `esbuild` (inside vite 5) | moderate | transitive | **No** | dev server accepts requests from any website | via `vite@8.4.1` (major) |
-| `@vitest/mocker` | moderate | transitive | **No** | mock-redirect path traversal / injection via manual mocks | via `vitest@5.1.2` (major) |
-| `vite-node` | moderate | transitive | **No** | inherits vite | via `vitest@5.1.2` (major) |
+Gate **G10** (`npm audit --audit-level=high` clean in all three places) now passes and CI enforces it.
 
-**There is no non-breaking fix for any of them.** Every fix is a major version.
+## What changed
+- `vite` 5 to **8.4.1**, `@vitejs/plugin-react` 4 to **6.3.1**, `vitest` 2 to **5.1.2** (together, because vitest 5 needs vite 6, 7 or 8 everywhere). The root `overrides` pin of `rollup` was removed (vite 8 does not use it).
+- `zod` 3 to **4.6.7** in `case-schema` and `sim-core`. No source change was needed; all 294 tests pass unchanged.
+- `apps/desktop`: `electron` 33 to **45.6.1** (it ships inside the installer; the old version had a high finding and is out of support), `electron-builder` 25 to **26.18.x**, new committed `package-lock.json`, and an `overrides` entry `tar ^8.1.3` for a high finding in the installer build chain (build-time only).
+- `apps/android`: `overrides` entry `tar ^8.1.3` (same finding; `@capacitor/cli` 7.6.11 still starts, `cap --version` verified; `cap sync` is exercised by the CI `android-apk` job). Capacitor 7 stays: version 9 is a larger migration, not needed for G10.
+- CI: audit steps (G10) and `npm ci` for both shells.
 
-## Assessment
-- **Both criticals are test-runner packages.** They are not in the built app (the build output was scanned: only React, three.js, zod and the app's own code ship). They are exploitable only when running the Vitest UI server (`vitest --ui`, never used here) or when untrusted code controls the options passed to the worker pool (it does not). On a developer machine or CI they are low practical risk, but you classed the criticals as release blockers, so they are **open blockers** until fixed.
-- **Only `zod` reaches users.** The app validates only content bundled by the developers and events it wrote itself, so an attacker cannot feed it oversized collections; practical risk is very low, but the fix is a major upgrade (zod 4).
-
-## What was tried
-A trial in a scratch copy: `vite@8.4.1` installed in `apps/app`, then `vitest@5.1.2` at the root failed with a peer-dependency conflict (vitest 5 needs vite 6, 7 or 8 in every workspace, while the root and other workspaces resolve vite 5). Not forced. **Nothing was changed in the repository.**
-
-## Recommended fix (one dedicated step before the release candidate, Milestone 8)
-1. Upgrade `vite` (all workspaces), `@vitejs/plugin-react` and `vitest` together; rerun typecheck, all tests, build and `check-dist`.
-2. Upgrade `zod` to 4.x and migrate `case-schema` and `sim-core/events.ts` (error-message and some chained-API changes); rerun the content validator and the session-event tests.
-3. Re-run `npm audit` and require **0 critical and 0 high** (add to CI as `npm audit --audit-level=high`).
+## Honest limits
+- **Electron 45 has not been run.** The shell's security logic is tested without Electron; whether the window opens and the request filter works on Electron 45 is unverified until the CI installer is run on a real PC.
+- **The `tar` overrides are a major version jump inside two build tools.** Untested end to end here (no Windows, no Android SDK); the CI `windows-installer` and `android-apk` jobs are the test. If either fails, revert that override and accept the build-time-only high finding.
+- 11 moderate findings remain in `apps/desktop` build tooling (`glob`, `minimatch`, `@electron/asar` chain). They do not ship in the app.
+- Bundle grew: main script 301 kB to 342 kB (zod 4), 3D chunk 497 kB to 505 kB.
+- Vite 8 prints a non-fatal warning that `vite.config.ts` imports `./src/csp` without a file extension.
+- Before this triage, only the root workspace had been audited. The desktop shell's 24 findings were not known.

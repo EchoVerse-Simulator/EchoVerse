@@ -50,7 +50,7 @@ scoring 36, sim-core 69, validate-case 11, app **156**, desktop 9, android 10, s
 6. Every accepted view reproducible with landmarks visible; every machine control modelled or honestly "not modelled".
 7. RTL: interface mirrors, scanner never mirrors, numbers LTR, Arabic plurals, every message in both languages.
 8. **Storage migrations are append-only.**
-9. Release gate G1-G9 plus **G10** (`npm audit --audit-level=high` clean; failing today).
+9. Release gate G1-G9 plus **G10** (`npm audit --audit-level=high` clean in root, `apps/android` and `apps/desktop`; enforced in CI).
 10. First-launch notice is versioned (`FIRST_LAUNCH_NOTICE_VERSION`).
 11. **Anonymity:** no personal name or contact detail anywhere in the repository.
 12. **Reuse policy** (ADR 0008) and **CT-derived label rule** (ADR 0009): derived images are always labelled as an educational approximation; scoring regions come from segmentation labels.
@@ -58,7 +58,7 @@ scoring 36, sim-core 69, validate-case 11, app **156**, desktop 9, android 10, s
 ## 7. Lessons (bugs and traps found)
 - Earlier: unreachable accepted view; mirror not detected; square-pixel distortion; acquisition credit decayed inside tolerance; help-loading effect cancelled itself; lockfile deleted, rollup pinned via root `overrides`.
 - Session 2: a test failed because the **test helper** did not wait; `npm install --package-lock-only` left stale workspace entries; Vite's modulePreload polyfill contains `fetch()` (disabled); `cut -c` breaks Arabic output (print with Python); `freshStore()` pre-seeds the notice flag.
-- Session 3: **shell-test files (`apps/android/manifest.test.mjs`, `scripts/set-app-id.test.mjs`) run under Vitest, not `node --test`**; run them with `npm test`. The sandbox needs network access enabled in chat settings to run `npm ci` and to `git clone` the public repo (the GitHub API is rate-limited from shared IPs; the authenticated connector is not). Pasted AI answers about "similar projects" were partly wrong; **re-verify any licence by reading the repository.** The connector can read any public repo file by file but cannot create tags/releases, change repo settings or read Actions logs.
+- Session 3: **the desktop shell had no lockfile and had never been audited** (24 findings, one critical, found only when audited separately). The lockfile (130 kB) is too large to push through the connector, so dependency changes are delivered as a git patch the owner applies and pushes. **shell-test files (`apps/android/manifest.test.mjs`, `scripts/set-app-id.test.mjs`) run under Vitest, not `node --test`**; run them with `npm test`. The sandbox needs network access enabled in chat settings to run `npm ci` and to `git clone` the public repo (the GitHub API is rate-limited from shared IPs; the authenticated connector is not). Pasted AI answers about "similar projects" were partly wrong; **re-verify any licence by reading the repository.** The connector can read any public repo file by file but cannot create tags/releases, change repo settings or read Actions logs.
 
 ## 8. NOT verified (say so in every report)
 - The 3D scene has never been seen by a person.
@@ -77,7 +77,7 @@ scoring 36, sim-core 69, validate-case 11, app **156**, desktop 9, android 10, s
 Insonate (MIT, TypeScript, CT-derived abdominal simulator, English + Arabic, offline) is the closest project and shows the approach works in our stack; it cannot be dropped in (camera, service worker, `fetch()` loader). TotalSegmentator CT (CC BY 4.0, confirm on Zenodo) can supply 3D body and a CT-derived image. **Real ultrasound clips: no redistributable library found;** TRUSTED (kidney) is a lead, licence unverified. EDUS2 is GPL-3.0 and two repositories have no licence: not usable.
 
 ## 11. Next steps, in order
-1. **Dependency security (gate G10).** Network now works in the sandbox. Upgrade vite/`@vitejs/plugin-react`/vitest together, then zod 4; rerun typecheck, all tests, build, `check-dist`; require `npm audit --audit-level=high` clean and add it to CI. Report each step's real numbers.
+1. **Dependency security (gate G10): DONE** (vite 8.4.1, vitest 5.1.2, plugin-react 6.3.1, zod 4.6.7, Electron 45.6.1, electron-builder 26.18, desktop lockfile, `tar` override; 294 tests pass; audits 0 high/critical). **Check the CI run of that commit**, especially the Windows installer job (Electron 45 and the `tar` override are untested) and the new audit steps; then have the owner run the installer.
 2. **Milestone 7:** credits screen first (needed before any outside asset), then versioned scorers, resume, export/import, accessibility; support-contact text (repository Issues page, text only) with Arabic to the review list.
 3. **Release workflow:** tag-triggered build of the unsigned installer and APK with SHA-256 checksums and a draft release. The owner creates the tag and pastes logs.
 4. **Real-device tests with networking off** by the owner using the CI artifacts (including Android without INTERNET); resolve the Windows uninstall inconsistency.

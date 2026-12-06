@@ -16,6 +16,12 @@ jobs:
       - run: npm run validate:content
       - run: npm run build -w apps/app
       - run: npm run check:dist
+      # Gate G10: no high or critical dependency findings (root workspaces and both shells).
+      - run: npm audit --audit-level=high
+      - run: npm ci && npm audit --audit-level=high
+        working-directory: apps/desktop
+      - run: npm ci && npm audit --audit-level=high
+        working-directory: apps/android
   # The two jobs below produce UNSIGNED test builds. They have not been run by the authors of this repository yet: expect to fix small things on first use.
   windows-installer:
     needs: test
@@ -26,7 +32,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build -w apps/app
-      - run: npm install
+      - run: npm ci
         working-directory: apps/desktop
       - run: npm run dist
         working-directory: apps/desktop
@@ -43,7 +49,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
       - run: npm run build -w apps/app
-      - run: npm install
+      - run: npm ci
         working-directory: apps/android
       - run: npm run apk:debug
         working-directory: apps/android
