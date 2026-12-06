@@ -6,8 +6,8 @@ Read with `ultrasound_simulator_project_blueprint_v2.2_offline.md`. Where this f
 1. **Repository.** Public repository `EchoVerse-Simulator/EchoVerse` on GitHub (branches `main`, and `archive/registration-service` kept for history only; nothing may ever be deployed from it). The owner stays anonymous: no personal name or contact detail may appear in the repository, its history, commits or release notes.
 2. **Application id** is `io.github.echoverse_simulator.ultrasound` (was `...echoverse_project...`). Locked at the release candidate.
 3. **Licences (replaces open items in section 13 and 21).** Code: Apache-2.0 (`LICENSE`, `NOTICE`). Content authored by the project: CC BY 4.0 (`content/LICENSE`), the demo case stays as its own `LICENSES.md` says. Copyright holder: "EchoVerse contributors". Third-party assets keep their licence and are credited.
-4. **Distribution (section 16, Phase 5).** Public repo makes Windows signing through SignPath Foundation possible. SignPath's requirements for maintainer identity have **not** been confirmed from their own terms; until confirmed, the plan is unsigned builds with published SHA-256 checksums. Builds come from GitHub Actions (artifacts exist from the first CI run on `main`, reported by the owner; not yet inspected by the assistant).
-5. **Arabic review.** Recorded as "Arabic reviewer A: native speaker, medical doctor (MBBCh), 2026-12-05, approved with two wording changes" (no "profile", no "account"; "saved images" instead of "captured images"). The four re-worded strings are marked REWORDED in `ARABIC_STRINGS_FOR_REVIEW.md` and still need the owner's final read.
+4. **Distribution (section 16, Phase 5).** Public repo makes Windows signing through SignPath Foundation possible. SignPath's requirements for maintainer identity have **not** been confirmed from their own terms; until confirmed, the plan is unsigned builds with published SHA-256 checksums. Builds come from GitHub Actions: the owner reports every job green on commit `7426d32` (unsigned Windows installer with Electron 45, debug APK); the assistant has not seen the logs or artifacts.
+5. **Arabic review.** Recorded as "Arabic reviewer A: native speaker, medical doctor (MBBCh), 2026-12-05, approved with two wording changes" (no "profile", no "account"; "saved images" instead of "captured images"). The four re-worded strings were approved by the owner on 6 Dec ("OK"); recording that in `ARABIC_STRINGS_FOR_REVIEW.md` is pending.
 6. **Support contact (section 10.2).** Plan: the repository's Issues page, shown as text only (no link, no network). The Privacy string stays "to be announced" until the screen is changed and the Arabic is reviewed.
 
 ## Section 11.4 (fidelity): amended
@@ -29,5 +29,10 @@ Open-source projects examined are listed with verified licences in `docs/SOURCE_
 ## Section 22 (build status): replaced
 See `HANDOFF_REPORT.md` v3 sections 4, 8 and 11.
 
-## Known inconsistency to resolve (found 6 Dec)
-The notice and Privacy screen say "Uninstalling removes all data". The Windows installer configuration sets `deleteAppDataOnUninstall: false`, so on Windows the data may remain after uninstall. Either set it to true (tested on a real PC) or reword the notice (Arabic included). Until resolved, treat the Windows claim as unverified.
+## Decisions of 6 Dec (owner)
+- Windows uninstall will delete app data (`deleteAppDataOnUninstall: true`); pending implementation.
+- Real-device tests with networking off are delayed until after the last milestone, to be done together.
+- The four re-worded Arabic strings are approved.
+
+## Known inconsistency (found 6 Dec; decision made, fix pending)
+The notice and Privacy screen say "Uninstalling removes all data". The Windows installer configuration still sets `deleteAppDataOnUninstall: false`, so on Windows the data may remain after uninstall. The owner decided to set it to true; until that is done and checked on a real PC, treat the Windows claim as unverified.
