@@ -7,4 +7,6 @@ publish: null                            # no auto-update: the app never checks 
 win:
   target: [ { target: nsis, arch: [ x64 ] } ]
   # Code signing: set CSC_LINK / CSC_KEY_PASSWORD (see docs/BUILD_AND_RELEASE.md). Unsigned installers show a SmartScreen warning.
-nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false }
+# Uninstalling removes the app's data (the notice and the Privacy screen promise this). Installing a newer version over an older one keeps the data:
+# electron-builder passes --updated to the old uninstaller in that case. A test (installer-config.test.mjs) keeps this value true.
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: true }
