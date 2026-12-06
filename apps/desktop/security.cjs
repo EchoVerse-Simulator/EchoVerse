@@ -17,6 +17,27 @@ function resolveAppFile(root, requestUrl) {
 }
 const isAppUrl = url => url === APP_ORIGIN || url.startsWith(APP_ORIGIN + '/');
 
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.map': 'application/json; charset=utf-8',
+};
+/** Content type for a file name. Module scripts need a JavaScript type, so this must be right. */
+const mimeFor = file => MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+
+/**
+ * Reads the app file for an app:// URL straight from disk (Node fs). The window's network filter cancels every non-app request,
+ * including file://, so the handler must not make a file:// request itself (that blocked index.html and left a blank window).
+ * Returns { status, body, contentType }. Never throws.
+ */
+function readAppResponse(root, requestUrl, fs = require('node:fs')) {
+  const file = resolveAppFile(root, requestUrl);
+  if (!file) return { status: 404, body: 'Not found', contentType: 'text/plain; charset=utf-8' };
+  try { return { status: 200, body: fs.readFileSync(file), contentType: mimeFor(file) }; }
+  catch { return { status: 404, body: 'Not found', contentType: 'text/plain; charset=utf-8' }; }
+}
+
 /** Network filter applied to EVERY request the window makes, independent of the page's own policy (defence in depth). Only the app's own files and in-memory resources are allowed; there is no remote origin. */
 function isAllowedRequest(url) {
   return isAppUrl(url) || url.startsWith('data:') || url.startsWith('blob:');
@@ -25,4 +46,4 @@ const isAllowedNavigation = isAppUrl;
 /** The app needs no camera, microphone, location, notifications or clipboard access. */
 const permissionAllowed = () => false;
 
-module.exports = { APP_ORIGIN, resolveAppFile, isAppUrl, isAllowedRequest, isAllowedNavigation, permissionAllowed };
+module.exports = { APP_ORIGIN, resolveAppFile, isAppUrl, isAllowedRequest, isAllowedNavigation, permissionAllowed, mimeFor, readAppResponse };

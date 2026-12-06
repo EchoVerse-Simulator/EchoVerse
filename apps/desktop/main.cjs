@@ -1,8 +1,7 @@
 'use strict';
-const { app, BrowserWindow, Menu, net, protocol, session } = require('electron');
+const { app, BrowserWindow, Menu, dialog, protocol, session } = require('electron');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
-const { APP_ORIGIN, isAllowedNavigation, isAllowedRequest, permissionAllowed, resolveAppFile } = require('./security.cjs');
+const { APP_ORIGIN, isAllowedNavigation, isAllowedRequest, permissionAllowed, readAppResponse } = require('./security.cjs');
 
 const ROOT = path.join(__dirname, 'app');                          // the built web app, copied here by scripts/prepare.cjs
 
@@ -15,8 +14,9 @@ app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(
 
 app.whenReady().then(() => {
   protocol.handle('app', req => {
-    const file = resolveAppFile(ROOT, req.url);
-    return file ? net.fetch(pathToFileURL(file).toString()) : new Response('Not found', { status: 404 });
+    // Read the file with Node, not net.fetch(file://...): the filter below cancels file:// requests, which used to leave a blank window.
+    const r = readAppResponse(ROOT, req.url);
+    return new Response(r.body, { status: r.status, headers: { 'content-type': r.contentType } });
   });
   // Hard network filter: only the app's own files. The app makes no network connections, so every other request is cancelled.
   session.defaultSession.webRequest.onBeforeRequest((details, cb) => cb({ cancel: !isAllowedRequest(details.url) }));
@@ -29,6 +29,9 @@ app.whenReady().then(() => {
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, allowRunningInsecureContent: false, devTools: !app.isPackaged, spellcheck: false },
   });
   win.once('ready-to-show', () => win.show());
+  // If the app cannot load, say so on screen (a local message box; nothing is sent anywhere) instead of leaving a blank window.
+  win.webContents.on('did-fail-load', (_e, code, desc, url, isMainFrame) => { if (isMainFrame) { win.show(); dialog.showErrorBox('EchoVerse could not start', `The app files could not be loaded (${desc}, code ${code}).\n${url}`); } });
+  win.webContents.on('render-process-gone', (_e, d) => { win.show(); dialog.showErrorBox('EchoVerse stopped', `The window process ended unexpectedly (${d.reason}). Please restart the app.`); });
   win.loadURL(`${APP_ORIGIN}/index.html`);
 });
 
