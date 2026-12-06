@@ -41,7 +41,7 @@ export default function ScenePanel({ probe, spec, depthMm, onCommand, lowPerform
     const A = DEMO_PHANTOM;   // placeholder body slab; internal anatomy is intentionally not drawn
     const body = new THREE.Mesh(new THREE.BoxGeometry(A.bodyHalfX * 2, 120, A.bodyHalfZ * 2), new THREE.MeshStandardMaterial({ color: 0xd9b59a }));
     body.position.set(0, A.skinY - 60, 0); scene.add(body);
-    scene.add(Object.assign(new THREE.GridHelper(600, 12, 0x888888, 0xcccccc), { position: new THREE.Vector3(0, A.skinY - 120, 0) }));
+    const grid = new THREE.GridHelper(600, 12, 0x888888, 0xcccccc); grid.position.set(0, A.skinY - 120, 0); scene.add(grid);   // three.js: position is read-only, so it is set with .set(), never assigned
 
     const g = new THREE.Group(); probeGroup.current = g;
     const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(P.footprintMm, 80, 25), new THREE.MeshStandardMaterial({ color: 0x334155 })); bodyMesh.position.y = -40; g.add(bodyMesh);
