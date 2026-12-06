@@ -12,9 +12,10 @@ import { Debrief } from './pages/Debrief';
 import { History } from './pages/History';
 import { FirstLaunchNotice } from './pages/FirstLaunchNotice';
 import { PrivacyScreen } from './pages/Privacy';
+import { CreditsScreen } from './pages/Credits';
 import { ErrorBoundary } from './ErrorBoundary';
 
-type View = { name: 'catalogue' } | { name: 'briefing'; summary: CaseSummary } | { name: 'clinical'; launch: LaunchResult } | { name: 'workspace'; launch: LaunchResult } | { name: 'debrief'; attemptId: string; from?: 'history' } | { name: 'history' } | { name: 'settings' } | { name: 'privacy' };
+type View = { name: 'catalogue' } | { name: 'briefing'; summary: CaseSummary } | { name: 'clinical'; launch: LaunchResult } | { name: 'workspace'; launch: LaunchResult } | { name: 'debrief'; attemptId: string; from?: 'history' } | { name: 'history' } | { name: 'settings' } | { name: 'privacy' } | { name: 'credits' };
 
 function Shell({ store, allowDemo, noticeDue, onNoticeDismissed, textSize, onTextSize, onDeleted }: { store: LocalStore; allowDemo: boolean; noticeDue: boolean; onNoticeDismissed: () => void; textSize: TextSize; onTextSize: (s: TextSize) => void; onDeleted: () => void }) {
   const { t, lang } = useI18n();
@@ -35,8 +36,9 @@ function Shell({ store, allowDemo, noticeDue, onNoticeDismissed, textSize, onTex
         {view.name === 'workspace' && <Workspace store={store} launch={view.launch} onFinished={attemptId => setView({ name: 'debrief', attemptId })} />}
         {view.name === 'history' && <History attempts={attempts} cases={cases} onOpen={attemptId => setView({ name: 'debrief', attemptId, from: 'history' })} onBack={() => setView({ name: 'catalogue' })} />}
         {view.name === 'debrief' && <Debrief store={store} attemptId={view.attemptId} backLabel={view.from === 'history' ? t('history.backToHistory') : undefined} onBack={() => setView(view.from === 'history' ? { name: 'history' } : { name: 'catalogue' })} />}
-        {view.name === 'settings' && <Settings store={store} textSize={textSize} onTextSize={onTextSize} onOpenPrivacy={() => setView({ name: 'privacy' })} onBack={() => setView({ name: 'catalogue' })} onDeleted={() => { setAttempts([]); setView({ name: 'catalogue' }); onDeleted(); }} />}
+        {view.name === 'settings' && <Settings store={store} textSize={textSize} onTextSize={onTextSize} onOpenPrivacy={() => setView({ name: 'privacy' })} onOpenCredits={() => setView({ name: 'credits' })} onBack={() => setView({ name: 'catalogue' })} onDeleted={() => { setAttempts([]); setView({ name: 'catalogue' }); onDeleted(); }} />}
         {view.name === 'privacy' && <PrivacyScreen onBack={() => setView({ name: 'settings' })} />}
+        {view.name === 'credits' && <CreditsScreen onBack={() => setView({ name: 'settings' })} />}
       </>}
     </>
   );

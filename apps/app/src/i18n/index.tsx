@@ -1,13 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { en, type MessageKey } from './en';
 import { ar, type PluralBase } from './ar';
+import { enCredits, arCredits, type CreditsKey } from './credits';
 
 export type Lang = 'en' | 'ar';
 export const LANGS: Lang[] = ['en', 'ar'];
 export const DIR: Record<Lang, 'ltr' | 'rtl'> = { en: 'ltr', ar: 'rtl' };
 /** Each language is named in its own script, so a speaker can always find it. */
 export const LANG_NAME: Record<Lang, string> = { en: 'English', ar: 'العربية' };
-const TABLES: Record<Lang, Record<string, string | undefined>> = { en, ar };
+const TABLES: Record<Lang, Record<string, string | undefined>> = { en: { ...en, ...enCredits }, ar: { ...ar, ...arCredits } };
 export type Params = Record<string, string | number>;
 
 /** First supported language in the device's preference list; English if none. */
@@ -36,7 +37,7 @@ export function translatePlural(lang: Lang, base: PluralBase | string, count: nu
   return translate(lang, k, { ...params, count });
 }
 
-interface Ctx { lang: Lang; dir: 'ltr' | 'rtl'; setLang: (l: Lang) => void; t: (key: MessageKey, params?: Params) => string;
+interface Ctx { lang: Lang; dir: 'ltr' | 'rtl'; setLang: (l: Lang) => void; t: (key: MessageKey | CreditsKey, params?: Params) => string;
   tOr: (key: string, fallback: string, params?: Params) => string; tn: (base: PluralBase, count: number, params?: Params) => string; ltr: (s: string) => string }
 const make = (lang: Lang, setLang: (l: Lang) => void): Ctx => ({ lang, dir: DIR[lang], setLang, t: (k, p) => translate(lang, k, p),
   tOr: (k, fb, p) => (hasKey(lang, k) ? translate(lang, k, p) : format(fb, p, lang)), tn: (b, c, p) => translatePlural(lang, b, c, p), ltr: s => (lang === 'ar' ? `\u2066${s}\u2069` : s) });
