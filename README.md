@@ -5,9 +5,9 @@ A free, educational ultrasound practice app for **Windows and Android**. It runs
 Start here: `HANDOFF_REPORT.md` (full state and next steps). Product requirements: `docs/blueprint/` (v2.2 plus `V2_3_AMENDMENTS.md`, which wins on conflicts). Design: `ARCHITECTURE.md`, `docs/ARCHITECTURE_PROPOSAL.md` (v2.3), `docs/adr/`. Open-source projects and data we examined: `docs/SOURCE_REGISTER.md`. Open questions and honest limits: `CONTENT_GAPS.md`.
 
 ## Status (Milestones 0-6 and 7a done; offline conversion done)
-**Works and is tested (294 tests):** first-launch notice and Privacy screen, bilingual interface, local progress and attempt history with reopenable debriefs, case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers, hints and reveals with costs shown first, case submission, local scoring, debrief. Windows and Android shell configurations with security tests. A release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
+**Works and is tested (296 tests):** first-launch notice and Privacy screen, bilingual interface, local progress and attempt history with reopenable debriefs, case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers, hints and reveals with costs shown first, case submission, local scoring, debrief. Windows and Android shell configurations with security tests. A release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
 **Not built yet:** resume of an unfinished attempt, versioned scorers, progress export/import, accessibility audit, credits screen, CT-derived image source, more cases.
-**Known blocker:** `npm audit` reports 2 critical and 2 high findings (all fixes are major upgrades; see `NPM_AUDIT_TRIAGE.md`).
+**Dependency security:** `npm audit --audit-level=high` is clean in all three places (gate G10); 11 moderate findings remain in the Windows installer's build tooling and do not ship in the app (see `NPM_AUDIT_TRIAGE.md`).
 **Never run by a person on a real device:** the 3D scene, the Windows installer, the Android APK, and that the app opens with networking disabled.
 
 ## Licence
@@ -29,7 +29,7 @@ Source code: **Apache-2.0** (`LICENSE`, `NOTICE`). Case content authored by the 
 ## Everyday commands
 ```bash
 npm ci
-npm run typecheck && npm test            # every suite (294 tests)
+npm run typecheck && npm test            # every suite (296 tests)
 npm run validate:content
 npm run build -w apps/app                # runs the release gate, then tsc, vite and the dist check
 ```
