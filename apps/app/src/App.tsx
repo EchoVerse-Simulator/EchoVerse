@@ -12,6 +12,7 @@ import { Debrief } from './pages/Debrief';
 import { History } from './pages/History';
 import { FirstLaunchNotice } from './pages/FirstLaunchNotice';
 import { PrivacyScreen } from './pages/Privacy';
+import { ErrorBoundary } from './ErrorBoundary';
 
 type View = { name: 'catalogue' } | { name: 'briefing'; summary: CaseSummary } | { name: 'clinical'; launch: LaunchResult } | { name: 'workspace'; launch: LaunchResult } | { name: 'debrief'; attemptId: string; from?: 'history' } | { name: 'history' } | { name: 'settings' } | { name: 'privacy' };
 
@@ -69,5 +70,5 @@ function Body({ loadError, store, allowDemo, initialNoticeDue, initialTextSize }
   useEffect(() => { document.documentElement.dataset.textSize = textSize; }, [textSize]);
   if (loadError) return <main className="card"><h1>{t('app.storageUnavailable.title')}</h1><p role="alert" className="error">{t('app.storageUnavailable.body')}</p></main>;
   const dismiss = () => { setNoticeDue(false); void store.setSetting(NOTICE_SETTING, String(FIRST_LAUNCH_NOTICE_VERSION)).catch(() => {}); };
-  return <Shell store={store} allowDemo={allowDemo} noticeDue={noticeDue} onNoticeDismissed={dismiss} textSize={textSize} onTextSize={setTextSize} onDeleted={() => { setNoticeDue(true); setTextSize('normal'); }} />;
+  return <ErrorBoundary><Shell store={store} allowDemo={allowDemo} noticeDue={noticeDue} onNoticeDismissed={dismiss} textSize={textSize} onTextSize={setTextSize} onDeleted={() => { setNoticeDue(true); setTextSize('normal'); }} /></ErrorBoundary>;
 }
