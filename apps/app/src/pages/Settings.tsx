@@ -7,7 +7,7 @@ export type TextSize = 'normal' | 'large';
 export const TEXT_SIZE_SETTING = 'textSize';
 export const parseTextSize = (v: string | null): TextSize => (v === 'large' ? 'large' : 'normal');
 
-export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onBack, onDeleted }: { store: LocalStore; textSize: TextSize; onTextSize: (s: TextSize) => void; onOpenPrivacy: () => void; onBack: () => void; onDeleted: () => void }) {
+export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onOpenCredits, onBack, onDeleted }: { store: LocalStore; textSize: TextSize; onTextSize: (s: TextSize) => void; onOpenPrivacy: () => void; onOpenCredits: () => void; onBack: () => void; onDeleted: () => void }) {
   const { t, ltr } = useI18n();
   const [confirming, setConfirming] = useState(false); const [msg, setMsg] = useState<string | null>(null);
   async function wipe() {
@@ -25,6 +25,8 @@ export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onBack, o
       <p>{t('settings.textSize')}: <button aria-pressed={textSize === 'normal'} onClick={() => pick('normal')}>{t('settings.textSize.normal')}</button> <button aria-pressed={textSize === 'large'} onClick={() => pick('large')}>{t('settings.textSize.large')}</button></p>
       <h2>{t('settings.privacy')}</h2>
       <p><button onClick={onOpenPrivacy}>{t('settings.privacyOpen')}</button></p>
+      <h2>{t('settings.credits')}</h2>
+      <p><button onClick={onOpenCredits}>{t('settings.creditsOpen')}</button></p>
       <h2>{t('settings.about')}</h2>
       <dl><div><dt>{t('settings.version')}</dt><dd>{ltr(`${APP_VERSION} (${detectPlatform()})`)}</dd></div></dl>
       <h2>{t('settings.data')}</h2>

@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "note": "Credits for third-party images, 3D models, clips and data shipped in content/. Any file in content/ other than player.json, grading.json, credits.json, .md/.txt notes and LICENSE files must be listed here or the build stops. Licences allowed: CC0-1.0, CC-BY-4.0, MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause.",
+  "assets": []
+}
