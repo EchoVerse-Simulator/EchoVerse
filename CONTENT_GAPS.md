@@ -1,4 +1,4 @@
-# Content gaps, limits and open questions (update at every milestone; last 6 Dec 2026)
+# Content gaps, limits and open questions (update at every milestone; last 7 Dec 2026)
 
 ## Placeholder content
 - `demo-case-001` (v6): a **synthetic phantom**. Its diagnosis, findings, hints and the 100 mm "reference length" come from how the phantom was built, not from clinical evidence. Status: draft, no reviewer. Arabic written by the software team. Hidden from release builds unless `VITE_ALLOW_DEMO_CONTENT=true`. It gives the "reasoning" score domain no weight.
@@ -19,8 +19,9 @@
 Versioned scorers, resume of an unfinished attempt, credits screen, progress export/import, accessibility audit, reasoning rubric, support-contact text pointing to the Issues page, CT-derived image source, Doppler, M-mode, more probes, Android motion-sensor probe, case-builder command and authoring tool, more languages.
 
 ## Verification gaps (honest list)
-- **The 3D scene has never been seen by a person** in a browser or on a device.
-- **CI (commit `7426d32`, owner-reported all green) built the Windows installer (Electron 45) and a debug APK.** The assistant has not seen the logs or artifacts. **Neither has been run by a person.** The Android app has never run without the INTERNET permission; the offline conversion has never been confirmed on a real device with networking off. **The owner chose (6 Dec) to delay these device tests until after the last milestone.**
+- **Two blank-screen bugs (Android 3D scene, Windows shell) were found on 7 Dec** by running the real app in Chromium and Electron; both are fixed, covered by new tests, and the owner reports (CI all green) that the Windows installer and the Android APK then ran, showed the 3D model and ran the simulator on a real Android phone and a real older Windows PC (`docs/PLATFORM_REQUIREMENTS_AND_DEBUGGING.md`). The assistant has not seen CI logs or artifacts.
+- **Still not confirmed on a device:** use with networking switched off; whether the installed APK holds the INTERNET permission (our manifest declares none; the merged manifest was not inspected); Windows uninstall deleting the data; frame rate and size budgets; Arabic right-to-left layout by a person. **The full device test waits until after the last milestone (owner's decision, 6 Dec).**
+- Screenshots the assistant has seen were rendered by software in a virtual display, not by a real GPU.
 - The CI run on branch `archive/registration-service` fails one old registration test. The branch is a frozen history snapshot and nothing may be deployed from it; the failure is not being fixed.
 - **Windows uninstall:** the installer config now has `deleteAppDataOnUninstall: true` (done, with a test), matching the notice ("Uninstalling removes all data"). From the installer template, a normal uninstall removes `%APPDATA%\EchoVerse` and `%APPDATA%\usim-desktop`, and an upgrade install keeps the data. **Not yet confirmed on a real PC** (delayed device test; `docs/BUILD_AND_RELEASE.md` section 5, step 9). On Android, uninstalling removes app data by the operating system's own rules (also unconfirmed on a device).
 - No performance measurement on low-end devices; no install-size budget.
@@ -38,8 +39,8 @@ Versioned scorers, resume of an unfinished attempt, credits screen, progress exp
 ## Decisions still needed from the operator
 1. ~~Record the Arabic approval~~ (done 6 Dec).
 2. Windows uninstall: implemented; confirm on a PC in the delayed device test (no action now).
-3. Confirm SignPath's identity requirements from their own terms before applying; until then unsigned + checksums.
+3. SignPath: terms read on 6 Dec (summary in `docs/PLATFORM_REQUIREMENTS_AND_DEBUGGING.md`); the owner agreed on 7 Dec to stay unsigned + published checksums until the project is released and established. What the application form asks for is still unknown.
 4. Create and back up (3-2-1, outside the repository) the Android signing key at the release-candidate milestone.
 5. Name a clinical reviewer per specialty before any case ships.
-6. Real-device tests with networking off, including Android without INTERNET: **delayed to after the last milestone by his decision**; a quick open-and-see-the-3D-scene check before the CT-derived spike is recommended.
+6. Full real-device tests with networking off, including Android without INTERNET: delayed to after the last milestone by his decision. The quick open-and-see-the-3D-scene check was done on 7 Dec (it found and fixed two blank-screen bugs).
 7. Approve the CT-derived spike once the TotalSegmentator licence is confirmed.
