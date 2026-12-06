@@ -12,7 +12,7 @@
 - Teaching notes, presets, probe geometries, image physics and hint wording are written by the software team and not reviewed by a sonographer or educator.
 
 ## Language and right-to-left
-- English main, Arabic second. The Arabic was written by the software team. The Arabic reviewer (native speaker, medical doctor) approved the notice/Privacy/History list on 2026-12-05 **with two wording changes** (no "profile" or "account"; "saved images"). **Four strings were re-worded to apply them; he approved them on 6 Dec ("OK") but the approval is not yet recorded in `ARABIC_STRINGS_FOR_REVIEW.md`.** Older Arabic (catalogue, workspace, scoring feedback, debrief) is still unreviewed. A second native speaker should co-review high-stakes content. Western digits are used in both languages (to confirm with users).
+- English main, Arabic second. The Arabic was written by the software team. The Arabic reviewer (native speaker, medical doctor) approved the notice/Privacy/History list on 2026-12-05 **with two wording changes** (no "profile" or "account"; "saved images"). **Four strings were re-worded to apply them; Arabic reviewer A approved them on 6 Dec ("OK"), recorded in `ARABIC_STRINGS_FOR_REVIEW.md`.** Older Arabic (catalogue, workspace, scoring feedback, debrief) is still unreviewed. A second native speaker should co-review high-stakes content. Western digits are used in both languages (to confirm with users).
 - RTL layout is tested for direction, translation and numbers, but **no person has looked at it** on a real screen, and the 3D view in RTL is unchecked.
 
 ## Not built yet
@@ -22,7 +22,7 @@ Versioned scorers, resume of an unfinished attempt, credits screen, progress exp
 - **The 3D scene has never been seen by a person** in a browser or on a device.
 - **CI (commit `7426d32`, owner-reported all green) built the Windows installer (Electron 45) and a debug APK.** The assistant has not seen the logs or artifacts. **Neither has been run by a person.** The Android app has never run without the INTERNET permission; the offline conversion has never been confirmed on a real device with networking off. **The owner chose (6 Dec) to delay these device tests until after the last milestone.**
 - The CI run on branch `archive/registration-service` fails one old registration test. The branch is a frozen history snapshot and nothing may be deployed from it; the failure is not being fixed.
-- **Known inconsistency:** the notice says uninstalling removes all data, but the Windows installer config has `deleteAppDataOnUninstall: false`. **Decision (6 Dec): set it to true; not yet done.**
+- **Windows uninstall:** the installer config now has `deleteAppDataOnUninstall: true` (done, with a test), matching the notice ("Uninstalling removes all data"). From the installer template, a normal uninstall removes `%APPDATA%\EchoVerse` and `%APPDATA%\usim-desktop`, and an upgrade install keeps the data. **Not yet confirmed on a real PC** (delayed device test; `docs/BUILD_AND_RELEASE.md` section 5, step 9). On Android, uninstalling removes app data by the operating system's own rules (also unconfirmed on a device).
 - No performance measurement on low-end devices; no install-size budget.
 - No legal review of "educational simulator, not a medical device" or the Privacy screen.
 - `npm audit`: 0 high or critical findings in all three places after the 6 Dec upgrade (gate G10 passes; `NPM_AUDIT_TRIAGE.md`). **The `tar` overrides and Electron 45 build in CI, but the installer has not been run by a person.**
@@ -36,8 +36,8 @@ Versioned scorers, resume of an unfinished attempt, credits screen, progress exp
 - CT-derived images, when added, are approximations and must say so.
 
 ## Decisions still needed from the operator
-1. Record the Arabic approval (assistant task, no action from him).
-2. Windows uninstall: decided (delete data); implement and later confirm on a PC.
+1. ~~Record the Arabic approval~~ (done 6 Dec).
+2. Windows uninstall: implemented; confirm on a PC in the delayed device test (no action now).
 3. Confirm SignPath's identity requirements from their own terms before applying; until then unsigned + checksums.
 4. Create and back up (3-2-1, outside the repository) the Android signing key at the release-candidate milestone.
 5. Name a clinical reviewer per specialty before any case ships.

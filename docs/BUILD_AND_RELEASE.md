@@ -20,7 +20,7 @@ npm run build -w apps/app
 ```
 cd apps/desktop && npm install && npm run dist      # output: apps/desktop/release/*.exe
 ```
-Unsigned installers show a SmartScreen warning (see the signing guide; SignPath Foundation needs a public repository, and its identity requirements are not yet confirmed from its own terms). The installer works with no internet. The app never checks for updates; users install new versions manually and keep their data. **Uninstall behaviour:** `electron-builder.yml` currently sets `deleteAppDataOnUninstall: false`, which contradicts the notice ("Uninstalling removes all data"); resolve before release (see `CONTENT_GAPS.md`).
+Unsigned installers show a SmartScreen warning (see the signing guide; SignPath Foundation needs a public repository, and its identity requirements are not yet confirmed from its own terms). The installer works with no internet. The app never checks for updates; users install new versions manually and keep their data. **Uninstall behaviour:** `electron-builder.yml` sets `deleteAppDataOnUninstall: true`, so uninstalling removes the app's data, as the notice says (a test, `apps/desktop/installer-config.test.mjs`, keeps it true). Reading the installer template shipped with electron-builder 26: a normal uninstall deletes `%APPDATA%\EchoVerse` and `%APPDATA%\usim-desktop` (the product-name and package-name folders); installing a newer build over an older one keeps the data, because the old uninstaller is then run with `--updated`. **Not yet confirmed on a real PC** (see section 5, steps 6 and 9).
 
 ## 4. Android package (needs JDK 17+ and the Android SDK; or the CI `android-apk` job)
 ```
@@ -38,7 +38,7 @@ cd apps/android && npm install && npm run apk:debug     # test build: android/ap
 6. Restart the device; data is still there. Install a newer build over the old one; data is still there (this exercises the storage upgrade).
 7. On Android, confirm the app starts with no INTERNET permission (see Status).
 8. Check the 3D view and frame rate on the lowest-end device; use Low-performance mode if needed.
-9. On Windows, uninstall and check whether app data remains (see section 3).
+9. On Windows, uninstall from Settings → Apps. Then check that `%APPDATA%\EchoVerse` and `%APPDATA%\usim-desktop` no longer exist (the app's data must be gone). Reinstall and confirm the first-launch notice appears again and History is empty. Also check the other direction (step 6): installing a newer build *over* the old one must keep the data.
 10. Publish SHA-256 checksums with the installers.
 
 ## 6. Release checklist
