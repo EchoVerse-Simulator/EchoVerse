@@ -1,6 +1,6 @@
 # Arabic strings for review
 
-**Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes and need a final read-through. Second native co-reviewer is planned for high-stakes content.
+**Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes; **Arabic reviewer A read them and approved them ("OK") on 2026-12-06**, recorded in the last column. Second native co-reviewer is planned for high-stakes content.
 
 **What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
@@ -16,25 +16,26 @@ For each row, write OK or the corrected Arabic in the last column.
 | Key | English | Arabic | Status | Note | Review (OK / correction) |
 |---|---|---|---|---|---|
 | `notice.title` | Before you start | قبل أن تبدأ | NEW |  | |
-| `notice.collects` | EchoVerse collects no data. Everything — your progress, attempts and saved images — stays on this device. | لا يجمع EchoVerse أي بيانات. كل شيء — تقدّمك ومحاولاتك وصورك المحفوظة — يبقى على هذا الجهاز. | REWORDED 5 Dec (was: صورك الملتقطة) |  | |
+| `notice.collects` | EchoVerse collects no data. Everything — your progress, attempts and saved images — stays on this device. | لا يجمع EchoVerse أي بيانات. كل شيء — تقدّمك ومحاولاتك وصورك المحفوظة — يبقى على هذا الجهاز. | REWORDED 5 Dec (was: صورك الملتقطة) |  | OK (approved by Arabic reviewer A, 6 Dec 2026) |
 | `notice.network` | The app makes no network connections. | لا يُجري التطبيق أي اتصالات بالشبكة. | NEW |  | |
 | `notice.local` | Local data is unencrypted and protected only by your device's user separation. Uninstalling removes all data. | البيانات المحلية غير مشفّرة ولا يحميها سوى فصل المستخدمين في جهازك. إزالة التطبيق تحذف جميع البيانات. | NEW |  | |
 | `notice.medical` | This app is an educational simulator, not a medical device or a diagnostic tool. | هذا التطبيق محاكٍ تعليمي، وليس جهازًا طبيًا ولا أداة تشخيص. | NEW |  | |
 | `notice.readPrivacy` | Read the full Privacy screen | اقرأ شاشة الخصوصية كاملةً | NEW |  | |
 | `notice.ok` | OK | حسنًا | NEW | The single button that dismisses the notice | |
 
+
 ## B. Privacy screen (Settings → Privacy)
 
 | Key | English | Arabic | Status | Note | Review (OK / correction) |
 |---|---|---|---|---|---|
 | `privacy.noData.label` | No data is collected | لا تُجمَع أي بيانات | NEW |  | |
-| `privacy.noData.text` | EchoVerse collects no data. It has no sign-in, no registration, no analytics, no crash reporting and no update checks. | لا يجمع EchoVerse أي بيانات. لا يتطلب التطبيق تسجيل دخول ولا تسجيلًا، ولا يتضمّن تحليلات ولا تقارير أعطال ولا فحصًا للتحديثات. | REWORDED 5 Dec (was: لا توجد حسابات ولا تسجيل ...) |  | |
+| `privacy.noData.text` | EchoVerse collects no data. It has no sign-in, no registration, no analytics, no crash reporting and no update checks. | لا يجمع EchoVerse أي بيانات. لا يتطلب التطبيق تسجيل دخول ولا تسجيلًا، ولا يتضمّن تحليلات ولا تقارير أعطال ولا فحصًا للتحديثات. | REWORDED 5 Dec (was: لا توجد حسابات ولا تسجيل ...) |  | OK (approved by Arabic reviewer A, 6 Dec 2026) |
 | `privacy.network.label` | No network connections | لا اتصالات بالشبكة | NEW |  | |
 | `privacy.network.text` | The app makes no network connections and works fully offline. | لا يُجري التطبيق أي اتصالات بالشبكة، ويعمل دون اتصال بالإنترنت بالكامل. | NEW |  | |
 | `privacy.local.label` | Stored on this device | مخزَّنة على هذا الجهاز | NEW |  | |
-| `privacy.local.text` | Your attempts, recorded scanning sessions, saved images, language and display settings are stored only on this device, in the app's own storage. | تُحفظ محاولاتك وجلسات المسح المسجّلة والصور المحفوظة وإعدادات اللغة والعرض على هذا الجهاز فقط، داخل مساحة التخزين الخاصة بالتطبيق. | REWORDED 5 Dec (was: الصور الملتقطة) |  | |
+| `privacy.local.text` | Your attempts, recorded scanning sessions, saved images, language and display settings are stored only on this device, in the app's own storage. | تُحفظ محاولاتك وجلسات المسح المسجّلة والصور المحفوظة وإعدادات اللغة والعرض على هذا الجهاز فقط، داخل مساحة التخزين الخاصة بالتطبيق. | REWORDED 5 Dec (was: الصور الملتقطة) |  | OK (approved by Arabic reviewer A, 6 Dec 2026) |
 | `privacy.unencrypted.label` | Not encrypted | غير مشفّرة | NEW |  | |
-| `privacy.unencrypted.text` | Local data is unencrypted and protected only by your device's user separation (the operating system keeps one user's app data apart from another's). Anyone who can sign in to your device as you may be able to read it. | البيانات المحلية غير مشفّرة ولا يحميها سوى فصل المستخدمين في جهازك (يفصل نظام التشغيل بيانات تطبيقات كل مستخدم عن الآخر). وقد يتمكّن أي شخص يستطيع تسجيل الدخول إلى جهازك بصفتك من قراءتها. | REWORDED 5 Dec (was: إلى حساب جهازك) |  | |
+| `privacy.unencrypted.text` | Local data is unencrypted and protected only by your device's user separation (the operating system keeps one user's app data apart from another's). Anyone who can sign in to your device as you may be able to read it. | البيانات المحلية غير مشفّرة ولا يحميها سوى فصل المستخدمين في جهازك (يفصل نظام التشغيل بيانات تطبيقات كل مستخدم عن الآخر). وقد يتمكّن أي شخص يستطيع تسجيل الدخول إلى جهازك بصفتك من قراءتها. | REWORDED 5 Dec (was: إلى حساب جهازك) |  | OK (approved by Arabic reviewer A, 6 Dec 2026) |
 | `privacy.uninstall.label` | Removing your data | حذف بياناتك | NEW |  | |
 | `privacy.uninstall.text` | Uninstalling the app removes all of its data. You can also delete everything from Settings at any time. | إزالة التطبيق تحذف جميع بياناته. ويمكنك أيضًا حذف كل شيء من الإعدادات في أي وقت. | NEW |  | |
 | `privacy.medical.label` | Not a medical device | ليس جهازًا طبيًا | NEW |  | |
@@ -83,4 +84,4 @@ For each row, write OK or the corrected Arabic in the last column.
 
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  Pending: final read-through of the 4 REWORDED strings  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  Pending: none for this list  ·  Second reviewer: none yet
