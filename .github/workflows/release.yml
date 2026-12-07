@@ -1,0 +1,132 @@
+# Builds the Windows installer and the Android APK when a version tag is pushed, and opens a DRAFT release with SHA-256 checksums.
+# Nothing is published automatically: the owner reviews the draft and presses "Publish".
+#
+# How to use:  create a tag such as  v0.5.0  (must match the version in apps/app/package.json and apps/desktop/package.json)
+#              or  v0.5.0-demo.1  to include the synthetic, non-clinical demo case in the build (marked as a pre-release).
+# Builds are UNSIGNED (Windows) and debug-signed (Android): no signing keys exist yet (docs/SIGNING_AND_DISTRIBUTION.md).
+# Running it by hand (Actions tab -> release -> Run workflow) builds and uploads the files as workflow artifacts but creates no release.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # Release builds leave the demo case out unless the tag name contains "-demo". The app makes no network connections, so no addresses or secrets are needed.
+  VITE_ALLOW_DEMO_CONTENT: ${{ contains(github.ref_name, '-demo') && 'true' || '' }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Tag must match the app versions
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          node -e "
+            const tag = process.env.GITHUB_REF_NAME.replace(/^v/, '').replace(/-.*$/, '');
+            const v = p => require('./' + p + '/package.json').version;
+            const bad = ['apps/app', 'apps/desktop'].filter(p => v(p) !== tag);
+            if (bad.length) { console.error('Tag ' + process.env.GITHUB_REF_NAME + ' does not match the version in: ' + bad.map(p => p + ' (' + v(p) + ')').join(', ')); process.exit(1); }
+            console.log('Tag matches version ' + tag);"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run validate:content
+      - run: npm run build -w apps/app
+      - run: npm run check:dist
+      # Gate G10: no high or critical dependency findings (root workspaces and both shells).
+      - run: npm audit --audit-level=high
+      - run: npm ci && npm audit --audit-level=high
+        working-directory: apps/desktop
+      - run: npm ci && npm audit --audit-level=high
+        working-directory: apps/android
+  windows:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w apps/app
+      - run: npm ci
+        working-directory: apps/desktop
+      - run: npm run dist
+        working-directory: apps/desktop
+      - name: Name the installer and write its SHA-256 checksum
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $src = Get-ChildItem apps/desktop/release/*.exe | Select-Object -First 1
+          New-Item -ItemType Directory -Force out | Out-Null
+          $name = "EchoVerse-$tag-windows-x64-setup.exe"
+          Copy-Item $src.FullName "out/$name"
+          $hash = (Get-FileHash "out/$name" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name" | Out-File -Encoding ascii "out/$name.sha256"
+          Get-Content "out/$name.sha256"
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out/*, if-no-files-found: error }
+  android:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build -w apps/app
+      - run: npm ci
+        working-directory: apps/android
+      - run: npm run apk:debug
+        working-directory: apps/android
+      - name: Name the APK and write its SHA-256 checksum
+        run: |
+          mkdir -p out
+          name="EchoVerse-${{ github.ref_name }}-android-debug.apk"
+          cp apps/android/android/app/build/outputs/apk/debug/*.apk "out/$name"
+          (cd out && sha256sum "$name" > "$name.sha256" && cat "$name.sha256")
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out/*, if-no-files-found: error }
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - name: Collect checksums and write the release notes
+        run: |
+          cd files && cat *.sha256 > SHA256SUMS.txt && rm -- *.sha256 && cat SHA256SUMS.txt && cd ..
+          demo=""
+          case "${{ github.ref_name }}" in *-demo*) demo="yes";; esac
+          {
+            echo "EchoVerse ${{ github.ref_name }}: free, open-source, fully offline ultrasound-education simulator. **Not a medical device.**"
+            echo
+            if [ -n "$demo" ]; then echo "> **Test build.** It includes the synthetic, non-clinical demo case, which has not been clinically reviewed. Do not use it for clinical education or assessment."; echo; fi
+            echo "**These files are not code-signed.**"
+            echo "- Windows: SmartScreen may warn that the publisher is unknown. Check the SHA-256 below before installing."
+            echo "- Android: the APK is a *debug-signed* test build (no release key exists yet); it is for testing, not for store distribution."
+            echo
+            echo "**Verify a download.** Windows (PowerShell): \`Get-FileHash <file> -Algorithm SHA256\`. Linux/macOS: \`sha256sum <file>\`. The result must equal the matching line in \`SHA256SUMS.txt\`."
+            echo
+            echo "The app makes no network connections and collects no data. Licences: code Apache-2.0; project-written content CC BY 4.0 (see the in-app Credits and licences screen)."
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat files/SHA256SUMS.txt
+            echo '```'
+          } > notes.md
+      - name: Create the draft release (not published)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags="--draft"
+          case "${{ github.ref_name }}" in *-*) flags="$flags --prerelease";; esac
+          gh release create "${{ github.ref_name }}" $flags --repo "${{ github.repository }}" --title "EchoVerse ${{ github.ref_name }}" --notes-file notes.md files/*
