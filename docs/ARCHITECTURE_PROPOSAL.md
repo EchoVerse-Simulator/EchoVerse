@@ -37,7 +37,11 @@ See `docs/SOURCE_REGISTER.md`. The closest project is Insonate (MIT, TypeScript,
 | publish | Anonymous public repo, licences, id rename | **done** (6 Dec) |
 | docs | Source Register, ADR 0008/0009, v2.3 amendments | **done** (6 Dec) |
 | deps | vite 8, vitest 5, zod 4, Electron 45, electron-builder 26; G10 enforced in CI | **done** (CI green per owner; installer not run by a person) |
-| next | Windows uninstall fix and Arabic approval record; Milestone 7 rest (credits screen first); release workflow; CT-derived spike; Milestone 8 with **all device tests together, networking off** (delayed by owner) | planned |
+| fix | Windows uninstall deletes app data (config + test); Arabic approval of the four re-worded strings recorded | **done** (session 4; uninstall behaviour not yet run on a PC) |
+| fix | Blank screens on Android (3D scene) and Windows (shell file loading) found and fixed; on-screen error screen; real-scene tests; Electron smoke test | **done** (7 Dec; owner reports both apps then ran on a real phone and a real PC) |
+| 7c | Credits and licences screen; build stops on a disallowed licence or an uncredited content asset | **done** (7 Dec) |
+| 7d | Release workflow (`release.yml`, draft release with SHA-256 checksums) | written and linted; **not yet in the repository** (the owner adds it on github.com) |
+| next | Rest of Milestone 7 (versioned scorers, resume, progress export/import, accessibility); CT-derived spike (licence confirmed 7 Dec); Milestone 8 incl. Capacitor 7 to 8 and **all device tests together, networking off** (delayed by owner) | planned |
 
 ## 5. What I need from the owner
 See `HANDOFF_REPORT.md` section 12.

@@ -1,4 +1,4 @@
-# Source Register: open-source projects and datasets (checked 5 December 2026)
+# Source Register: open-source projects and datasets (checked 5 December 2026; TotalSegmentator licence re-verified 7 December 2026)
 
 **How this was made.** Each repository below was cloned (shallow) and its licence file, last commit date, language mix and README were read directly. Dataset licences were checked on the web. Claims copied from chat answers (`opensource.txt`) are marked **unverified** unless re-checked. **A licence found here is not legal advice;** before any asset or code ships, re-read the licence text and record it in the case's `LICENSES.md` and in `NOTICE`.
 
@@ -25,13 +25,13 @@ Reuse policy: `docs/adr/0008-reuse-policy-for-open-source.md`. Image-source deci
 
 | Asset | Licence | Use | Status |
 |---|---|---|---|
-| **TotalSegmentator CT dataset v2** (Zenodo `10047292`; 1,228 CTs, 117 structures, 23.6 GB; University Hospital Basel) | **CC BY 4.0** per Insonate and the Academic Torrents listing. The Zenodo page text I fetched did not show the licence field. | CT plus organ labels for CT-derived 3D body and images. Attribution required (Wasserthal et al., *Radiology: AI* 2023). | **Confirm on the Zenodo record, then usable with a credits entry.** |
+| **TotalSegmentator CT dataset v2** (Zenodo `10047292`; 1,228 CTs, 117 structures, 23.6 GB; University Hospital Basel) | **CC BY 4.0, verified 7 Dec 2026 on the Zenodo record itself** (record 10047292, Rights → License: "Creative Commons Attribution 4.0 International"). The page says a newer version exists; its licence was not read. Real clinical CT from routine care: attribution is required (credits screen) and derived images must carry the ADR 0009 label. | CT plus organ labels for CT-derived 3D body and images. Attribution required (Wasserthal et al., *Radiology: AI* 2023). | **Licence confirmed 7 Dec. Usable with a credits entry (`content/credits.json`) and the ADR 0009 label.** |
 | **TRUSTED** (*Scientific Data* 2025; paired 3D transabdominal ultrasound + CT of 96 kidneys, 48 patients; de-identified; about 16 GB) | **Not found** in what I read | The only real-ultrasound source found that matches "normal kidney, long axis". | **Licence unverified.** Do not use until read and recorded. |
 | BodyParts3D | Stated CC BY 4.0 by SCAHN | 3D organ meshes. | Unverified at source; share-alike risk to check. |
 | SPL Abdominal Atlas | 3D Slicer licence | CT atlas with labels. | Needs review. |
 
 ## C. What this does and does not fill
-- **3D body:** yes, from TotalSegmentator-class CT with labels (after licence confirmation).
+- **3D body:** yes, from TotalSegmentator-class CT with labels (licence confirmed 7 Dec 2026; see the TotalSegmentator row).
 - **Ultrasound image tied to the same pose:** yes, as a **CT-derived approximation** (never real ultrasound; labelled as such).
 - **Real clinical ultrasound clips:** **not filled.** No redistributable clip library was found. TRUSTED (kidney, 3D volumes) is a lead, licence unverified.
 - **Clinical cases:** not filled. Case text in other projects is not clinically reviewed and is not adopted. A named clinical reviewer is still needed.
