@@ -5,8 +5,8 @@
 
 ## Missing content
 - No clinically reviewed case and **no clinical reviewer**. How to get content: `docs/CONTENT_SOURCING_GUIDE.md`.
-- No licensed 3D anatomy meshes (placeholder shapes) and no licensed ultrasound images. **Candidates found 6 Dec** (`docs/SOURCE_REGISTER.md`): TotalSegmentator CT with organ labels (CC BY 4.0, to confirm on the record) for CT-derived 3D body and images; TRUSTED for real kidney ultrasound (**licence unverified**). **No redistributable real-clip library was found.**
-- Credits must be shown in the app before any outside asset ships (the credits screen is not built).
+- No licensed 3D anatomy meshes (placeholder shapes) and no licensed ultrasound images. **Candidates found 6 Dec** (`docs/SOURCE_REGISTER.md`): TotalSegmentator CT with organ labels (**CC BY 4.0, confirmed 7 Dec on the Zenodo record 10047292**) for CT-derived 3D body and images; TRUSTED for real kidney ultrasound (**licence unverified**). **No redistributable real-clip library was found.**
+- Credits: the in-app **Credits and licences** screen exists (7 Dec). The build stops on a disallowed software licence or on any uncredited image/model/data file in `content/`. No third-party asset ships yet; its Arabic wording will need review when one is added.
 - No guideline or reference-range sources cited.
 - Scoring defaults are engineering choices awaiting educator review (domain weights, hint/reveal penalties, probe/preset 10% each, half credit for a mirrored image, the split inside one measurement, the acquisition fade).
 - Teaching notes, presets, probe geometries, image physics and hint wording are written by the software team and not reviewed by a sonographer or educator.
@@ -16,7 +16,7 @@
 - RTL layout is tested for direction, translation and numbers, but **no person has looked at it** on a real screen, and the 3D view in RTL is unchecked.
 
 ## Not built yet
-Versioned scorers, resume of an unfinished attempt, credits screen, progress export/import, accessibility audit, reasoning rubric, support-contact text pointing to the Issues page, CT-derived image source, Doppler, M-mode, more probes, Android motion-sensor probe, case-builder command and authoring tool, more languages.
+Versioned scorers, resume of an unfinished attempt, progress export/import, accessibility audit, reasoning rubric, support-contact text pointing to the Issues page, CT-derived image source, Doppler, M-mode, more probes, Android motion-sensor probe, case-builder command and authoring tool, more languages.
 
 ## Verification gaps (honest list)
 - **Two blank-screen bugs (Android 3D scene, Windows shell) were found on 7 Dec** by running the real app in Chromium and Electron; both are fixed, covered by new tests, and the owner reports (CI all green) that the Windows installer and the Android APK then ran, showed the 3D model and ran the simulator on a real Android phone and a real older Windows PC (`docs/PLATFORM_REQUIREMENTS_AND_DEBUGGING.md`). The assistant has not seen CI logs or artifacts.
@@ -43,4 +43,6 @@ Versioned scorers, resume of an unfinished attempt, credits screen, progress exp
 4. Create and back up (3-2-1, outside the repository) the Android signing key at the release-candidate milestone.
 5. Name a clinical reviewer per specialty before any case ships.
 6. Full real-device tests with networking off, including Android without INTERNET: delayed to after the last milestone by his decision. The quick open-and-see-the-3D-scene check was done on 7 Dec (it found and fixed two blank-screen bugs).
-7. Approve the CT-derived spike once the TotalSegmentator licence is confirmed.
+7. CT-derived spike: approved by the owner (7 Dec) and the TotalSegmentator licence is now confirmed. Not started. The assistant's sandbox cannot reach zenodo.org (not on its allowed-domain list), and the dataset is 23.6 GB, so the owner must enable that domain or provide a small subset.
+8. Release workflow (`release.yml`) and the CI smoke job (`ci.yml`) are written and linted but could not be pushed by the connector; the owner must add them through GitHub's web page (see `docs/BUILD_AND_RELEASE.md` section 7).
+9. Upgrade Capacitor 7 to 8 (v7 extended support ended 8 Dec 2026); agreed in principle, not scheduled.

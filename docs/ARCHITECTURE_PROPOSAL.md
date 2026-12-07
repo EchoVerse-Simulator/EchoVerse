@@ -23,7 +23,7 @@ Replaces v2.2. It records the state after Milestone 6, Milestone 7a, the offline
 | CI | `ci.yml` on every push: typecheck, tests, content gate, build, check-dist, audits; unsigned Windows installer and debug APK as artifacts | Owner builds on GitHub Actions |
 
 ## 2. Open-source findings in one paragraph
-See `docs/SOURCE_REGISTER.md`. The closest project is Insonate (MIT, TypeScript, CT-derived, bilingual, offline). It confirms the approach is feasible in our stack but cannot be dropped in: it uses the camera, a service worker and `fetch()`. Real-ultrasound data remains the gap. TotalSegmentator (CC BY 4.0, to confirm) supplies labelled CT. TRUSTED supplies real kidney ultrasound but its licence is unverified.
+See `docs/SOURCE_REGISTER.md`. The closest project is Insonate (MIT, TypeScript, CT-derived, bilingual, offline). It confirms the approach is feasible in our stack but cannot be dropped in: it uses the camera, a service worker and `fetch()`. Real-ultrasound data remains the gap. TotalSegmentator (CC BY 4.0, confirmed on the Zenodo record on 7 Dec) supplies labelled CT. TRUSTED supplies real kidney ultrasound but its licence is unverified.
 
 ## 3. Learner journey (all local)
 (First launch: notice, OK) then catalogue, briefing, clinical briefing, workspace (probe, preset, scan, freeze, calipers, save/record, help with costs shown first, finish and submit), debrief. History lists every attempt and reopens debriefs. Settings: language, text size, Privacy, version, delete all data.
