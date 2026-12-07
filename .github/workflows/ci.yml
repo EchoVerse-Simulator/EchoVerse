@@ -22,6 +22,22 @@ jobs:
         working-directory: apps/desktop
       - run: npm ci && npm audit --audit-level=high
         working-directory: apps/android
+  # Starts the real Windows shell (Electron) on a virtual display and fails if the window is blank (the 7 Dec blank-screen bug).
+  desktop-smoke:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w apps/app
+      - run: npm ci
+        working-directory: apps/desktop
+      - run: npm run prepare-app
+        working-directory: apps/desktop
+      - run: xvfb-run -a npx electron smoke.cjs --no-sandbox --disable-gpu
+        working-directory: apps/desktop
   # The two jobs below produce UNSIGNED test builds. They have not been run by the authors of this repository yet: expect to fix small things on first use.
   windows-installer:
     needs: test
