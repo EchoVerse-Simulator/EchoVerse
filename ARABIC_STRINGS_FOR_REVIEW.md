@@ -2,9 +2,9 @@
 
 **Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes; **Arabic reviewer A read them and approved them ("OK") on 2026-12-06**, recorded in the last column. Second native co-reviewer is planned for high-stakes content.
 
-**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
+**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
-**Counts:** 38 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` only. Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
+**Counts:** 60 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
 
 **Wording decisions (settled by the reviewer on 2026-12-05):** (1) "profile" is not used: the app has no account and no profile; local settings are called "settings" or "local data", and the words "account" and "user account" are not used in the notice, Privacy screen or Settings (a test enforces this). (2) "saved images" is used, not "captured images": "captured" suggests automatic collection, which is the wrong signal in a no-collection notice, and it matches the blueprint's "saved screenshots".
 
@@ -77,6 +77,42 @@ For each row, write OK or the corrected Arabic in the last column.
 | `history.backToHistory` | Back to your attempts | العودة إلى محاولاتك | NEW |  | |
 | `history.versions` | Case version {caseVersion} · scoring rules {rules} | إصدار الحالة {caseVersion} · قواعد التقييم {rules} | NEW | Contains {caseVersion} and {rules}; technical line, numbers stay left-to-right | |
 
+## E. Crash screen (shown instead of a blank screen if a screen fails; added 7 Dec 2026)
+
+These four strings live in `apps/app/src/ErrorBoundary.tsx`, not in the translation tables, so the screen still works if the tables are what failed. The technical details under the last heading are English error text and stay left-to-right.
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `error.title` | Something went wrong | حدث خطأ ما | NEW | Heading | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `error.body` | This screen could not be displayed. Reload the app to continue. If it keeps happening, keep a screenshot of the technical details below. | تعذّر عرض هذه الشاشة. أعد تحميل التطبيق للمتابعة. وإذا تكرّر ذلك، فاحتفظ بلقطة شاشة للتفاصيل التقنية أدناه. | NEW | Explains what to do | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `error.reload` | Reload | إعادة التحميل | NEW | Button | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `error.details` | Technical details | التفاصيل التقنية | NEW | Label of the expandable details | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+
+## F. Credits and licences screen (Settings → Credits and licences; added 7 Dec 2026)
+
+These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, copyright lines and licence texts of the open-source components are generated from the packages themselves and are shown in their original English; they are not translated. Entries for third-party images or models (none yet) will be written in both languages in `content/credits.json`, and their Arabic will be added to this list when they exist.
+
+| Key | English | Arabic | Status | Note | Review (OK / correction) |
+|---|---|---|---|---|---|
+| `settings.credits` | Credits and licences | الإسناد والتراخيص | NEW | Settings heading. Terminology: "credits and licences" rendered as الإسناد والتراخيص (attribution and licences); please say if you prefer another term, e.g. شكر وتقدير وتراخيص | |
+| `settings.creditsOpen` | Open credits and licences | افتح شاشة الإسناد والتراخيص | NEW | Button in Settings | |
+| `credits.title` | Credits and licences | الإسناد والتراخيص | NEW | Screen heading (same wording as settings.credits) | |
+| `credits.intro` | EchoVerse is free, open-source software made by EchoVerse contributors. | EchoVerse برنامج مجاني ومفتوح المصدر، من إعداد مساهمي EchoVerse. | NEW |  | |
+| `credits.project.label` | Source code | الشيفرة المصدرية | NEW |  | |
+| `credits.project.text` | The source code is licensed under the Apache License 2.0. | تُرخَّص الشيفرة المصدرية بموجب رخصة Apache 2.0. | NEW | "Apache License 2.0" is a proper name; kept as Apache 2.0 | |
+| `credits.content.label` | Teaching content | المحتوى التعليمي | NEW |  | |
+| `credits.content.text` | Teaching content written by the project is licensed under CC BY 4.0 unless its own notice says otherwise. | يُرخَّص المحتوى التعليمي الذي أعدّه المشروع بموجب CC BY 4.0، ما لم يذكر إشعاره الخاص غير ذلك. | NEW | "CC BY 4.0" is a licence name; kept in Latin letters | |
+| `credits.assets.label` | Third-party images, models and data | صور ونماذج وبيانات من جهات خارجية | NEW |  | |
+| `credits.assets.none` | This version includes no third-party images, 3D models, ultrasound clips or clinical content. The demo case and its images are synthetic and were made for this project. | لا يتضمّن هذا الإصدار أي صور أو نماذج ثلاثية الأبعاد أو مقاطع موجات فوق صوتية أو محتوى سريري من جهات خارجية. الحالة التجريبية وصورها اصطناعية، أُعدّت لهذا المشروع. | NEW | Shown while no third-party content ships. It is true only because content/credits.json is empty; a test keeps the two in step | |
+| `credits.assets.creator` | Creator: {value} | المُنشئ: {value} | NEW | Contains {value}: the creator's name, shown as given by the source | |
+| `credits.assets.source` | Source: {value} | المصدر: {value} | NEW | Contains {value}: where it came from, shown as written by the source | |
+| `credits.assets.licence` | Licence: {value} | الترخيص: {value} | NEW | Contains {value}: licence id such as CC-BY-4.0 (Latin letters, left-to-right) | |
+| `credits.assets.usedIn` | Used in: {value} | يُستخدم في: {value} | NEW | Contains {value}: written in Arabic by the project | |
+| `credits.assets.changes` | Changes made: {value} | التعديلات: {value} | NEW | Contains {value}: what the project changed, written in Arabic by the project | |
+| `credits.software.label` | Open-source software | البرمجيات مفتوحة المصدر | NEW |  | |
+| `credits.software.text` | EchoVerse is built with these open-source components. Each is used under its own licence. | بُني EchoVerse باستخدام المكوّنات التالية مفتوحة المصدر، وكلٌّ منها مستخدم بموجب ترخيصه الخاص. | NEW |  | |
+| `credits.software.showLicence` | Show licence text | عرض نص الترخيص | NEW | Expand/collapse label; the licence text itself is the original English legal text | |
+
 ## Removed strings
 
 42 strings were removed with the registration screen and its privacy notice (keys starting `registration.`, `validation.`, the old `privacy.*`, and `settings.name/university/number`). They are no longer in the app and need no review.
@@ -84,4 +120,4 @@ For each row, write OK or the corrected Arabic in the last column.
 
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  Pending: none for this list  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  Pending: section F (the 18 credits-screen strings, written 7 Dec)  ·  Second reviewer: none yet
