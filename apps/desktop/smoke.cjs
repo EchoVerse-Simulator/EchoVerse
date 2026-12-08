@@ -8,17 +8,18 @@ dialog.showErrorBox = (title, body) => finish(1, `SMOKE FAIL: the shell showed a
 require('./main.cjs');
 const started = Date.now();
 app.whenReady().then(() => {
-  const timer = setInterval(async () => {
+  // The app shows a short placeholder while it reads its settings, so keep looking until it has drawn and fail only if it never does.
+  setInterval(async () => {
     const waited = Date.now() - started, win = BrowserWindow.getAllWindows()[0];
     if (!win) return waited > 8000 ? finish(1, 'SMOKE FAIL: no window was created') : undefined;
-    const wc = win.webContents;
-    if (wc.isLoading()) return waited > 25000 ? finish(1, 'SMOKE FAIL: the page is still loading after 25 s') : undefined;
-    clearInterval(timer);
+    const wc = win.webContents, late = waited > 25000;
+    if (wc.isLoading() || !wc.getURL()) return late ? finish(1, 'SMOKE FAIL: the page has not loaded after 25 s') : undefined;
     try {
       const url = wc.getURL();
-      if (!url.startsWith('app://bundle/')) return finish(1, `SMOKE FAIL: the window shows "${url || '(nothing)'}", not app://bundle/`);
-      const page = await wc.executeJavaScript(`({ rootChildren: document.getElementById('root') ? document.getElementById('root').children.length : -1, textLength: document.body.innerText.length })`);
-      if (page.rootChildren < 1 || page.textLength < 20) return finish(1, `SMOKE FAIL: the page is blank (root children ${page.rootChildren}, text length ${page.textLength})`);
+      if (!url.startsWith('app://bundle/')) return finish(1, `SMOKE FAIL: the window shows "${url}", not app://bundle/`);
+      const page = await wc.executeJavaScript(`({ rootChildren: document.getElementById('root') ? document.getElementById('root').children.length : -1, textLength: document.body.innerText.length, crashed: !!document.querySelector('#root main[role="alert"]') })`);
+      if (page.crashed) return finish(1, 'SMOKE FAIL: the app shows its error screen');
+      if (page.rootChildren < 1 || page.textLength < 20) return late ? finish(1, `SMOKE FAIL: the page is still blank after 25 s (root children ${page.rootChildren}, text length ${page.textLength})`) : undefined;
       finish(0, `SMOKE OK: ${url} shows the app (root children ${page.rootChildren}, text length ${page.textLength})`);
     } catch (e) { finish(1, `SMOKE FAIL: ${e && e.message}`); }
   }, 250);
