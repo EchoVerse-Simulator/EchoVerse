@@ -27,7 +27,7 @@ export function Debrief({ store, attemptId, onBack, backLabel }: { store: LocalS
   if (failed) return <main className="card"><p role="alert" className="error">{t('debrief.error')}</p><button onClick={onBack}>{backLabel ?? t('debrief.back')}</button></main>;
   if (!data || !frames) return <p aria-busy="true">{t('app.loading')}</p>;
 
-  const { manifest: raw, grading: g, facts, score, result } = data, m = localizeManifest(raw, lang);
+  const { manifest: raw, grading: g, facts, score, result, detail } = data, m = localizeManifest(raw, lang);
   const unitLabel = (u: string) => tOr(`unit.${u}`, u), toolLabel = (x: string) => tOr(`tool.${x}`, x);
   const instruction = (id: string) => m.measurementPrompts.find(p => p.taskId === id)?.instruction ?? id;
   const optionLabel = (list: { id: string; label: string }[], id: string) => list.find(o => o.id === id)?.label ?? id;
@@ -50,13 +50,16 @@ export function Debrief({ store, attemptId, onBack, backLabel }: { store: LocalS
       <p className="banner" role="note">{t('debrief.notOfficial')}</p>
       <h2>{t('debrief.score')}</h2>
       <p className="bigscore" data-testid="total-score">{t('debrief.outOf', { score: score.total.toFixed(1), total: score.possible })}</p>
+      {detail === 'unavailable' && <p className="banner" role="note">{t('debrief.detailUnavailable')}</p>}
       <h2>{t('debrief.domains')}</h2>
       <table className="domains"><tbody>{score.domains.filter(d => d.possible > 0).map(d => <tr key={d.domain}>
         <th scope="row">{t(`domain.${d.domain}` as MessageKey)}</th>
         <td><progress max={d.possible} value={d.earned} aria-label={t(`domain.${d.domain}` as MessageKey)} /></td>
         <td data-testid={`domain-${d.domain}`}>{ltr(`${d.earned.toFixed(1)} / ${d.possible}`)}</td></tr>)}</tbody></table>
-      <h2>{t('debrief.feedback')}</h2>
-      {score.feedback.length === 0 ? <p>{t('debrief.feedbackNone')}</p> : <ul dir="auto">{score.feedback.map((f, i) => <li key={i}>{feedbackLine(f)}</li>)}</ul>}
+      {detail !== 'unavailable' && <>
+        <h2>{t('debrief.feedback')}</h2>
+        {score.feedback.length === 0 ? <p>{t('debrief.feedbackNone')}</p> : <ul dir="auto">{score.feedback.map((f, i) => <li key={i}>{feedbackLine(f)}</li>)}</ul>}
+      </>}
       <h2>{t('debrief.measurements')}</h2>
       <table className="meas"><tbody>{g.measurementTasks.map(task => { const d = measDetail.find(x => x.taskId === task.id), mine = facts.measurements[task.id];
         const ref = 'value' in task.reference ? `${task.reference.value}` : `${task.reference.low}–${task.reference.high}`, ok = (v: boolean) => <span aria-label={v ? '✓' : '✗'}>{v ? '✓' : '✗'}</span>;

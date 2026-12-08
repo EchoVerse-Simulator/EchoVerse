@@ -32,7 +32,7 @@ export function scoreSession(g: GradingManifest, f: SessionFacts, a: Answers, ke
   return scoreAttempt(g, buildAttemptInput(f, a, keyCaptureId, anatomy));
 }
 export const toStoredResult = (s: AttemptScore, a: Answers, keyCaptureId: string | null): StoredResult =>
-  ({ answers: a, keyCaptureId, total: s.total, possible: s.possible, domains: s.domains.map(d => ({ domain: d.domain, earned: d.earned, possible: d.possible })), rulesVersion: s.rulesVersion });
+  ({ answers: a, keyCaptureId, total: s.total, possible: s.possible, domains: s.domains.map(d => ({ domain: d.domain, earned: d.earned, possible: d.possible })), rulesVersion: s.rulesVersion, snapshot: s });
 
 /** The expert's view of the case, drawn with the recommended probe and preset. Needs no stored image: the phantom is rendered through the target plane. */
 export function renderExpertView(g: GradingManifest, anatomy: Anatomy, viewId?: string | null, height = 288): ImageFrame {

@@ -1,9 +1,13 @@
+import type { AttemptScore } from '@usim/scoring';
 import type { SessionEvent } from '@usim/sim-core';
 
 /** What the learner chose when submitting. */
 export interface Answers { findings: string[]; diagnosisId: string | null }
-/** A snapshot of the outcome, for lists and progress. The debrief itself is recomputed from the recorded session. */
-export interface StoredResult { answers: Answers; keyCaptureId: string | null; total: number; possible: number; domains: { domain: string; earned: number; possible: number }[]; rulesVersion: string }
+/**
+ * The outcome as it was at submission. `snapshot` is the scorer's full output: the debrief shows it and never scores again.
+ * Attempts submitted before it existed have only the totals.
+ */
+export interface StoredResult { answers: Answers; keyCaptureId: string | null; total: number; possible: number; domains: { domain: string; earned: number; possible: number }[]; rulesVersion: string; snapshot?: AttemptScore }
 export interface AttemptRecord {
   id: string; caseId: string; caseVersion: number;
   scoringRulesVersion: string; simVersion: string;       // an attempt is only meaningful against the versions that produced it
