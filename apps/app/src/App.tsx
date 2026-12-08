@@ -11,6 +11,7 @@ import { Workspace } from './pages/Workspace';
 import { Debrief } from './pages/Debrief';
 import { History } from './pages/History';
 import { FirstLaunchNotice } from './pages/FirstLaunchNotice';
+import { resumeAttempt } from './resume';
 import { PrivacyScreen } from './pages/Privacy';
 import { CreditsScreen } from './pages/Credits';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -21,20 +22,25 @@ function Shell({ store, allowDemo, noticeDue, onNoticeDismissed, textSize, onTex
   const { t, lang } = useI18n();
   const [view, setView] = useState<View>({ name: 'catalogue' });
   const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
+  const [resumeFailed, setResumeFailed] = useState(false);
+  const resume = (attemptId: string) => {
+    setResumeFailed(false);
+    resumeAttempt(store, attemptId, allowDemo).then(r => setView('launch' in r ? { name: 'workspace', launch: r.launch } : { name: 'debrief', attemptId: r.submitted, from: 'history' }), () => setResumeFailed(true));
+  };
   const cases = useMemo(() => listCases(allowDemo, lang), [allowDemo, lang]);   // titles and objectives follow the language
   useEffect(() => { if (!noticeDue && (view.name === 'catalogue' || view.name === 'history')) { let on = true; store.listAttempts().then(a => on && setAttempts(a), () => {}); return () => { on = false; }; } }, [store, noticeDue, view.name]);
 
   return (
     <>
       <header className="top"><span>{t('app.name')} <small>{t('app.tagline')}</small></span>
-        <span><LanguageSwitch />{!noticeDue && <> · <button className="link" onClick={() => setView({ name: 'history' })}>{t('nav.history')}</button> · <button className="link" onClick={() => setView({ name: 'settings' })}>{t('nav.settings')}</button></>}</span></header>
+        <span><LanguageSwitch />{!noticeDue && <> · <button className="link" onClick={() => { setResumeFailed(false); setView({ name: 'history' }); }}>{t('nav.history')}</button> · <button className="link" onClick={() => setView({ name: 'settings' })}>{t('nav.settings')}</button></>}</span></header>
       {noticeDue && <FirstLaunchNotice onDismiss={onNoticeDismissed} />}
       {!noticeDue && <>
         {view.name === 'catalogue' && <Catalogue cases={cases} attempts={attempts} onOpen={summary => setView({ name: 'briefing', summary })} />}
         {view.name === 'briefing' && <Briefing store={store} summary={cases.find(c => c.caseId === view.summary.caseId) ?? view.summary} onBack={() => setView({ name: 'catalogue' })} onStart={launch => setView({ name: 'clinical', launch })} />}
         {view.name === 'clinical' && <ClinicalBriefing launch={view.launch} onBegin={() => setView({ name: 'workspace', launch: view.launch })} />}
         {view.name === 'workspace' && <Workspace store={store} launch={view.launch} onFinished={attemptId => setView({ name: 'debrief', attemptId })} />}
-        {view.name === 'history' && <History attempts={attempts} cases={cases} onOpen={attemptId => setView({ name: 'debrief', attemptId, from: 'history' })} onBack={() => setView({ name: 'catalogue' })} />}
+        {view.name === 'history' && <History attempts={attempts} cases={cases} onOpen={attemptId => setView({ name: 'debrief', attemptId, from: 'history' })} onBack={() => setView({ name: 'catalogue' })} onResume={resume} resumeFailed={resumeFailed} />}
         {view.name === 'debrief' && <Debrief store={store} attemptId={view.attemptId} backLabel={view.from === 'history' ? t('history.backToHistory') : undefined} onBack={() => setView(view.from === 'history' ? { name: 'history' } : { name: 'catalogue' })} />}
         {view.name === 'settings' && <Settings store={store} textSize={textSize} onTextSize={onTextSize} onOpenPrivacy={() => setView({ name: 'privacy' })} onOpenCredits={() => setView({ name: 'credits' })} onBack={() => setView({ name: 'catalogue' })} onDeleted={() => { setAttempts([]); setView({ name: 'catalogue' }); onDeleted(); }} />}
         {view.name === 'privacy' && <PrivacyScreen onBack={() => setView({ name: 'settings' })} />}

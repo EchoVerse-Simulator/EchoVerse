@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { SyntheticPhantomSource, TOOL_UNITS, deriveSessionFacts, imagePlane, loadPreset, measure, poseFromState, probeById, setDepth, setFrequency, setGain, toSettings, type CaptureFact, type Command, type ImageFrame, type MachineState, type MeasureUnit, type ProbeState, type Pt, type Tool } from '@usim/sim-core';
+import { SyntheticPhantomSource, TOOL_UNITS, deriveSessionFacts, imagePlane, measure, poseFromState, probeById, setDepth, setFrequency, setGain, toSettings, type CaptureFact, type Command, type ImageFrame, type MachineState, type MeasureUnit, type ProbeState, type Pt, type Tool } from '@usim/sim-core';
 import { localizeManifest, type GradingManifest } from '@usim/case-schema';
 import { anatomyFor } from '../anatomies';
 import { loadGrading } from '../content';
@@ -17,6 +17,7 @@ import { MeasureOverlay } from '../sim/MeasureOverlay';
 import { MeasurePanel, type Recorded } from '../sim/MeasurePanel';
 import { emptyCalipers, movePoint, placePoint, undoPoint, type Calipers } from '../sim/calipers';
 import { keyToAction } from '../sim/keymap';
+import { withPreset, withProbe } from '../resume';
 import { SessionRecorder } from '../sim/recorder';
 import { useProbe } from '../sim/useProbe';
 
@@ -29,10 +30,11 @@ const ScenePanel = lazy(() => import('../sim/ScenePanel'));   // keeps three.js 
 
 export function Workspace({ store, launch, flushIntervalMs = 1000, onFinished = () => {} }: { store: LocalStore; launch: LaunchResult; flushIntervalMs?: number; onFinished?: (attemptId: string) => void }) {
   const { t, lang } = useI18n();
-  const { state, command, reset } = useProbe();
+  const resumed = launch.resume;   // set when an unfinished attempt is being continued
+  const { state, command, reset } = useProbe(resumed?.pose);
   const [low, setLow] = useState(false);
   // Nothing is pre-selected: choosing the probe and preset is part of the exercise (and of the grade).
-  const [sel, setSel] = useState<Selection>({ probeId: null, presetId: null, machine: null });
+  const [sel, setSel] = useState<Selection>(resumed?.sel ?? { probeId: null, presetId: null, machine: null });
   const manifest = useMemo(() => localizeManifest(launch.playerManifest, lang), [launch.playerManifest, lang]);
   const { availableProbes, availablePresets, measurementPrompts } = manifest;
   const anatomy = useMemo(() => anatomyFor(launch.case.caseId), [launch.case.caseId]);
@@ -41,30 +43,38 @@ export function Workspace({ store, launch, flushIntervalMs = 1000, onFinished = 
   const [calipers, setCalipers] = useState<Calipers>(emptyCalipers('distance'));
   const [unit, setUnit] = useState<MeasureUnit>('mm');
   const [taskId, setTaskId] = useState(measurementPrompts[0]?.taskId ?? '');
-  const [recorded, setRecorded] = useState<Record<string, Recorded>>({});
-  const captureCount = useRef(0);
-  const [captures, setCaptures] = useState<CaptureFact[]>([]);
+  const [recorded, setRecorded] = useState<Record<string, Recorded>>(resumed?.recorded ?? {});
+  const captureCount = useRef(Math.max(0, ...(resumed?.captures ?? []).map(c => Number(c.captureId.slice(3)) || 0)));
+  const [captures, setCaptures] = useState<CaptureFact[]>(resumed?.captures ?? []);
   // help: hints and reveals (each one is recorded, costs what the case disclosed, and only after the learner confirms)
   const [helpOpen, setHelpOpen] = useState(false);
   const [grading, setGrading] = useState<GradingState>(null);
-  const [help, setHelp] = useState<HelpState>(NO_HELP);
+  const [help, setHelp] = useState<HelpState>(resumed?.help ?? NO_HELP);
   // submission
   const [submitOpen, setSubmitOpen] = useState(false);
-  const [answers, setAnswers] = useState<Answers>({ findings: [], diagnosisId: null });
-  const [keyChoice, setKeyChoice] = useState<string | null | undefined>(undefined);   // undefined = the default choice
+  const [answers, setAnswers] = useState<Answers>(resumed?.draft?.answers ?? { findings: [], diagnosisId: null });
+  const [keyChoice, setKeyChoice] = useState<string | null | undefined>(resumed?.draft?.keyChoice);   // undefined = the default choice
   const [submitting, setSubmitting] = useState(false); const [submitError, setSubmitError] = useState(false);
   const submitLogged = useRef(false);
 
-  const recorder = useMemo(() => new SessionRecorder(events => store.appendEvents(launch.attemptId, events)), [store, launch.attemptId]);   // the on-device session log
+  const recorder = useMemo(() => new SessionRecorder(events => store.appendEvents(launch.attemptId, events), undefined, resumed?.lastSeq, resumed?.pose), [store, launch.attemptId, resumed]);   // the on-device session log
+  const firstDraft = useRef({ answers, keyChoice });
+  useEffect(() => {   // keep the choices made so far, so they survive leaving the workspace
+    if (answers === firstDraft.current.answers && keyChoice === firstDraft.current.keyChoice) return;
+    void store.saveDraft(launch.attemptId, { answers, keyChoice }).catch(() => {});
+  }, [answers, keyChoice, store, launch.attemptId]);
   const opened = useRef(false);
   useEffect(() => {
-    if (!opened.current) { opened.current = true; recorder.record({ type: 'workspace_opened', payload: {} }); }
+    if (!opened.current) {
+      opened.current = true; recorder.record({ type: 'workspace_opened', payload: {} });
+      if (resumed?.leftFrozen) recorder.record({ type: 'image_unfrozen', payload: {} });   // a continued attempt opens live
+    }
     const tick = setInterval(() => { void recorder.flush(); }, flushIntervalMs);
     const onHide = () => { if (document.visibilityState === 'hidden') void recorder.flush(); };
     const onPageHide = () => { void recorder.flush(); };
     document.addEventListener('visibilitychange', onHide); window.addEventListener('pagehide', onPageHide);
     return () => { clearInterval(tick); document.removeEventListener('visibilitychange', onHide); window.removeEventListener('pagehide', onPageHide); void recorder.flush(); };
-  }, [recorder, flushIntervalMs]);
+  }, [recorder, flushIntervalMs, resumed]);
   useEffect(() => { recorder.recordPose(state); }, [state, recorder]);
 
   const gradingRequested = useRef(false), alive = useRef(true);
@@ -91,12 +101,12 @@ export function Workspace({ store, launch, flushIntervalMs = 1000, onFinished = 
     onProbe: id => {
       if (!availableProbes.includes(id)) return;
       recorder.record({ type: 'probe_selected', payload: { probeId: id } });
-      setSel(sel.presetId ? { probeId: id, presetId: sel.presetId, machine: loadPreset(id, sel.presetId) } : { ...sel, probeId: id });
+      setSel(withProbe(sel, id));
     },
     onPreset: id => {
       if (!availablePresets.includes(id)) return;
       recorder.record({ type: 'preset_selected', payload: { presetId: id } });
-      setSel(sel.probeId ? { probeId: sel.probeId, presetId: id, machine: loadPreset(sel.probeId, id) } : { ...sel, presetId: id });
+      setSel(withPreset(sel, id));
     },
     onDepth: v => withMachine(m => setDepth(m, v), 'depthMm'),
     onGain: v => withMachine(m => setGain(m, v), 'gain'),
@@ -141,10 +151,11 @@ export function Workspace({ store, launch, flushIntervalMs = 1000, onFinished = 
       if (!(await recorder.flush())) throw new Error('session log not saved');                    // everything the learner did is now on the device
       const facts = deriveSessionFacts(await store.listEvents(launch.attemptId));
       const key = facts.captures.some(c => c.captureId === keyCaptureId) ? keyCaptureId : defaultKeyCaptureId(facts);
-      const score = scoreSession(await loadGrading(launch.case.caseId, launch.case.version), facts, answers, key, anatomy);   // pure: nothing is written if this fails
+      const score = scoreSession(await loadGrading(launch.case.caseId, launch.case.version), facts, answers, key, anatomy, launch.scoringRulesVersion);   // pure: nothing is written if this fails
+      await store.saveDraft(launch.attemptId, { answers, keyChoice });   // so an interrupted submission can be finished later
       if (!submitLogged.current) { recorder.record({ type: 'case_submitted', payload: { captureId: key } }); submitLogged.current = true; }
       if (!(await recorder.flush())) throw new Error('session log not saved');
-      await store.updateAttempt(launch.attemptId, { status: 'submitted', submittedAt: new Date().toISOString(), score: score.total, result: toStoredResult(score, answers, key) });
+      await store.updateAttempt(launch.attemptId, { status: 'submitted', submittedAt: new Date().toISOString(), score: score.total, result: toStoredResult(score, answers, key), draft: undefined });
       onFinished(launch.attemptId);
     } catch { setSubmitError(true); } finally { setSubmitting(false); }
   }
