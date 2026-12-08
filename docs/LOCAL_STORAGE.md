@@ -3,7 +3,7 @@
 | Store | Key | Holds |
 |---|---|---|
 | `meta` | `key` | Settings only, as `setting:<name>`: `language`, `textSize`, `firstLaunchNoticeVersion` |
-| `attempts` | `id` | `caseId`, `caseVersion`, `scoringRulesVersion`, `simVersion`, `startedAt`, `status` (`in_progress` / `submitted` / `abandoned`), and later `submittedAt`, `score`, `result` (since 8 Dec 2026 `result.snapshot` keeps the scorer's full output, so a debrief never changes; optional, so no schema change) |
+| `attempts` | `id` | `caseId`, `caseVersion`, `scoringRulesVersion`, `simVersion`, `startedAt`, `status` (`in_progress` / `submitted` / `abandoned`), and later `submittedAt`, `score`, `result` (since 8 Dec 2026 `result.snapshot` keeps the scorer's full output, so a debrief never changes; optional, so no schema change); while unfinished, `draft` keeps the findings, diagnosis and image chosen so far, so the attempt can be continued from History |
 | `events` | `[attemptId, seq]` | The recorded session: `workspace_opened`, `probe_selected`, `preset_selected`, `setting_changed`, `probe_pose_changed` (delta-compressed), `image_frozen`, `image_unfrozen`, `image_captured`, `measurement_recorded`. Schema: `packages/sim-core/src/events.ts` |
 
 - There is **no profile, no installation identifier and no registration data**. The app collects nothing.
