@@ -4,7 +4,7 @@
 
 **What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
-**Counts:** 60 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
+**Counts:** 61 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
 
 **Wording decisions (settled by the reviewer on 2026-12-05):** (1) "profile" is not used: the app has no account and no profile; local settings are called "settings" or "local data", and the words "account" and "user account" are not used in the notice, Privacy screen or Settings (a test enforces this). (2) "saved images" is used, not "captured images": "captured" suggests automatic collection, which is the wrong signal in a no-collection notice, and it matches the blueprint's "saved screenshots".
 
@@ -118,6 +118,12 @@ These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, cop
 42 strings were removed with the registration screen and its privacy notice (keys starting `registration.`, `validation.`, the old `privacy.*`, and `settings.name/university/number`). They are no longer in the app and need no review.
 
 
+## G. Debrief of an older attempt (`apps/app/src/i18n/progress.ts`, added 2026-12-08)
+
+| Key | English | Arabic | Review |
+|---|---|---|---|
+| `debrief.detailUnavailable` | This version of the app cannot rebuild the detailed feedback for this older attempt. Your saved scores are shown unchanged. | لا يستطيع هذا الإصدار من التطبيق إعادة بناء الملاحظات التفصيلية لهذه المحاولة القديمة. تُعرض درجاتك المحفوظة دون تغيير. | |
+
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  Pending: none for this list  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  Pending: 1 string (section G)  ·  Second reviewer: none yet
