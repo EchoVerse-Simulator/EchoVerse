@@ -1,5 +1,5 @@
 import { SessionEvent } from '@usim/sim-core';
-import { PermanentError, type AttemptRecord, type LocalStore } from './types';
+import { PermanentError, type AttemptDraft, type AttemptRecord, type LocalStore } from './types';
 
 const DB_VERSION = 2;   // bump and ADD a branch to `upgrade` for every schema change (never edit an old branch); upgrades must keep the learner's data
 const STORES = ['meta', 'attempts', 'events'] as const;
@@ -39,6 +39,12 @@ export class IdbStore implements LocalStore {
     return this.tx(['attempts'], 'readwrite', async tx => {
       const s = tx.objectStore('attempts'); const cur = await wrap(s.get(id)) as AttemptRecord | undefined;
       if (!cur) throw new PermanentError(`unknown attempt ${id}`); s.put({ ...cur, ...patch, id });
+    });
+  }
+  saveDraft(id: string, draft: AttemptDraft) {
+    return this.tx(['attempts'], 'readwrite', async tx => {
+      const s = tx.objectStore('attempts'); const cur = await wrap(s.get(id)) as AttemptRecord | undefined;
+      if (!cur) throw new PermanentError(`unknown attempt ${id}`); if (cur.status === 'in_progress') s.put({ ...cur, draft });
     });
   }
   listAttempts() {

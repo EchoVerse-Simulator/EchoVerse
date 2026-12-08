@@ -2,9 +2,10 @@ import { SCORING_RULES_VERSION } from '@usim/scoring';
 import { SIM_CORE_VERSION } from '@usim/sim-core';
 import type { PlayerManifest } from '@usim/case-schema';
 import { getManifest, summarize, type CaseSummary } from './content';
+import type { ResumeState } from './resume';
 import type { LocalStore } from './store/types';
 
-export interface LaunchResult { attemptId: string; scoringRulesVersion: string; case: CaseSummary; playerManifest: PlayerManifest }
+export interface LaunchResult { attemptId: string; scoringRulesVersion: string; case: CaseSummary; playerManifest: PlayerManifest; resume?: ResumeState }
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
 
 /** Starts a new local attempt pinned to the exact case, scoring-rules and simulator versions. */

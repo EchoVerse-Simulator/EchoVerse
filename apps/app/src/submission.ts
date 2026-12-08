@@ -1,5 +1,5 @@
 import type { GradingManifest } from '@usim/case-schema';
-import { scoreAttempt, type AcquisitionInput, type AttemptInput, type AttemptScore } from '@usim/scoring';
+import { SCORING_RULES_VERSION, scorerFor, type AcquisitionInput, type AttemptInput, type AttemptScore } from '@usim/scoring';
 import { imagePlane, loadPreset, planeFromViewPlane, poseFromState, probeById, SyntheticPhantomSource, toSettings, toViewPlane, visibleLandmarks, type Anatomy, type CaptureFact, type ImageFrame, type SessionFacts } from '@usim/sim-core';
 import type { Answers, StoredResult } from './store/types';
 
@@ -28,8 +28,10 @@ export function buildAttemptInput(f: SessionFacts, a: Answers, keyCaptureId: str
   };
 }
 
-export function scoreSession(g: GradingManifest, f: SessionFacts, a: Answers, keyCaptureId: string | null, anatomy: Anatomy): AttemptScore {
-  return scoreAttempt(g, buildAttemptInput(f, a, keyCaptureId, anatomy));
+/** Scores with the rules the attempt was started under. */
+export function scoreSession(g: GradingManifest, f: SessionFacts, a: Answers, keyCaptureId: string | null, anatomy: Anatomy, rulesVersion: string = SCORING_RULES_VERSION): AttemptScore {
+  const scorer = scorerFor(rulesVersion); if (!scorer) throw new Error(`no scorer for rules ${rulesVersion}`);
+  return scorer(g, buildAttemptInput(f, a, keyCaptureId, anatomy));
 }
 export const toStoredResult = (s: AttemptScore, a: Answers, keyCaptureId: string | null): StoredResult =>
   ({ answers: a, keyCaptureId, total: s.total, possible: s.possible, domains: s.domains.map(d => ({ domain: d.domain, earned: d.earned, possible: d.possible })), rulesVersion: s.rulesVersion, snapshot: s });
