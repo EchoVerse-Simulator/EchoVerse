@@ -94,24 +94,24 @@ These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, cop
 
 | Key | English | Arabic | Status | Note | Review (OK / correction) |
 |---|---|---|---|---|---|
-| `settings.credits` | Credits and licences | الإسناد والتراخيص | NEW | Settings heading. Terminology: "credits and licences" rendered as الإسناد والتراخيص (attribution and licences); please say if you prefer another term, e.g. شكر وتقدير وتراخيص | |
-| `settings.creditsOpen` | Open credits and licences | افتح شاشة الإسناد والتراخيص | NEW | Button in Settings | |
-| `credits.title` | Credits and licences | الإسناد والتراخيص | NEW | Screen heading (same wording as settings.credits) | |
-| `credits.intro` | EchoVerse is free, open-source software made by EchoVerse contributors. | EchoVerse برنامج مجاني ومفتوح المصدر، من إعداد مساهمي EchoVerse. | NEW |  | |
-| `credits.project.label` | Source code | الشيفرة المصدرية | NEW |  | |
-| `credits.project.text` | The source code is licensed under the Apache License 2.0. | تُرخَّص الشيفرة المصدرية بموجب رخصة Apache 2.0. | NEW | "Apache License 2.0" is a proper name; kept as Apache 2.0 | |
-| `credits.content.label` | Teaching content | المحتوى التعليمي | NEW |  | |
-| `credits.content.text` | Teaching content written by the project is licensed under CC BY 4.0 unless its own notice says otherwise. | يُرخَّص المحتوى التعليمي الذي أعدّه المشروع بموجب CC BY 4.0، ما لم يذكر إشعاره الخاص غير ذلك. | NEW | "CC BY 4.0" is a licence name; kept in Latin letters | |
-| `credits.assets.label` | Third-party images, models and data | صور ونماذج وبيانات من جهات خارجية | NEW |  | |
-| `credits.assets.none` | This version includes no third-party images, 3D models, ultrasound clips or clinical content. The demo case and its images are synthetic and were made for this project. | لا يتضمّن هذا الإصدار أي صور أو نماذج ثلاثية الأبعاد أو مقاطع موجات فوق صوتية أو محتوى سريري من جهات خارجية. الحالة التجريبية وصورها اصطناعية، أُعدّت لهذا المشروع. | NEW | Shown while no third-party content ships. It is true only because content/credits.json is empty; a test keeps the two in step | |
-| `credits.assets.creator` | Creator: {value} | المُنشئ: {value} | NEW | Contains {value}: the creator's name, shown as given by the source | |
-| `credits.assets.source` | Source: {value} | المصدر: {value} | NEW | Contains {value}: where it came from, shown as written by the source | |
-| `credits.assets.licence` | Licence: {value} | الترخيص: {value} | NEW | Contains {value}: licence id such as CC-BY-4.0 (Latin letters, left-to-right) | |
-| `credits.assets.usedIn` | Used in: {value} | يُستخدم في: {value} | NEW | Contains {value}: written in Arabic by the project | |
-| `credits.assets.changes` | Changes made: {value} | التعديلات: {value} | NEW | Contains {value}: what the project changed, written in Arabic by the project | |
-| `credits.software.label` | Open-source software | البرمجيات مفتوحة المصدر | NEW |  | |
-| `credits.software.text` | EchoVerse is built with these open-source components. Each is used under its own licence. | بُني EchoVerse باستخدام المكوّنات التالية مفتوحة المصدر، وكلٌّ منها مستخدم بموجب ترخيصه الخاص. | NEW |  | |
-| `credits.software.showLicence` | Show licence text | عرض نص الترخيص | NEW | Expand/collapse label; the licence text itself is the original English legal text | |
+| `settings.credits` | Credits and licences | الإسناد والتراخيص | NEW | Settings heading. Terminology: "credits and licences" rendered as الإسناد والتراخيص (attribution and licences); please say if you prefer another term, e.g. شكر وتقدير وتراخيص | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `settings.creditsOpen` | Open credits and licences | افتح شاشة الإسناد والتراخيص | NEW | Button in Settings | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.title` | Credits and licences | الإسناد والتراخيص | NEW | Screen heading (same wording as settings.credits) | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.intro` | EchoVerse is free, open-source software made by EchoVerse contributors. | EchoVerse برنامج مجاني ومفتوح المصدر، من إعداد مساهمي EchoVerse. | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.project.label` | Source code | الشيفرة المصدرية | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.project.text` | The source code is licensed under the Apache License 2.0. | تُرخَّص الشيفرة المصدرية بموجب رخصة Apache 2.0. | NEW | "Apache License 2.0" is a proper name; kept as Apache 2.0 | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.content.label` | Teaching content | المحتوى التعليمي | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.content.text` | Teaching content written by the project is licensed under CC BY 4.0 unless its own notice says otherwise. | يُرخَّص المحتوى التعليمي الذي أعدّه المشروع بموجب CC BY 4.0، ما لم يذكر إشعاره الخاص غير ذلك. | NEW | "CC BY 4.0" is a licence name; kept in Latin letters | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.label` | Third-party images, models and data | صور ونماذج وبيانات من جهات خارجية | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.none` | This version includes no third-party images, 3D models, ultrasound clips or clinical content. The demo case and its images are synthetic and were made for this project. | لا يتضمّن هذا الإصدار أي صور أو نماذج ثلاثية الأبعاد أو مقاطع موجات فوق صوتية أو محتوى سريري من جهات خارجية. الحالة التجريبية وصورها اصطناعية، أُعدّت لهذا المشروع. | NEW | Shown while no third-party content ships. It is true only because content/credits.json is empty; a test keeps the two in step | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.creator` | Creator: {value} | المُنشئ: {value} | NEW | Contains {value}: the creator's name, shown as given by the source | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.source` | Source: {value} | المصدر: {value} | NEW | Contains {value}: where it came from, shown as written by the source | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.licence` | Licence: {value} | الترخيص: {value} | NEW | Contains {value}: licence id such as CC-BY-4.0 (Latin letters, left-to-right) | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.usedIn` | Used in: {value} | يُستخدم في: {value} | NEW | Contains {value}: written in Arabic by the project | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.assets.changes` | Changes made: {value} | التعديلات: {value} | NEW | Contains {value}: what the project changed, written in Arabic by the project | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.software.label` | Open-source software | البرمجيات مفتوحة المصدر | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.software.text` | EchoVerse is built with these open-source components. Each is used under its own licence. | بُني EchoVerse باستخدام المكوّنات التالية مفتوحة المصدر، وكلٌّ منها مستخدم بموجب ترخيصه الخاص. | NEW |  | OK (approved by Arabic reviewer A, 7 Dec 2026) |
+| `credits.software.showLicence` | Show licence text | عرض نص الترخيص | NEW | Expand/collapse label; the licence text itself is the original English legal text | OK (approved by Arabic reviewer A, 7 Dec 2026) |
 
 ## Removed strings
 
@@ -120,4 +120,4 @@ These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, cop
 
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  Pending: section F (the 18 credits-screen strings, written 7 Dec)  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  Pending: none for this list  ·  Second reviewer: none yet
