@@ -1,4 +1,4 @@
-# Content gaps, limits and open questions (update at every milestone; last 7 Dec 2026)
+# Content gaps, limits and open questions (update at every milestone; last 9 Dec 2026)
 
 ## Placeholder content
 - `demo-case-001` (v6): a **synthetic phantom**. Its diagnosis, findings, hints and the 100 mm "reference length" come from how the phantom was built, not from clinical evidence. Status: draft, no reviewer. Arabic written by the software team. Hidden from release builds unless `VITE_ALLOW_DEMO_CONTENT=true`. It gives the "reasoning" score domain no weight.
@@ -12,16 +12,17 @@
 - Teaching notes, presets, probe geometries, image physics and hint wording are written by the software team and not reviewed by a sonographer or educator.
 
 ## Language and right-to-left
-- English main, Arabic second. The Arabic was written by the software team. The Arabic reviewer (native speaker, medical doctor) approved the notice/Privacy/History list on 2026-12-05 **with two wording changes** (no "profile" or "account"; "saved images"). **Four strings were re-worded to apply them; Arabic reviewer A approved them on 6 Dec ("OK"), recorded in `ARABIC_STRINGS_FOR_REVIEW.md`.** Older Arabic (catalogue, workspace, scoring feedback, debrief) is still unreviewed. A second native speaker should co-review high-stakes content. Western digits are used in both languages (to confirm with users).
+- English main, Arabic second. The Arabic was written by the software team. The Arabic reviewer (native speaker, medical doctor) approved the notice/Privacy/History list on 2026-12-05 **with two wording changes** (no "profile" or "account"; "saved images"). **Four strings were re-worded to apply them; Arabic reviewer A approved them on 6 Dec ("OK"), recorded in `ARABIC_STRINGS_FOR_REVIEW.md`.** The credits strings (7 Dec) and the older/unfinished-attempt strings (9 Dec) were approved too (`ARABIC_STRINGS_FOR_REVIEW.md` sections F and G). Older Arabic (catalogue, workspace, scoring feedback, debrief) is still unreviewed. A second native speaker should co-review high-stakes content. Western digits are used in both languages (to confirm with users).
 - RTL layout is tested for direction, translation and numbers, but **no person has looked at it** on a real screen, and the 3D view in RTL is unchecked.
 
 ## Not built yet
-Versioned scorers, resume of an unfinished attempt, progress export/import, accessibility audit, reasoning rubric, support-contact text pointing to the Issues page, CT-derived image source, Doppler, M-mode, more probes, Android motion-sensor probe, case-builder command and authoring tool, more languages.
+Progress export/import, accessibility pass, reasoning rubric, support-contact text pointing to the Issues page, CT-derived image source, Doppler, M-mode, more probes, Android motion-sensor probe, case-builder command and authoring tool, more languages.
 
 ## Verification gaps (honest list)
 - **Two blank-screen bugs (Android 3D scene, Windows shell) were found on 7 Dec** by running the real app in Chromium and Electron; both are fixed, covered by new tests, and the owner reports (CI all green) that the Windows installer and the Android APK then ran, showed the 3D model and ran the simulator on a real Android phone and a real older Windows PC (`docs/PLATFORM_REQUIREMENTS_AND_DEBUGGING.md`). The assistant has not seen CI logs or artifacts.
 - **Still not confirmed on a device:** use with networking switched off; whether the installed APK holds the INTERNET permission (our manifest declares none; the merged manifest was not inspected); Windows uninstall deleting the data; frame rate and size budgets; Arabic right-to-left layout by a person. **The full device test waits until after the last milestone (owner's decision, 6 Dec).**
 - Screenshots the assistant has seen were rendered by software in a virtual display, not by a real GPU.
+- **CI results** can be read from the public run pages on github.com (the connector cannot read logs; the API is rate-limited from shared sandbox addresses). On 8 Dec the `desktop-smoke` job failed once on `67e7294`: a race in the smoke test (it looked before the app had drawn), reproduced in the sandbox (1 in 20 runs on a loaded CPU) and fixed; CI is green since. Not yet read by the assistant: GitHub's warnings that `actions/checkout@v4` and `actions/setup-node@v4` run on a deprecated Node 20 (update the workflow files in Milestone 8; the owner adds workflow files on github.com).
 - The CI run on branch `archive/registration-service` fails one old registration test. The branch is a frozen history snapshot and nothing may be deployed from it; the failure is not being fixed.
 - **Windows uninstall:** the installer config now has `deleteAppDataOnUninstall: true` (done, with a test), matching the notice ("Uninstalling removes all data"). From the installer template, a normal uninstall removes `%APPDATA%\EchoVerse` and `%APPDATA%\usim-desktop`, and an upgrade install keeps the data. **Not yet confirmed on a real PC** (delayed device test; `docs/BUILD_AND_RELEASE.md` section 5, step 9). On Android, uninstalling removes app data by the operating system's own rules (also unconfirmed on a device).
 - No performance measurement on low-end devices; no install-size budget.
@@ -32,7 +33,8 @@ Versioned scorers, resume of an unfinished attempt, progress export/import, acce
 - Scores can be altered by a determined user; the answer key ships in the app. Never present scores as official.
 - No registration means no usage statistics and no way to contact users; the support contact is the repository Issues page (text only) once the screen is updated.
 - Local data is unencrypted; Android may clear WebView storage in extreme cases (ADR 0005).
-- Replay and debrief are only meaningful on the versions recorded with each attempt; only one scorer version exists.
+- Replay and debrief are only meaningful on the versions recorded with each attempt. Scorers are registered by version (only 1.0.0 exists) and each submitted attempt saves its score, so a debrief never changes; **saved images are still redrawn by the current simulator**, and an attempt on a case version that is no longer bundled cannot be opened.
+- An unfinished attempt can be continued only with the same case version, simulator version and a known scoring-rules version; a frozen image that was never saved is not restored; if the app is killed, up to about the last second of probe movement can be lost (the log is written about once per second).
 - Pose events are sampled about once per second.
 - CT-derived images, when added, are approximations and must say so.
 
@@ -43,6 +45,6 @@ Versioned scorers, resume of an unfinished attempt, progress export/import, acce
 4. Create and back up (3-2-1, outside the repository) the Android signing key at the release-candidate milestone.
 5. Name a clinical reviewer per specialty before any case ships.
 6. Full real-device tests with networking off, including Android without INTERNET: delayed to after the last milestone by his decision. The quick open-and-see-the-3D-scene check was done on 7 Dec (it found and fixed two blank-screen bugs).
-7. CT-derived spike: approved by the owner (7 Dec) and the TotalSegmentator licence is now confirmed. Not started. The assistant's sandbox cannot reach zenodo.org (not on its allowed-domain list), and the dataset is 23.6 GB, so the owner must enable that domain or provide a small subset.
-8. Release workflow (`release.yml`) and the CI smoke job (`ci.yml`) are written and linted but could not be pushed by the connector; the owner must add them through GitHub's web page (see `docs/BUILD_AND_RELEASE.md` section 7).
+7. CT-derived spike: approved by the owner (7 Dec); configuration delegated to the assistant (allow only `zenodo.org`, 102-subject subset, read its licence first, check disk space; the sandbox had about 10 GB free on 8 Dec). Not started. The assistant asks the owner to enable `zenodo.org` when the spike begins.
+8. ~~Release workflow and CI smoke job~~: added by the owner on github.com on 7 Dec; CI green. `release.yml` has never run (it runs on a `v*` tag; the first release would be a tag such as `v0.5.0-demo.1`, when the owner asks).
 9. Upgrade Capacitor 7 to 8 (v7 extended support ended 8 Dec 2026); agreed in principle, not scheduled.
