@@ -9,7 +9,7 @@
  │        ├─ workspace: 3D scene · image viewport · machine · probe · freeze · calipers · recorder       │
  │        ├─ content (compiled in): learner manifests (+ answer keys loaded only at submission)         │
  │        └─ LocalStore (IndexedDB v2): attempts · session log · settings                               │
- └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
         (no server of any kind; the old registration service lives only on branch archive/registration-service)
 ```
 
