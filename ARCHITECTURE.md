@@ -1,7 +1,7 @@
 # Architecture
 
 ```
- ┌─────────────────────────────── the learner's device (Windows or Android) ──────────────────────────────┐
+ ┌───────────────────────────── the learner's device (Windows or Android) ─────────────────────────────┐
  │  Shell: Electron (Windows) / Capacitor WebView (Android)  — serves the app from local files          │
  │   └─ apps/app (React SPA)         NO NETWORK: connect-src 'none', no INTERNET permission              │
  │        ├─ first-launch notice (once) · Privacy screen · settings (language, text size, delete all)   │
@@ -9,7 +9,7 @@
  │        ├─ workspace: 3D scene · image viewport · machine · probe · freeze · calipers · recorder       │
  │        ├─ content (compiled in): learner manifests (+ answer keys loaded only at submission)         │
  │        └─ LocalStore (IndexedDB v2): attempts · session log · settings                               │
- └───────────────────────────────────────────────────────────────────────────────────────────────┘
+ └──────────────────────────────────────────────────────────────────────────────────────────────┘
         (no server of any kind; the old registration service lives only on branch archive/registration-service)
 ```
 
