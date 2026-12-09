@@ -2,7 +2,7 @@
 
 **Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes; **Arabic reviewer A read them and approved them ("OK") on 2026-12-06**, recorded in the last column. Second native co-reviewer is planned for high-stakes content.
 
-**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; none of it is reviewed. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
+**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; every string in sections A to G has been approved by Arabic reviewer A (last column; section G on 2026-12-09). The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
 **Counts:** 63 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
 
@@ -122,10 +122,10 @@ These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, cop
 
 | Key | English | Arabic | Review |
 |---|---|---|---|
-| `debrief.detailUnavailable` | This version of the app cannot rebuild the detailed feedback for this older attempt. Your saved scores are shown unchanged. | لا يستطيع هذا الإصدار من التطبيق إعادة بناء الملاحظات التفصيلية لهذه المحاولة القديمة. تُعرض درجاتك المحفوظة دون تغيير. | |
-| `history.resume` | Continue this attempt | متابعة هذه المحاولة | |
-| `history.cannotResume` | This unfinished attempt was made with a different version of the app and cannot be continued. | أُنشئت هذه المحاولة غير المكتملة بإصدار مختلف من التطبيق، ولا يمكن متابعتها. | |
+| `debrief.detailUnavailable` | This version of the app cannot rebuild the detailed feedback for this older attempt. Your saved scores are shown unchanged. | لا يستطيع هذا الإصدار من التطبيق إعادة بناء الملاحظات التفصيلية لهذه المحاولة القديمة. تُعرض درجاتك المحفوظة دون تغيير. | OK (approved by Arabic reviewer A, 9 Dec 2026) |
+| `history.resume` | Continue this attempt | متابعة هذه المحاولة | OK (approved by Arabic reviewer A, 9 Dec 2026) |
+| `history.cannotResume` | This unfinished attempt was made with a different version of the app and cannot be continued. | أُنشئت هذه المحاولة غير المكتملة بإصدار مختلف من التطبيق، ولا يمكن متابعتها. | OK (approved by Arabic reviewer A, 9 Dec 2026) |
 
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  Pending: 3 strings (section G)  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  2026-12-09: approved the 3 strings of section G (older and unfinished attempts)  ·  Pending: none  ·  Second reviewer: none yet
