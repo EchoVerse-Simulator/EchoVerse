@@ -1,4 +1,4 @@
-# Platform requirements, debugging and signing notes (7 December 2026)
+# Platform requirements, debugging and signing notes (7 December 2026; section 8 added 10 December)
 
 ## 1. Real-device result (owner-reported, 7 Dec)
 After the two blank-screen fixes (commits `d329612`, `212322b`, `f080290`) all CI jobs were green, and the owner reports that the Windows installer and the Android APK both opened, showed the 3D model and ran the simulator on **a real Android phone and a real Windows PC with older Intel integrated graphics and 8 GB RAM**. Not yet confirmed: use with networking switched off, uninstall behaviour on Windows, whether the installed APK holds the INTERNET permission (our manifest declares none; the merged manifest was not inspected).
@@ -19,7 +19,7 @@ Playwright's Chromium is in `/opt/pw-browsers`; Xvfb is installed; the Electron 
 - **Any screen crash:** the app now shows "Something went wrong" with the technical details (error name, message, first stack lines). A screenshot of that is the best report. Nothing is logged or sent anywhere.
 - **Windows, no window or an error box:** the shell shows a message box if the app files cannot load. For a log file, start the installed app from a command prompt with `EchoVerse.exe --enable-logging --log-file=C:\Temp\echoverse.log` (verified to create a file in Electron 45 on Linux; not yet seen on Windows). The packaged app has developer tools disabled on purpose.
 - **Android:** `capacitor.config.json` sets `android.webContentsDebuggingEnabled: false` and `loggingBehavior: none`, so chrome://inspect and Capacitor logs are off. The owner decided (7 Dec) **not** to add a debug switch. If one is ever needed for a throwaway test build, set both to enabled, build, test, and **never ship it** (untested here).
-- Not yet built: a CI step that runs the Electron smoke test. See the release-workflow task.
+- The CI `desktop-smoke` job has run the Electron smoke test since 7 Dec. The file test `files-smoke.cjs` is not in CI (owner, 10 Dec: only when needed).
 
 ## 5. Requirements (what is sourced and what is not)
 | Platform | Requirement | Source / status |
@@ -40,3 +40,8 @@ Capacitor's support policy (capacitorjs.com/docs/v7/main/reference/support-polic
 - "A certain verifiable reputation" is required for executables; no threshold is given. SignPath does an initial check of "project reputation and control".
 - The terms page lists **no identity-document requirement**. The application form itself (signpath.org/apply) is script-driven and could not be read, so **what personal details it asks for is unknown**. Secondhand issue threads say it is unclear whether one person may hold all roles; do not rely on that.
 - **Decision (owner agreed, 7 Dec):** stay unsigned with published SHA-256 checksums until the project is released and established; confirm the application form's fields before ever applying.
+
+## 8. Saving and loading files (checked 10 Dec 2026, for progress export/import)
+- **Windows shell, real Electron 45 under Xvfb:** a `blob:` link with the `download` attribute fires `will-download`; with no handler Electron shows a native Save dialog (screenshot taken; the Windows dialog itself not seen). A file input filled through the devtools protocol (`DOM.setFileInputFiles`) is read with `File.text()` under the `app://` origin. `fetch()` of a blob is blocked by the shell's filter and the CSP: read files with `File.text()`. Repeatable test: `npm run smoke:files` in `apps/desktop` (`files-smoke.cjs`), run as `xvfb-run -a node_modules/.bin/electron files-smoke.cjs --no-sandbox --disable-gpu --user-data-dir=/tmp/udN`.
+- **Android WebView (Capacitor 7.6.11, read from source, not run):** `BridgeWebChromeClient.onShowFileChooser` opens the system document picker for `<input type=file>` and needs no permission; no `DownloadListener` is set, so a blob download link very probably does nothing; Web Share is unlikely to work in a WebView. Hence the text route. An optional native save (system create-document intent) would be new native code; it still needs no permission.
+- A hidden file input opened with a button's `click()` works in Chromium; do not set `accept` on Android (some pickers grey out `.json`).

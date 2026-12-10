@@ -32,7 +32,7 @@ cd apps/android && npm ci && npm run apk:debug     # test build: android/app/bui
 ## 5. Smoke test on real devices before every release
 1. Install on a clean Windows 10/11 PC and on at least two Android devices (one low-end).
 2. **Turn networking off first** (airplane mode / disable the adapter). Launch: the app opens directly (no registration); the first-launch notice appears once with a single OK button; OK opens the case catalogue. Close and reopen: no notice.
-3. Open the case; choose probe and preset; scan; freeze; measure; use a hint; submit; read the debrief; open History and reopen the debrief. Everything must work.
+3. Open the case; choose probe and preset; scan; freeze; measure; use a hint; submit; read the debrief; open History and reopen the debrief; continue an unfinished attempt from History. Everything must work. In Settings, Progress backup: save the progress (Windows: a file through the Save dialog; Android: the text, copy it somewhere), delete all data, then load it back (Windows: the file; Android: paste the text, and also try loading a file): the attempts return, a continued attempt resumes, a debrief is unchanged, and loading the same progress again adds nothing.
 4. Settings: change language and text size; open the Privacy screen; **Delete all data**: attempts disappear and the notice returns.
 5. Switch to Arabic: the screen flips right-to-left, the scanner does not mirror, numbers read correctly. Have a native speaker read every screen, including the notice and Privacy text.
 6. Restart the device; data is still there. Install a newer build over the old one; data is still there (this exercises the storage upgrade).

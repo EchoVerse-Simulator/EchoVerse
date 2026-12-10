@@ -1,6 +1,6 @@
 # EchoVerse: Architecture Proposal v2.3 (offline edition, zero network, as built and published)
 
-Replaces v2.2. It records the state after Milestone 6, Milestone 7a, the offline conversion, the first GitHub push (5 Dec 2026), the account rename and the open-source research (6 Dec 2026), the platform fixes and credits screen (7 Dec), and versioned scorers and resume (8 Dec 2026).
+Replaces v2.2. It records the state after Milestone 6, Milestone 7a, the offline conversion, the first GitHub push (5 Dec 2026), the account rename and the open-source research (6 Dec 2026), the platform fixes and credits screen (7 Dec), versioned scorers and resume (8 Dec 2026), and progress export/import (10 Dec 2026).
 
 ## 1. Decisions
 | Area | Choice | Why |
@@ -45,7 +45,8 @@ See `docs/SOURCE_REGISTER.md`. The closest project is Insonate (MIT, TypeScript,
 | 7b | Versioned scorers: registry, saved score snapshot, old attempts rescored only with their own rules or shown as saved totals | **done** (8 Dec) |
 | 7e | Resume of an unfinished attempt from History (replay, draft, log continued from the last pose) | **done** (8 Dec; not yet run on a device) |
 | fix | Flaky desktop smoke test (looked before the app had drawn); the crash screen now fails it; recorder keeps recording after 24 hours | **done** (8 Dec) |
-| next | Rest of Milestone 7 (progress export/import, accessibility pass, support-contact text); CT-derived spike (licence confirmed 7 Dec); Milestone 8 incl. Capacitor 7 to 8 and **all device tests together, networking off** (delayed by owner) | planned |
+| 7f | Progress export/import: one validated file, all-or-nothing load, never overwrites; Windows dialogs, Android text route; real-shell test | **done** (10 Dec; not run on a device) |
+| next | Rest of Milestone 7 (accessibility pass, support-contact text); CT-derived spike (licence confirmed 7 Dec); Milestone 8 incl. Capacitor 7 to 8 and **all device tests together, networking off** (delayed by owner) | planned |
 
 ## 5. What I need from the owner
 See `HANDOFF_REPORT.md` section 12.
