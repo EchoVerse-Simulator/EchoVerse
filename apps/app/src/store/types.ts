@@ -28,6 +28,11 @@ export interface LocalStore {
   listAttempts(): Promise<AttemptRecord[]>;
   /** Keeps the choices of an unfinished attempt. Does nothing once it is submitted, so a late write can never touch a result. */
   saveDraft(id: string, draft: AttemptDraft): Promise<void>;
+  /**
+   * Adds attempts with their recorded sessions, all or nothing in one step. An attempt whose id is already on the device is skipped and
+   * left exactly as it is (nothing is overwritten); the result counts both. Used only by progress import.
+   */
+  importAttempts(items: { attempt: AttemptRecord; events: SessionEvent[] }[]): Promise<{ added: number; skipped: number }>;
   appendEvents(attemptId: string, events: SessionEvent[]): Promise<void>;
   listEvents(attemptId: string): Promise<SessionEvent[]>;
   lastEventSeq(attemptId: string): Promise<number>;

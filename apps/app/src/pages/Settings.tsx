@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { APP_VERSION, detectPlatform } from '../appInfo';
 import { LanguageSwitch, useI18n } from '../i18n';
 import type { LocalStore } from '../store/types';
+import { ProgressBackup } from './ProgressBackup';
 
 export type TextSize = 'normal' | 'large';
 export const TEXT_SIZE_SETTING = 'textSize';
@@ -29,6 +30,7 @@ export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onOpenCre
       <p><button onClick={onOpenCredits}>{t('settings.creditsOpen')}</button></p>
       <h2>{t('settings.about')}</h2>
       <dl><div><dt>{t('settings.version')}</dt><dd>{ltr(`${APP_VERSION} (${detectPlatform()})`)}</dd></div></dl>
+      <ProgressBackup store={store} />
       <h2>{t('settings.data')}</h2>
       <p>{t('settings.dataText')}</p>
       {!confirming
