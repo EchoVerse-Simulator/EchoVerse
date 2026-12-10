@@ -4,9 +4,9 @@ A free, educational ultrasound practice app for **Windows and Android**. It runs
 
 Start here: `HANDOFF_REPORT.md` (full state and next steps). Product requirements: `docs/blueprint/` (v2.2 plus `V2_3_AMENDMENTS.md`, which wins on conflicts). Design: `ARCHITECTURE.md`, `docs/ARCHITECTURE_PROPOSAL.md` (v2.3), `docs/adr/`. Open-source projects and data we examined: `docs/SOURCE_REGISTER.md`. Open questions and honest limits: `CONTENT_GAPS.md`.
 
-## Status (Milestones 0-6, 7a, versioned scorers, resume and the credits screen done; offline conversion done)
-**Works and is tested (351 tests):** first-launch notice and Privacy screen, bilingual interface, local progress and attempt history with reopenable debriefs that never change after submission (each attempt saves its score; scorers are versioned) and unfinished attempts that can be continued, case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers, hints and reveals with costs shown first, case submission, local scoring, debrief. Windows and Android shell configurations with security tests. A release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
-**Not built yet:** progress export/import, accessibility pass, support-contact text, CT-derived image source, more cases.
+## Status (Milestones 0-6, 7a, versioned scorers, resume, progress export/import and the credits screen done; offline conversion done)
+**Works and is tested (407 tests):** first-launch notice and Privacy screen, bilingual interface, local progress and attempt history with reopenable debriefs that never change after submission (each attempt saves its score; scorers are versioned) and unfinished attempts that can be continued, saving and loading progress as one file (on Android as text to copy), case catalogue, briefing, 3D placeholder patient, probe, live **synthetic** ultrasound image, machine controls, session log, freeze and save, calipers, hints and reveals with costs shown first, case submission, local scoring, debrief. Windows and Android shell configurations with security tests. A release gate that refuses to ship without the notice, the Privacy screen (English and Arabic) and the zero-network tests.
+**Not built yet:** accessibility pass, support-contact text, CT-derived image source, more cases.
 **Seen on real devices (owner-reported, 7 Dec):** the Windows installer and the Android APK opened and ran the simulator, including the 3D scene, after two blank-screen bugs were found and fixed. Not yet confirmed on a device: use with networking off, Windows uninstall, Arabic layout by a person.
 **Dependency security:** `npm audit --audit-level=high` is clean in all three places (gate G10); 11 moderate findings remain in the Windows installer's build tooling and do not ship in the app (see `NPM_AUDIT_TRIAGE.md`).
 
@@ -29,7 +29,7 @@ Source code: **Apache-2.0** (`LICENSE`, `NOTICE`). Case content authored by the 
 ## Everyday commands
 ```bash
 npm ci
-npm run typecheck && npm test            # every suite (351 tests)
+npm run typecheck && npm test            # every suite (407 tests)
 npm run validate:content
 npm run build -w apps/app                # runs the release gate, then tsc, vite and the dist check
 ```

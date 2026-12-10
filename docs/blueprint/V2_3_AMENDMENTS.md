@@ -1,4 +1,4 @@
-# Blueprint v2.3 amendments (6 December 2026; extended 7 and 9 December 2026)
+# Blueprint v2.3 amendments (6 December 2026; extended 7, 9 and 10 December 2026)
 
 Read with `ultrasound_simulator_project_blueprint_v2.2_offline.md`. Where this file and v2.2 disagree, **this file wins**. v2.2 is not rewritten here (it is 76 kB); the next full consolidation will merge these changes into a v2.3 document.
 
@@ -27,7 +27,7 @@ Open-source projects examined are listed with verified licences in `docs/SOURCE_
 **G10 — dependency security:** `npm audit --audit-level=high` reports 0 high and 0 critical findings. **Passes since the 6 Dec upgrade** (root 0, Android 0, desktop 0 high/critical; see `NPM_AUDIT_TRIAGE.md`) and is enforced in CI. The audit covers the root workspaces **and** both shells (the desktop shell had never been audited before).
 
 ## Section 22 (build status): replaced
-See `HANDOFF_REPORT.md` v5 sections 4, 8 and 11.
+See `HANDOFF_REPORT.md` v6 sections 4, 8 and 11.
 
 ## Decisions of 6 Dec (owner)
 - Windows uninstall deletes app data (`deleteAppDataOnUninstall: true`): **implemented** (a test keeps it true); confirmation on a real PC waits for the device test.
@@ -57,6 +57,6 @@ These sit on top of everything above; where they conflict with v2.2, they win.
 
 **Smoke test rule.** The Electron smoke test waits up to 25 seconds for the app to draw (the app shows a placeholder while it reads its settings) and fails on a blank page, a stuck placeholder or the crash screen. CI results are read from the public run pages; the connector cannot read logs.
 
-**Section 10 (progress export/import): requirements for the next step (design intent, not built).** One file the learner saves and loads themselves; no network; no new permissions. It holds finished and unfinished attempts (saved score, draft) and their session events, and nothing that identifies a person. Import validates every record against the event schema and the saved-score shape, **adds** attempts and never overwrites an existing attempt id (duplicates are skipped and counted), rejects a damaged or newer-format file as a whole and says so in both languages. **Platform check first:** the Windows shell allows `blob:` and `data:` requests and has no download handler; the Android shell has only `@capacitor/core` and `@capacitor/android`, no file plugin and no permissions; whether a file can be saved and picked on each is **unverified** and must be tested (in the real shell for Windows; Android cannot be run in the sandbox) before the design is fixed.
+**Section 10 (progress export/import): built 10 Dec 2026.** One JSON file the learner saves and loads themselves (`apps/app/src/progress.ts`, format `echoverse-progress`, `formatVersion` 1); no network, no new permission, no plugin. It holds finished and unfinished attempts (saved score, draft) and their session events, and nothing that identifies a person or a device. Loading checks every record (event schema, saved-score shape, snapshot agreeing with the totals, unique ids, increasing sequence numbers), **adds** attempts in one all-or-nothing step, never overwrites an existing attempt id (duplicates are skipped and counted), and rejects a foreign, damaged, truncated, oversized or newer-format file as a whole with a message in both languages. **Platform result (checked first):** Windows shell: a blob download link triggers the shell's native Save dialog and a file input reads with `File.text()`, no shell code needed (verified in the real shell under Xvfb; `apps/desktop/files-smoke.cjs`). Android WebView: file picking works through the system picker without permission, but the bridge has no download handler, so saving a file is not offered; instead the progress is shown as text to copy and can be pasted back (chosen 10 Dec; a native save screen remains an option for Milestone 8). Not run on a device. Arabic strings: section H of the review list (approved 10 Dec).
 
-**Section 10.2 and accessibility pass (next).** Support contact: the repository Issues page as text only, no link; the Privacy string changes from "to be announced" and its Arabic goes to the review list. Accessibility pass: keyboard use, focus order, labels, contrast, the large-text setting, right-to-left, narrow screens (known: on a 390 px screen the debrief's domain table wraps "15.0 / 15" onto two lines).
+**Section 10.2 and accessibility pass (next, C4 and C5).** Support contact: the repository Issues page as text only, no link; the Privacy string changes from "to be announced" and its Arabic goes to the review list. Accessibility pass: keyboard use, focus order, labels, contrast, the large-text setting, right-to-left, narrow screens (known: on a 390 px screen the debrief's domain table wraps "15.0 / 15" onto two lines).
