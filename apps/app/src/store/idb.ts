@@ -51,6 +51,16 @@ export class IdbStore implements LocalStore {
     return this.tx(['attempts'], 'readonly', async tx => ((await wrap(tx.objectStore('attempts').getAll())) as AttemptRecord[]).sort((a, b) => b.startedAt.localeCompare(a.startedAt)));
   }
 
+  importAttempts(items: { attempt: AttemptRecord; events: SessionEvent[] }[]) {
+    return this.tx(['attempts', 'events'], 'readwrite', async tx => {
+      const attempts = tx.objectStore('attempts'), events = tx.objectStore('events'); let added = 0, skipped = 0;
+      for (const { attempt, events: list } of items) {
+        if (await wrap(attempts.getKey(attempt.id)) !== undefined) { skipped++; continue; }     // never overwrite what is already here
+        attempts.put(attempt); for (const e of list) events.put({ attemptId: attempt.id, ...e }); added++;
+      }
+      return { added, skipped };
+    });
+  }
   appendEvents(attemptId: string, events: SessionEvent[]) {
     const parsed = events.map(e => SessionEvent.safeParse(e));
     if (parsed.some(p => !p.success)) return Promise.reject(new PermanentError('invalid session event'));
