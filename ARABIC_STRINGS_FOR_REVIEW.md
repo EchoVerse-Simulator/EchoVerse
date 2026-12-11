@@ -2,9 +2,9 @@
 
 **Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes; **Arabic reviewer A read them and approved them ("OK") on 2026-12-06**, recorded in the last column. Second native co-reviewer is planned for high-stakes content.
 
-**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; every string in sections A to H has been approved by Arabic reviewer A (last column; section G on 2026-12-09, section H on 2026-12-10). The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
+**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; every string in sections A to H has been approved by Arabic reviewer A (last column; section G on 2026-12-09, section H on 2026-12-10); **section I (2 strings, added 2026-12-11) is waiting for review**. The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
-**Counts:** 63 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
+**Counts:** 63 new strings, 7 changed strings (section I adds 2 more, pending). **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
 
 **Wording decisions (settled by the reviewer on 2026-12-05):** (1) "profile" is not used: the app has no account and no profile; local settings are called "settings" or "local data", and the words "account" and "user account" are not used in the notice, Privacy screen or Settings (a test enforces this). (2) "saved images" is used, not "captured images": "captured" suggests automatic collection, which is the wrong signal in a no-collection notice, and it matches the blueprint's "saved screenshots".
 
@@ -159,6 +159,15 @@ Shown in Settings. On Windows the person saves and loads a file; on Android the 
 | `progress.error.readFailed` | The file could not be read. Nothing was loaded. | تعذّرت قراءة الملف. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
 | `progress.error.storeFailed` | The progress could not be stored on this device. Nothing was loaded. | تعذّر تخزين التقدّم على هذا الجهاز. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
 
+## I. Accessibility: skip link and navigation name (`apps/app/src/i18n/access.ts`, added 2026-12-11)
+
+The skip control is a button that is only visible when the keyboard reaches it; the navigation name is read out by screen readers (it is not shown on screen). Both appear on every screen. The window title now follows the heading of the current screen and uses existing strings, so it adds none.
+
+| Key | English | Arabic | Review |
+|---|---|---|---|
+| `a11y.skip` | Skip to main content | تخطَّ إلى المحتوى الرئيسي | PENDING (written by the software team, 11 Dec 2026) |
+| `a11y.nav` | Main navigation | التنقل الرئيسي | PENDING (written by the software team, 11 Dec 2026) |
+
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  2026-12-09: approved the 3 strings of section G (older and unfinished attempts)  ·  2026-12-10: approved the 26 strings of section H (progress backup)  ·  Pending: none  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  2026-12-09: approved the 3 strings of section G (older and unfinished attempts)  ·  2026-12-10: approved the 26 strings of section H (progress backup)  ·  Pending: the 2 strings of section I (accessibility)  ·  Second reviewer: none yet
