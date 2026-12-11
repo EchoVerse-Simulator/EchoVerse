@@ -2,7 +2,7 @@
 
 **Reviewer:** Arabic reviewer A (native Arabic speaker, medical doctor). The reviewer's name is deliberately not recorded in this repository. **Review of 2026-12-05: approved, with the two wording changes below (both applied).** The 4 strings marked REWORDED were re-written by the software team to apply those changes; **Arabic reviewer A read them and approved them ("OK") on 2026-12-06**, recorded in the last column. Second native co-reviewer is planned for high-stakes content.
 
-**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; every string in sections A to G has been approved by Arabic reviewer A (last column; section G on 2026-12-09). The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
+**What this list covers:** every user-visible string that is new or changed since the registration-edition handoff (3 Dec 2026): the first-launch notice, the Privacy screen, the Settings changes, the History screen and its navigation link, the crash screen and the credits screen. Arabic was written by the software team, not by a person; every string in sections A to H has been approved by Arabic reviewer A (last column; section G on 2026-12-09, section H on 2026-12-10). The earlier Arabic (catalogue, workspace, scoring feedback, debrief) is not in this list; it was already flagged for review in `CONTENT_GAPS.md`.
 
 **Counts:** 63 new strings, 7 changed strings. **Plural forms:** none of the strings below has plural variants. **Tooltips:** none are new (the only accessible label touched is the existing delete-confirmation dialog label, unchanged). **Error states:** `settings.deleteFailed` and the crash screen (section E). Placeholders in braces, e.g. `{date}`, are replaced by the app; keep them exactly.
 
@@ -126,6 +126,39 @@ These 18 strings are in `apps/app/src/i18n/credits.ts`. The names, versions, cop
 | `history.resume` | Continue this attempt | متابعة هذه المحاولة | OK (approved by Arabic reviewer A, 9 Dec 2026) |
 | `history.cannotResume` | This unfinished attempt was made with a different version of the app and cannot be continued. | أُنشئت هذه المحاولة غير المكتملة بإصدار مختلف من التطبيق، ولا يمكن متابعتها. | OK (approved by Arabic reviewer A, 9 Dec 2026) |
 
+## H. Progress backup: save and load (`apps/app/src/i18n/progress.ts`, added 2026-12-10)
+
+Shown in Settings. On Windows the person saves and loads a file; on Android the text is shown to copy and paste back (a file cannot be saved there without native code).
+
+| Key | English | Arabic | Status | Notes | Review |
+|---|---|---|---|---|---|
+| `progress.title` | Progress backup | نسخة احتياطية للتقدّم | NEW | "التقدّم" = progress (the attempts and scores), as in "تقدّمك" | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.intro` | Save your attempts to a file, or load them back from one, for example to keep a copy or to move them to another device. The file holds your attempts, answers and scores and nothing that identifies you; anyone you give it to can read it. Nothing is sent anywhere. | احفظ محاولاتك في ملف، أو استعدها من ملف، مثلًا للاحتفاظ بنسخة أو لنقلها إلى جهاز آخر. يحتوي الملف على محاولاتك وإجاباتك ودرجاتك، ولا يحتوي على أي شيء يدلّ على هويتك؛ ويستطيع أي شخص تعطيه الملف قراءته. لا يُرسَل شيء إلى أي مكان. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.save` | Save progress to a file | حفظ التقدّم في ملف | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.showText` | Show progress as text | عرض التقدّم كنص | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.textHint` | Copy this text and keep it somewhere safe, for example in a note. To restore it later, paste it into the box below. | انسخ هذا النص واحتفظ به في مكان آمن، مثلًا في ملاحظة. ولاستعادته لاحقًا الصقه في المربع أدناه. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.textLabel` | Progress text | نص التقدّم | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.copy` | Copy text | نسخ النص | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.copied` | The text was copied. | تم نسخ النص. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.copyFailed` | The text could not be copied automatically. Select it and copy it yourself. | تعذّر نسخ النص تلقائيًا. حدّده وانسخه بنفسك. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.savedFile` | Your device will now ask where to save the file. Attempts: {count}. | سيسألك جهازك الآن أين تريد حفظ الملف. عدد المحاولات: {count}. | NEW | Contains {count}: a number (Latin digits, left-to-right). The Windows save dialog opens next. | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.shownText` | The progress text is shown below. Attempts: {count}. | يظهر نص التقدّم أدناه. عدد المحاولات: {count}. | NEW | Android only (no file saving there): the text is shown to copy | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.exportEmpty` | There is no progress to save yet. | لا يوجد تقدّم لحفظه بعد. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.exportFailed` | The progress could not be prepared. | تعذّر تجهيز التقدّم. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.exportTooBig` | Your progress is too large to save in one file. | تقدّمك كبير جدًا بحيث لا يتسع له ملف واحد. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.load` | Load progress from a file | تحميل التقدّم من ملف | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.pasteLabel` | Paste progress text here | الصق نص التقدّم هنا | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.loadPasted` | Load pasted text | تحميل النص الملصوق | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.imported` | Attempts added: {count}. | المحاولات المضافة: {count}. | NEW | Contains {count}: a number. Written as a label with a number, so no plural forms are needed | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.importedSkipped` | Already on this device and left unchanged: {count}. | موجودة مسبقًا على هذا الجهاز وتُركت دون تغيير: {count}. | NEW | Contains {count}: a number. Attempts that were already on the device are never changed | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.importedNone` | The file holds no attempts. | لا يحتوي الملف على أي محاولات. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.notProgress` | This is not an EchoVerse progress file. Nothing was loaded. | هذا ليس ملف تقدّم من EchoVerse. لم يُحمَّل شيء. | NEW | "EchoVerse" kept in Latin letters, like the other strings | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.damaged` | This progress file is damaged or incomplete. Nothing was loaded. | ملف التقدّم هذا تالف أو غير مكتمل. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.newer` | This file was saved by a newer version of EchoVerse. Update the app to load it. Nothing was loaded. | حُفظ هذا الملف بإصدار أحدث من EchoVerse. حدّث التطبيق لتحميله. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.tooBig` | This file is too large to load. Nothing was loaded. | هذا الملف كبير جدًا فلا يمكن تحميله. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.readFailed` | The file could not be read. Nothing was loaded. | تعذّرت قراءة الملف. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+| `progress.error.storeFailed` | The progress could not be stored on this device. Nothing was loaded. | تعذّر تخزين التقدّم على هذا الجهاز. لم يُحمَّل شيء. | NEW |  | approved by Arabic reviewer A, 2026-12-10 ("All good") |
+
 ## Reviewer record
 
-Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  2026-12-09: approved the 3 strings of section G (older and unfinished attempts)  ·  Pending: none  ·  Second reviewer: none yet
+Reviewer: Arabic reviewer A  ·  Credentials: native Arabic speaker; medical doctor (MBBCh)  ·  Date reviewed: 2026-12-05  ·  Result: approved with two wording changes (applied)  ·  2026-12-06: approved the 4 re-worded strings (`notice.collects`, `privacy.noData.text`, `privacy.local.text`, `privacy.unencrypted.text`)  ·  2026-12-07: approved the 4 crash-screen strings (section E)  ·  2026-12-07: approved the 18 credits-screen strings (section F) and the term الإسناد والتراخيص  ·  2026-12-09: approved the 3 strings of section G (older and unfinished attempts)  ·  2026-12-10: approved the 26 strings of section H (progress backup)  ·  Pending: none  ·  Second reviewer: none yet
