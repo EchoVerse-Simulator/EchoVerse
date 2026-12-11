@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { en, type MessageKey } from './en';
 import { ar, type PluralBase } from './ar';
 import { enCredits, arCredits, type CreditsKey } from './credits';
@@ -47,7 +47,8 @@ export const useI18n = () => useContext(I18nContext);
 
 export function I18nProvider({ initial, onChange, children }: { initial: Lang; onChange?: (l: Lang) => void; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initial);
-  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = DIR[lang]; }, [lang]);   // the whole page flips direction
+  // Set before the browser paints (a passive effect could run after the first Arabic frame, which would show Arabic text left-to-right for a moment).
+  useLayoutEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = DIR[lang]; }, [lang]);   // the whole page flips direction
   const setLang = useCallback((l: Lang) => { setLangState(l); onChange?.(l); }, [onChange]);
   const value = useMemo(() => make(lang, setLang), [lang, setLang]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
