@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useDialogFocus } from '../a11y';
 import type { GradingManifest, PlayerManifest } from '@usim/case-schema';
 import type { ImageFrame } from '@usim/sim-core';
 import { useI18n } from '../i18n';
@@ -17,6 +18,8 @@ export type GradingState = GradingManifest | 'loading' | 'error' | null;
 export function HelpPanel({ manifest, grading, expert, used, onUse }: { manifest: PlayerManifest; grading: GradingState; expert: ImageFrame | null; used: HelpState; onUse: (a: HelpAction) => void }) {
   const { t, lang } = useI18n();
   const [pending, setPending] = useState<{ action: HelpAction; cost: string } | null>(null);
+  const confirmBox = useRef<HTMLDivElement>(null); const opener = useRef<Element | null>(null);
+  useDialogFocus(pending !== null, confirmBox, '.help-buttons button:not(:disabled)', opener);
   const { weights, penalties } = manifest.scoring;
   const acq = (fraction: number) => t('help.cost.acq', { percent: Math.round(fraction * 100), points: (fraction * weights.acquisition).toFixed(1), total: weights.acquisition });
   const cost = (a: HelpAction) => a.kind === 'hint' ? acq(a.level === 1 ? penalties.hintLevel1 : penalties.hintLevel2)
@@ -42,12 +45,12 @@ export function HelpPanel({ manifest, grading, expert, used, onUse }: { manifest
       <p><small>{t('help.intro')}</small></p>
       <ul className="help-buttons">
         {buttons.map(b => <li key={b.label}>
-          <button disabled={b.done || pending !== null} onClick={() => b.action && setPending({ action: b.action, cost: cost(b.action) })}>{t(b.label)}</button>
+          <button disabled={b.done || pending !== null} onClick={e => { if (b.action) { opener.current = e.currentTarget; setPending({ action: b.action, cost: cost(b.action) }); } }}>{t(b.label)}</button>
           <small> {b.action ? cost(b.action) : t('help.noMore')}</small></li>)}
       </ul>
-      {pending && <div role="alertdialog" aria-label={t('help.confirmTitle')} className="confirm">
+      {pending && <div role="alertdialog" ref={confirmBox} aria-label={t('help.confirmTitle')} className="confirm">
         <p><strong>{t('help.confirmTitle')}</strong> {pending.cost}</p>
-        <button onClick={() => { onUse(pending.action); setPending(null); }}>{t('help.confirmYes')}</button> <button className="link" onClick={() => setPending(null)}>{t('help.confirmCancel')}</button></div>}
+        <button onClick={() => { onUse(pending.action); setPending(null); }}>{t('help.confirmYes')}</button> <button className="link" data-autofocus onClick={() => setPending(null)}>{t('help.confirmCancel')}</button></div>}
       {anything ? <div aria-live="polite"><h3>{t('help.revealed')}</h3><ul dir="auto">
         {used.hints.includes(1) && <li><strong>{t('help.hint1')}:</strong> {hints.level1}</li>}
         {used.hints.includes(2) && <li><strong>{t('help.hint2')}:</strong> {hints.level2}</li>}

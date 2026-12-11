@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { focusNewScreen, skipToMain } from './a11y';
 import { allowDemoContent, listCases, type CaseSummary } from './content';
 import { I18nProvider, LanguageSwitch, detectLanguage, useI18n, type Lang } from './i18n';
 import type { LaunchResult } from './launch';
@@ -27,13 +28,16 @@ function Shell({ store, allowDemo, noticeDue, onNoticeDismissed, textSize, onTex
     setResumeFailed(false);
     resumeAttempt(store, attemptId, allowDemo).then(r => setView('launch' in r ? { name: 'workspace', launch: r.launch } : { name: 'debrief', attemptId: r.submitted, from: 'history' }), () => setResumeFailed(true));
   };
+  const firstScreen = useRef(true);   // the first screen of a session is not announced by moving focus
+  useEffect(() => { if (firstScreen.current) { firstScreen.current = false; return; } return focusNewScreen(t('app.name')); }, [view.name, noticeDue]);   // eslint-disable-line react-hooks/exhaustive-deps
   const cases = useMemo(() => listCases(allowDemo, lang), [allowDemo, lang]);   // titles and objectives follow the language
   useEffect(() => { if (!noticeDue && (view.name === 'catalogue' || view.name === 'history')) { let on = true; store.listAttempts().then(a => on && setAttempts(a), () => {}); return () => { on = false; }; } }, [store, noticeDue, view.name]);
 
   return (
     <>
+      <button className="skip" onClick={skipToMain}>{t('a11y.skip')}</button>   {/* a button, not a link: the app has no links at all (see the credits test) */}
       <header className="top"><span>{t('app.name')} <small>{t('app.tagline')}</small></span>
-        <span><LanguageSwitch />{!noticeDue && <> · <button className="link" onClick={() => { setResumeFailed(false); setView({ name: 'history' }); }}>{t('nav.history')}</button> · <button className="link" onClick={() => setView({ name: 'settings' })}>{t('nav.settings')}</button></>}</span></header>
+        <nav aria-label={t('a11y.nav')}><LanguageSwitch />{!noticeDue && <> · <button className="link" onClick={() => { setResumeFailed(false); setView({ name: 'history' }); }}>{t('nav.history')}</button> · <button className="link" onClick={() => setView({ name: 'settings' })}>{t('nav.settings')}</button></>}</nav></header>
       {noticeDue && <FirstLaunchNotice onDismiss={onNoticeDismissed} />}
       {!noticeDue && <>
         {view.name === 'catalogue' && <Catalogue cases={cases} attempts={attempts} onOpen={summary => setView({ name: 'briefing', summary })} />}

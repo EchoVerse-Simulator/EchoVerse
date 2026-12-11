@@ -1,16 +1,21 @@
-:root { --bg:#f8fafc; --fg:#0f172a; --card:#fff; --line:#cbd5e1; --accent:#0369a1; --warn-bg:#fef3c7; --warn-fg:#78350f; --err:#b91c1c; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --fg:#e2e8f0; --card:#111a2e; --line:#334155; --accent:#38bdf8; --warn-bg:#422006; --warn-fg:#fde68a; --err:#fca5a5; } }
+:root { --bg:#f8fafc; --fg:#0f172a; --card:#fff; --line:#cbd5e1; --accent:#0369a1; --warn-bg:#fef3c7; --warn-fg:#78350f; --err:#b91c1c; --muted:#475569; --focus:#b45309; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --fg:#e2e8f0; --card:#111a2e; --line:#334155; --accent:#38bdf8; --warn-bg:#422006; --warn-fg:#fde68a; --err:#fca5a5; --muted:#a3b1c6; --focus:#fbbf24; } }
 * { box-sizing: border-box; }
-body { margin:0; font:16px/1.5 system-ui, 'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif; background:var(--bg); color:var(--fg); }
+body { margin:0; font:1rem/1.5 system-ui, 'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif; background:var(--bg); color:var(--fg); }
 main, .top { max-width: 1100px; margin: 0 auto; padding: 1rem; }
-.top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+.top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.25rem 1rem; border-bottom:1px solid var(--line); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem; margin:1rem auto; }
 .narrow { max-width: 380px; } .list { list-style:none; padding:0; }
 label { display:block; margin:.5rem 0; } input[type=email], input[type=password] { display:block; width:100%; padding:.5rem; font:inherit; }
 button { font:inherit; padding:.45rem .8rem; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:6px; cursor:pointer; }
 @media (prefers-color-scheme: dark) { button { color:#0b1220; } }
 button.link { background:none; color:var(--accent); border:none; text-decoration:underline; padding:0; }
-button:focus-visible, main:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+/* One visible focus ring for everything a keyboard can reach. --focus has at least 3:1 against the page in both colour schemes (checked by a test). */
+a:focus-visible, button:focus-visible, main:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+h1[tabindex="-1"]:focus { outline:none; }   /* the heading that receives focus after a screen change is not a control */
+.skip, .skip:disabled { position:absolute; inset-inline-start:.5rem; top:-4rem; z-index:10; background:var(--card); color:var(--fg); border:2px solid var(--focus); border-radius:6px; padding:.4rem .8rem; } .skip:focus { top:.5rem; }
+button:disabled { background:var(--card); color:var(--muted); border:1px dashed var(--muted); cursor:not-allowed; } button.link:disabled { background:none; border:none; }
+fieldset { min-width:0; } select, textarea { max-width:100%; }
 .banner { background:var(--warn-bg); color:var(--warn-fg); padding:.5rem .75rem; border-radius:6px; }
 .error { color:var(--err); }
 .grid { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; } @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
@@ -29,7 +34,7 @@ dt { font-weight:600; } dd { margin:0 0 .6rem; }
 .stage { position:relative; width:100%; max-width:560px; margin:0 auto; line-height:0; }
 .stage canvas { width:100%; height:auto; display:block; }
 .overlay { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; }
-.overlay:focus-visible { outline:3px solid #f59e0b; outline-offset:-3px; }
+.overlay:focus-visible { outline:3px solid var(--focus); outline-offset:-3px; }
 .cal-line { stroke:#facc15; stroke-width:2; } .cal-line.dashed { stroke-dasharray:6 4; opacity:.8; }
 .cal-pt { fill:#facc15; stroke:#000; stroke-width:1.5; } .cal-cursor line { stroke:#22d3ee; stroke-width:1.5; }
 .measure fieldset { border:1px solid var(--line); border-radius:8px; } .inline { display:inline-block; margin-inline-end:1rem; }
@@ -49,8 +54,12 @@ dd { margin-inline-start:0; } ul { padding-inline-start:1.5rem; }
 .help-buttons { list-style:none; padding:0; } .help-buttons li { margin:.4rem 0; } .confirm, .submit { border:2px solid var(--accent); border-radius:8px; padding:.75rem 1rem; margin:.75rem 0; }
 .warn { color:var(--warn-fg); background:var(--warn-bg); padding:.4rem .6rem; border-radius:6px; }
 .bigscore { font-size:2rem; font-weight:700; margin:.25rem 0; font-variant-numeric: tabular-nums; }
-.domains, .meas { width:100%; border-collapse:collapse; } .domains th, .meas th { text-align:start; font-weight:600; padding:.3rem .5rem; } .domains td, .meas td { padding:.3rem .5rem; } .domains progress { width:100%; min-width:8rem; }
+.domains, .meas { width:100%; border-collapse:collapse; } .domains th, .meas th { text-align:start; font-weight:600; padding:.3rem .5rem; } .domains td, .meas td { padding:.3rem .5rem; } .domains progress { width:100%; min-width:3rem; } .domains td:last-child { white-space:nowrap; }
 .meas tr { border-bottom:1px solid var(--line); }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; } @media (max-width:760px) { .pair { grid-template-columns:1fr; } }
 
-html[data-text-size="large"] body { font-size: 20px; }
+html[data-text-size="large"] { font-size:125%; }   /* the root size, so every rem-based size grows with it (it was body only, which left the small text at 16px) */
+
+/* Narrow screens (320 px phones, large text, 200% zoom): the measurement table stacks instead of scrolling sideways. */
+@media (max-width:560px) { .meas, .meas tbody, .meas tr, .meas th, .meas td { display:block; width:100%; } .meas th { padding-bottom:0; } .meas td { padding-top:.1rem; overflow-wrap:anywhere; }
+  .domains, .domains tbody { display:block; } .domains tr { display:flex; flex-wrap:wrap; align-items:center; gap:0 .5rem; } .domains th { flex:1 0 100%; } .domains td:first-of-type { flex:1 1 4rem; min-width:0; } }
