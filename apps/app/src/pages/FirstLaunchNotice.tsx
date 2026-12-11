@@ -9,7 +9,7 @@ export function FirstLaunchNotice({ onDismiss }: { onDismiss: () => void }) {
   const { t } = useI18n(); const [full, setFull] = useState(false);
   if (full) return <PrivacyScreen onBack={() => setFull(false)} />;
   return (
-    <main className="card" role="region" aria-labelledby="notice-h">
+    <main className="card" aria-labelledby="notice-h">
       <h1 id="notice-h">{t('notice.title')}</h1>
       <ul>{POINTS.map(k => <li key={k}>{t(k)}</li>)}</ul>
       <p><button className="link" onClick={() => setFull(true)}>{t('notice.readPrivacy')}</button></p>

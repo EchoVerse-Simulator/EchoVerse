@@ -12,13 +12,16 @@ const BUTTONS: { key: MessageKey; cmd: Command; amount: number; hint: string }[]
   { key: 'probeCtl.lessPressure', cmd: 'pressure', amount: -0.1, hint: '[' }, { key: 'probeCtl.morePressure', cmd: 'pressure', amount: 0.1, hint: ']' },
 ];
 
+/** aria-keyshortcuts wants key names (as in KeyboardEvent.key), not the arrow symbols shown on the buttons. */
+export const SHORTCUT_NAME: Record<string, string> = { '←': 'ArrowLeft', '→': 'ArrowRight', '↑': 'ArrowUp', '↓': 'ArrowDown' };
+
 export function ProbeControls({ state, onCommand, onReset, disabled = false }: { state: ProbeState; onCommand: (c: Command, a: number) => void; onReset: () => void; disabled?: boolean }) {
   const { t, ltr } = useI18n();
   return (
     <section aria-labelledby="probe-h">
       <h2 id="probe-h">{t('probeCtl.title')}</h2>
       <div className="buttons">
-        {BUTTONS.map(b => <button key={b.key} disabled={disabled} onClick={() => onCommand(b.cmd, b.amount)} aria-keyshortcuts={b.hint}>{t(b.key)} <kbd dir="ltr">{b.hint}</kbd></button>)}
+        {BUTTONS.map(b => <button key={b.key} disabled={disabled} onClick={() => onCommand(b.cmd, b.amount)} aria-keyshortcuts={SHORTCUT_NAME[b.hint] ?? b.hint}>{t(b.key)} <kbd dir="ltr">{b.hint}</kbd></button>)}
         <button onClick={onReset} disabled={disabled}>{t('probeCtl.reset')}</button>
       </div>
       {disabled && <p role="status">{t('probeCtl.locked')}</p>}

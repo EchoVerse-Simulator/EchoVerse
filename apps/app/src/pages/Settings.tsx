@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useDialogFocus } from '../a11y';
 import { APP_VERSION, detectPlatform } from '../appInfo';
 import { LanguageSwitch, useI18n } from '../i18n';
 import type { LocalStore } from '../store/types';
@@ -11,6 +12,7 @@ export const parseTextSize = (v: string | null): TextSize => (v === 'large' ? 'l
 export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onOpenCredits, onBack, onDeleted }: { store: LocalStore; textSize: TextSize; onTextSize: (s: TextSize) => void; onOpenPrivacy: () => void; onOpenCredits: () => void; onBack: () => void; onDeleted: () => void }) {
   const { t, ltr } = useI18n();
   const [confirming, setConfirming] = useState(false); const [msg, setMsg] = useState<string | null>(null);
+  const confirmBox = useRef<HTMLDivElement>(null); useDialogFocus(confirming, confirmBox, 'button[data-delete-all]');
   async function wipe() {
     try { await store.deleteEverything(); setConfirming(false); setMsg(t('settings.deleted')); onDeleted(); }
     catch { setMsg(t('settings.deleteFailed')); }
@@ -34,9 +36,9 @@ export function Settings({ store, textSize, onTextSize, onOpenPrivacy, onOpenCre
       <h2>{t('settings.data')}</h2>
       <p>{t('settings.dataText')}</p>
       {!confirming
-        ? <button onClick={() => setConfirming(true)}>{t('settings.delete')}</button>
-        : <div role="alertdialog" aria-label={t('settings.deleteConfirmLabel')}><p>{t('settings.deleteConfirm')}</p>
-            <button onClick={wipe}>{t('settings.deleteYes')}</button> <button className="link" onClick={() => setConfirming(false)}>{t('settings.cancel')}</button></div>}
+        ? <button data-delete-all onClick={() => setConfirming(true)}>{t('settings.delete')}</button>
+        : <div role="alertdialog" ref={confirmBox} aria-label={t('settings.deleteConfirmLabel')}><p>{t('settings.deleteConfirm')}</p>
+            <button onClick={wipe}>{t('settings.deleteYes')}</button> <button className="link" data-autofocus onClick={() => setConfirming(false)}>{t('settings.cancel')}</button></div>}
       <p role="status">{msg}</p>
     </main>
   );
