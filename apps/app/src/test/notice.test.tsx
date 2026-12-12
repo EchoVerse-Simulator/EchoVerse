@@ -44,11 +44,11 @@ describe('first-launch notice', () => {
 });
 
 describe('Privacy screen in Settings', () => {
-  it('is reachable from Settings after the notice is gone, and states every point, with the support contact as TBD', async () => {
+  it('is reachable from Settings after the notice is gone, and states every point, with the support contact (the Issues page, as text)', async () => {
     const user = userEvent.setup(); render(<App store={freshStore()} />);
     await user.click(await screen.findByRole('button', { name: /settings/i })); await user.click(screen.getByRole('button', { name: 'Open the Privacy screen' }));
     const main = within(await screen.findByRole('main')); expect(main.getByRole('heading', { name: 'Privacy' })).toBeInTheDocument();
-    for (const re of [/EchoVerse collects no data/, /no network connections and works fully offline/, /unencrypted and protected only by your device's user separation/, /Uninstalling the app removes all of its data/, /not a medical device or a diagnostic tool/, /Not yet available \(to be announced\)/]) expect(main.getByText(re)).toBeInTheDocument();
+    for (const re of [/EchoVerse collects no data/, /no network connections and works fully offline/, /unencrypted and protected only by your device's user separation/, /Uninstalling the app removes all of its data/, /not a medical device or a diagnostic tool/, /open an issue on the project's public Issues page/]) expect(main.getByText(re)).toBeInTheDocument();
     await user.click(main.getByRole('button', { name: /back/i })); expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument();
   });
 });

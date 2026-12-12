@@ -47,7 +47,7 @@ describe('the first-launch notice and the Privacy screen in Arabic', () => {
   });
   it('opens the full Privacy screen in Arabic from the notice, and goes back to the notice (which is still waiting)', async () => {
     const { user } = await arabicFirstLaunch(); await user.click(screen.getByRole('button', { name: 'اقرأ شاشة الخصوصية كاملةً' }));
-    expect(await screen.findByRole('heading', { name: 'الخصوصية' })).toBeInTheDocument(); expect(screen.getByText(/غير متاحة بعد \(ستُعلَن لاحقًا\)/)).toBeInTheDocument(); expect(screen.getByText(/لا تُجمَع أي بيانات/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'الخصوصية' })).toBeInTheDocument(); expect(screen.getByText(/افتح بلاغًا في صفحة المشكلات/)).toBeInTheDocument(); expect(screen.getByText(/لا تُجمَع أي بيانات/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /رجوع|العودة/ })); expect(await screen.findByRole('heading', { name: 'قبل أن تبدأ' })).toBeInTheDocument();
   });
   it('dismissing it in Arabic opens the Arabic catalogue, including the translated case', async () => {

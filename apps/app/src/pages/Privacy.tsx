@@ -1,3 +1,4 @@
+import { SUPPORT_ISSUES_ADDRESS } from '../appInfo';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/en';
 
@@ -11,7 +12,7 @@ export function PrivacyScreen({ onBack }: { onBack: () => void }) {
       <button className="link" onClick={onBack}>{t('nav.back')}</button>
       <section aria-labelledby="privacy-h" className="notice">
         <h1 id="privacy-h">{t('privacy.title')}</h1>
-        <ul>{ITEMS.map(k => <li key={k}><strong>{t(`privacy.${k}.label` as MessageKey)}:</strong> {t(`privacy.${k}.text` as MessageKey)}</li>)}</ul>
+        <ul>{ITEMS.map(k => <li key={k}><strong>{t(`privacy.${k}.label` as MessageKey)}:</strong> {t(`privacy.${k}.text` as MessageKey, { address: SUPPORT_ISSUES_ADDRESS })}</li>)}</ul>
       </section>
     </main>
   );
