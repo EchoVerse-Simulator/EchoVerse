@@ -39,7 +39,7 @@ export const en = {
   'privacy.unencrypted.label': 'Not encrypted', 'privacy.unencrypted.text': "Local data is unencrypted and protected only by your device's user separation (the operating system keeps one user's app data apart from another's). Anyone who can sign in to your device as you may be able to read it.",
   'privacy.uninstall.label': 'Removing your data', 'privacy.uninstall.text': 'Uninstalling the app removes all of its data. You can also delete everything from Settings at any time.',
   'privacy.medical.label': 'Not a medical device', 'privacy.medical.text': 'EchoVerse is an educational simulator, not a medical device or a diagnostic tool.',
-  'privacy.contact.label': 'Support contact', 'privacy.contact.text': 'Not yet available (to be announced).',
+  'privacy.contact.label': 'Support contact', 'privacy.contact.text': "For questions or problems, open an issue on the project's public Issues page at {address} (type this address into a web browser; the app has no links and does not connect to the internet). Issues are public, and posting one needs a free sign-in on GitHub, so do not post personal or patient information.",
 
   'notice.title': 'Before you start',
   'notice.collects': 'EchoVerse collects no data. Everything — your progress, attempts and saved images — stays on this device.',
