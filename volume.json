@@ -1,0 +1,112 @@
+{
+ "format": "echoverse-ct-volume",
+ "formatVersion": 1,
+ "encoding": "gzip(uint8), flat index = x + nx*(y + ny*z)",
+ "shape_xyz": [
+  80,
+  80,
+  100
+ ],
+ "voxel_mm": 2.0,
+ "box_mm": [
+  160.0,
+  160.0,
+  200.0
+ ],
+ "axes": "x to the patient right, y anterior, z superior (RAS+)",
+ "classes": [
+  {
+   "id": 0,
+   "name": "outside_body",
+   "label": "Air outside the body"
+  },
+  {
+   "id": 1,
+   "name": "lung",
+   "label": "Lung"
+  },
+  {
+   "id": 2,
+   "name": "fat",
+   "label": "Fat"
+  },
+  {
+   "id": 3,
+   "name": "soft_tissue",
+   "label": "Other soft tissue"
+  },
+  {
+   "id": 4,
+   "name": "muscle",
+   "label": "Muscle"
+  },
+  {
+   "id": 5,
+   "name": "liver",
+   "label": "Liver"
+  },
+  {
+   "id": 6,
+   "name": "spleen",
+   "label": "Spleen"
+  },
+  {
+   "id": 7,
+   "name": "kidney",
+   "label": "Kidney tissue"
+  },
+  {
+   "id": 8,
+   "name": "renal_sinus",
+   "label": "Renal sinus (fat and collecting system)"
+  },
+  {
+   "id": 9,
+   "name": "vessel",
+   "label": "Blood vessel"
+  },
+  {
+   "id": 10,
+   "name": "bowel",
+   "label": "Bowel wall and content"
+  },
+  {
+   "id": 11,
+   "name": "gas",
+   "label": "Gas"
+  },
+  {
+   "id": 12,
+   "name": "bone",
+   "label": "Bone"
+  },
+  {
+   "id": 13,
+   "name": "other_organ",
+   "label": "Other organ"
+  },
+  {
+   "id": 14,
+   "name": "fluid",
+   "label": "Fluid-filled organ"
+  }
+ ],
+ "class_voxel_counts": {
+  "outside_body": 7002,
+  "lung": 12116,
+  "fat": 188535,
+  "soft_tissue": 125414,
+  "muscle": 58103,
+  "liver": 127222,
+  "spleen": 0,
+  "kidney": 19651,
+  "renal_sinus": 1,
+  "vessel": 17210,
+  "bowel": 35717,
+  "gas": 580,
+  "bone": 40027,
+  "other_organ": 7230,
+  "fluid": 1192
+ },
+ "educational_label": "Derived from CT (educational approximation). Not a real ultrasound image. No diagnosis is claimed."
+}

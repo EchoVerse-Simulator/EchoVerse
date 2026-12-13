@@ -1,0 +1,44 @@
+{
+ "box_origin_mm_note": "All points are in mm from the corner of the volume box (x to the right, y anterior, z superior).",
+ "kidney_right": {
+  "volume_ml": 156.1,
+  "centroid_mm": [
+   80.0,
+   80.0,
+   100.0
+  ],
+  "axes_unit": [
+   [
+    -0.14,
+    -0.52,
+    0.84
+   ],
+   [
+    -0.9,
+    0.43,
+    0.11
+   ],
+   [
+    0.42,
+    0.74,
+    0.53
+   ]
+  ],
+  "extent_mm_along_axes": [
+   111.28,
+   72.13,
+   49.02
+  ],
+  "long_axis_pole_inferior_mm": [
+   76.23,
+   109.45,
+   50.29
+  ],
+  "long_axis_pole_superior_mm": [
+   59.73,
+   55.45,
+   146.29
+  ],
+  "note": "Measured on the segmentation mask of this CT model, in box coordinates (mm). Not a clinical reference value."
+ }
+}
