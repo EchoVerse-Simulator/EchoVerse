@@ -28,6 +28,7 @@ def make_subject(kidney_r):
         m = ellipsoid(X, Y, Z, c, r); labels[name] = m
         if value is not None: hu[m] = value
     put('kidney_right', (55, -40, 0), kidney_r, 35.0); put('kidney_left', (-55, -40, 0), kidney_r, 35.0)
+    notch = ellipsoid(X, Y, Z, (30, -40, 0), (12, 12, 12)); labels['kidney_right'] = labels['kidney_right'] & ~notch; hu[notch & (X > 29)] = -80.0   # a bean: the hilum is carved out of the mask (as in TotalSegmentator) and holds fat
     sinus = ellipsoid(X, Y, Z, (55, -40, 0), (kidney_r[0] * 0.4, kidney_r[1] * 0.4, kidney_r[2] * 0.4)); hu[sinus] = -80.0
     put('liver', (80, 10, 10), (30, 40, 50), 60.0); put('spleen', (-85, 0, 10), (12, 30, 40), 50.0)
     put('vertebrae_L1', (0, -62, 0), (18, 12, 120), 500.0); put('lung_upper_lobe_right', (45, 0, 110), (30, 40, 30), -800.0); put('lung_upper_lobe_left', (-45, 0, 110), (30, 40, 30), -800.0)
@@ -78,6 +79,11 @@ class CtSpike(unittest.TestCase):
         v = self.volume(); self.assertEqual(v.shape, (100, 80, 80)); present = set(np.unique(v).tolist())
         names = {c['id']: c['name'] for c in self.meta['classes']}
         for want in ('kidney', 'renal_sinus', 'liver', 'bone', 'muscle', 'fat', 'gas', 'lung', 'soft_tissue', 'outside_body'): self.assertIn(next(i for i, n in names.items() if n == want), present, want)
+
+    def test_the_renal_sinus_is_found_inside_the_kidney_outline_even_when_the_mask_excludes_it(self):
+        v = self.volume(); sinus = next(c['id'] for c in self.meta['classes'] if c['name'] == 'renal_sinus')
+        ix, iy, iz = int((36 + 25) / 2 - 0.5), int((-40 + 120) / 2 - 0.5), int((0 + 100) / 2 - 0.5)      # world (36, -40, 0): inside the notch, 6 mm from its centre
+        self.assertGreaterEqual(int((v[iz - 1:iz + 2, iy - 1:iy + 2, ix - 1:ix + 2] == sinus).sum()), 14, 'the carved hilum must be classified as renal sinus')
 
     def test_orientation_is_correct_even_though_the_scan_axes_were_flipped(self):
         v = self.volume(); names = {c['name']: c['id'] for c in self.meta['classes']}; zz, yy, xx = np.indices(v.shape)

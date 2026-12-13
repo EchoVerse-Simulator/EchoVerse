@@ -11,10 +11,10 @@
 pip install numpy scipy nibabel
 python -m unittest -v test_ct_spike
 ```
-11 tests: selection and rejection, flipped scan axes (the fake CT is built with mirrored axes, so a wrong orientation fails), classes present, a slab joined only by a thin rod is not body, repeatable long-axis sign, landmarks from the mask, no dataset metadata copied (a canary string in the fake `meta.csv`), provenance hashes, a real PNG, a clear failure when nothing passes or the zip layout is unexpected. Each of six deliberate breakages was caught on 12 Dec 2026.
+12 tests: selection and rejection, flipped scan axes (the fake CT is built with mirrored axes, so a wrong orientation fails), classes present, a slab joined only by a thin rod is not body, the renal sinus found inside the outline of a bean-shaped kidney whose mask excludes the hilum, repeatable long-axis sign, landmarks from the mask, no dataset metadata copied (a canary string in the fake `meta.csv`), provenance hashes, a real PNG, a clear failure when nothing passes or the zip layout is unexpected. Each deliberate breakage tried on 12 and 13 Dec 2026 was caught.
 
 ## Running it on the real data without any local download
-Use the workflow `ct-spike.yml` (added by the owner on github.com, manual run only): it downloads the zip on a GitHub runner, checks its md5 (`6b5524af4b15e6ba06ef2d700c0c73e0`), runs the tests and the script, and pushes **only the small outputs and the run log** to the throw-away branch `spike/ct-output` (never to `main`). It refuses to push any file over 20 MB.
+Use the workflow `ct-spike.yml` (added by the owner on github.com, manual run only): it downloads the zip on a GitHub runner, checks its md5 (`6b5524af4b15e6ba06ef2d700c0c73e0`), runs the tests and the script, and pushes **only the small outputs and the run log** to the throw-away branch `spike/ct-output` (never to `main`). It refuses to push any file over 20 MB. First real run and its findings: `docs/CT_SPIKE_RESULTS.md`.
 
 ## Limits
 See the "Known limits" list in every `report.md`. In short: classes are an approximation (CT values plus labels), a table pad pressed against the back is not removed, no ultrasound physics is applied yet, and no person has judged plausibility.

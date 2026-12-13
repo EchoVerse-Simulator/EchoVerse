@@ -12,6 +12,7 @@ import argparse, datetime, gzip, hashlib, json, platform, re, sys, time, traceba
 import numpy as np
 import nibabel as nib
 from scipy import ndimage as ndi
+from scipy.spatial import ConvexHull, Delaunay
 
 TOOL_VERSION = '0.1.0'
 RECORD = {'name': 'TotalSegmentator dataset, small subset (102 subjects)', 'version': '2.0.1', 'doi': '10.5281/zenodo.10047263',
@@ -21,7 +22,7 @@ RECORD = {'name': 'TotalSegmentator dataset, small subset (102 subjects)', 'vers
 # Class ids of the output volume (uint8). Order of the table is the id.
 CLASSES = [('outside_body', 'Air outside the body', (0, 0, 0)), ('lung', 'Lung', (40, 40, 140)), ('fat', 'Fat', (230, 200, 90)),
            ('soft_tissue', 'Other soft tissue', (150, 110, 110)), ('muscle', 'Muscle', (190, 70, 70)), ('liver', 'Liver', (120, 60, 20)),
-           ('spleen', 'Spleen', (150, 40, 110)), ('kidney', 'Kidney tissue', (60, 190, 90)), ('renal_sinus', 'Renal sinus (fat and collecting system)', (210, 240, 130)),
+           ('spleen', 'Spleen', (150, 40, 110)), ('kidney', 'Kidney tissue', (60, 190, 90)), ('renal_sinus', 'Renal sinus region (inside the kidney outline, not kidney tissue)', (210, 240, 130)),
            ('vessel', 'Blood vessel', (230, 30, 30)), ('bowel', 'Bowel wall and content', (180, 140, 60)), ('gas', 'Gas', (110, 220, 255)),
            ('bone', 'Bone', (245, 245, 245)), ('other_organ', 'Other organ', (200, 120, 200)), ('fluid', 'Fluid-filled organ', (60, 90, 230))]
 CID = {c[0]: i for i, c in enumerate(CLASSES)}
@@ -43,7 +44,7 @@ KIDNEY_RATIO = (0.7, 1 / 0.7)   # left/right volume ratio
 
 
 LIMITS = ['', '## Known limits (read before judging the picture)', '',
-          '- Classes come from the dataset organ labels plus simple CT-value rules (fat, gas, bone, renal sinus). They are an approximation, not a tissue model with measured acoustic properties.',
+          '- Classes come from the dataset organ labels plus simple CT-value rules (fat, gas, bone, renal sinus = low-density voxels inside the kidney outline). They are an approximation, not a tissue model with measured acoustic properties.',
           '- A scanner-table pad lying flat against the back is NOT removed (an opening only cuts thin bridges); it appears as soft tissue behind the body. A real build must crop or treat the posterior surface.',
           '- The subject is chosen by a software filter (both kidneys complete, plausible size). Nothing is claimed about normality; the dataset contains pathologies and no clinician has looked at this subject.',
           '- Resampling to coarse voxels (nearest neighbour for labels) smooths thin structures such as vessel walls.',
@@ -145,6 +146,18 @@ def body_mask(hu, vox):
     return body
 
 
+def hull_region(mask):
+    """All voxels inside the convex hull of a mask (the kidney outline, which closes the hilum of a bean-shaped kidney)."""
+    pts = np.argwhere(mask)
+    if len(pts) < 50: return np.zeros(mask.shape, bool)
+    try: tri = Delaunay(pts[ConvexHull(pts).vertices])
+    except Exception: return np.zeros(mask.shape, bool)
+    lo, hi = pts.min(0), pts.max(0)
+    grid = np.stack(np.meshgrid(*[np.arange(lo[i], hi[i] + 1) for i in range(3)], indexing='ij'), -1).reshape(-1, 3)
+    g = grid[tri.find_simplex(grid) >= 0]; out = np.zeros(mask.shape, bool); out[g[:, 0], g[:, 1], g[:, 2]] = True
+    return out
+
+
 def classify(hu, masks, vox):
     """hu: float volume (x,y,z); masks: label name -> bool volume. Later assignments override earlier ones."""
     cls = np.zeros(hu.shape, np.uint8); body = body_mask(hu, vox)
@@ -159,7 +172,11 @@ def classify(hu, masks, vox):
     if 'spleen' in masks: cls[masks['spleen']] = CID['spleen']
     kid = g(['kidney_right', 'kidney_left']); cls[kid] = CID['kidney']
     inner = ndi.binary_erosion(kid, iterations=1)                       # not the 1-voxel rim, where partial volume lowers the HU
-    cls[inner & (hu < 5)] = CID['renal_sinus']
+    cls[inner & (hu < 5)] = CID['renal_sinus']                          # in case a dataset's kidney mask contains the sinus
+    for name in ('kidney_right', 'kidney_left'):                       # in TotalSegmentator the mask EXCLUDES the sinus: it is the fat, vessels and pelvis inside the outline
+        if name in masks:
+            zone = hull_region(masks[name]) & ~kid & (hu < 30) & np.isin(cls, [CID['soft_tissue'], CID['fat']])
+            cls[zone] = CID['renal_sinus']
     cls[g(GROUPS['vessel'])] = CID['vessel']
     bowel = g(GROUPS['bowel']); cls[bowel] = CID['bowel']; cls[bowel & (hu <= -300)] = CID['gas']
     cls[g(GROUPS['fluid'])] = CID['fluid']
