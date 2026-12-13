@@ -1,0 +1,66 @@
+name: ct-spike
+
+# Manual run only (Actions tab, "Run workflow"). Downloads the CC BY 4.0 TotalSegmentator small subset from Zenodo, checks its md5,
+# runs the tests and tools/ct-spike/ct_spike.py, and pushes ONLY the small outputs and the run log to the throw-away branch
+# spike/ct-output. It never writes to main. The raw CT and the zip are never saved anywhere (the job refuses to push a file over 20 MB).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ct-spike
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the three Python packages (versions the tests were run with)
+        run: pip install numpy==2.5.4 scipy==1.18.1 nibabel==5.5.0
+
+      - name: Test the pipeline on a synthetic CT
+        working-directory: tools/ct-spike
+        run: python -m unittest -v test_ct_spike
+
+      - name: Download the dataset and check its md5
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          {
+            curl --fail --location --retry 5 --retry-delay 20 --retry-all-errors --max-time 3000 -o data.zip \
+              "https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1"
+            ls -l data.zip
+            echo "6b5524af4b15e6ba06ef2d700c0c73e0  data.zip" | md5sum -c -
+          } 2>&1 | tee out/download.log
+
+      - name: Make the volume from one subject
+        run: |
+          set -euo pipefail
+          python tools/ct-spike/ct_spike.py --zip data.zip --out out --zip-md5-verified "yes (md5sum -c passed in this run)" 2>&1 | tee out/run.log
+
+      - name: Publish the small outputs to spike/ct-output (also when an earlier step failed, so the log can be read)
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -f data.zip
+          mkdir -p out
+          if find out -type f -size +20M | grep -q .; then echo "refusing to publish a file over 20 MB"; find out -type f -size +20M; exit 1; fi
+          rm -rf /tmp/spike-out && cp -r out /tmp/spike-out
+          printf 'Output of the ct-spike workflow, run %s on %s.\nDerived from the TotalSegmentator dataset (CC BY 4.0), see CREDIT.md. Throw-away branch: not part of main.\n' "$GITHUB_RUN_NUMBER" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > /tmp/spike-out/README.txt
+          git config user.name "EchoVerse contributors"
+          git config user.email "noreply@invalid.example"
+          git switch --orphan spike/ct-output
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/spike-out/. .
+          git add -A
+          git commit -q -m "CT spike output, run ${GITHUB_RUN_NUMBER}"
+          git push --force origin spike/ct-output
