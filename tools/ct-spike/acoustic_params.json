@@ -1,0 +1,29 @@
+{
+  "about": "Per-class acoustic constants for the CT-derived B-mode prototype. EDUCATIONAL APPROXIMATION. Impedance and attenuation were read on 13 Dec 2026 from the open sources listed under 'sources' (secondary tables that cite Duck 1990 and Szabo); each value below is inside the range those sources give. They are NOT verified against the primary references and not clinically reviewed. 'scatter' (how bright a tissue looks) has NO source: it is a visual setting chosen by the software team to look like a textbook B-mode picture, to be judged by a person.",
+  "sources": {
+    "S1": "arXiv 1710.05065, Table 1 'Acoustic properties of different tissues' (data collected from its ref. 20): impedance MRayl and attenuation dB/cm/MHz for air, blood, bone, brain, fat, liver, marrow, muscle, tendon, soft tissue average",
+    "S2": "arXiv 2210.02446, Table 2.1 (from its ref. 6): density, speed, impedance for water, blood, bone, brain, fat, kidney, liver, lung, muscle, spleen",
+    "S3": "Stanford Rad225/Bioe225 lecture 3 (Szabo values): impedance and attenuation for blood, muscle, liver, kidney, bone, fat, soft tissue, air",
+    "S4": "PMC11031353 (Adv Drug Deliv Rev 2024) Table 1: attenuation and impedance for water, blood, soft tissue, air, bone, fat, kidney",
+    "S5": "PMC5126009 Table 1: speed, density, impedance for fat, muscle, blood, healthy liver and others"
+  },
+  "speedOfSoundMps": 1540,
+  "classes": {
+    "outside_body": {"role": "coupling gel and anything outside the skin: treated as water-like so the beam enters the body", "impedanceMRayl": 1.5, "attenuationDbCmMhz": 0.0022, "scatter": 0.0, "from": "water, S2/S4"},
+    "lung": {"role": "aerated lung", "impedanceMRayl": 0.26, "attenuationDbCmMhz": 40, "scatter": 0.5, "from": "lung tissue row of S2 (Z 0.26; attenuation about 40 in S2)"},
+    "fat": {"impedanceMRayl": 1.40, "attenuationDbCmMhz": 0.6, "scatter": 0.35, "from": "Z: S1 1.40, S4 1.4, S5 1.40 (S3 1.33); attenuation: S1 0.48, S3/S4 0.6 to 0.63"},
+    "soft_tissue": {"role": "other soft tissue, unlabelled", "impedanceMRayl": 1.63, "attenuationDbCmMhz": 0.54, "scatter": 0.40, "from": "soft tissue average, S1 (1.63, 0.54)"},
+    "muscle": {"impedanceMRayl": 1.65, "attenuationDbCmMhz": 1.0, "scatter": 0.25, "from": "Z: S1 1.62, S2 1.65 to 1.74, S3 1.65; attenuation: S1 1.09, S3 1"},
+    "liver": {"impedanceMRayl": 1.65, "attenuationDbCmMhz": 0.5, "scatter": 0.50, "from": "Z: S1 1.69, S2 1.62, S3 1.64, S5 1.68; attenuation: S1 0.5, S3 0.45"},
+    "spleen": {"impedanceMRayl": 1.66, "attenuationDbCmMhz": 0.54, "scatter": 0.55, "from": "Z: S2 1.65 to 1.67; attenuation: no source read, soft-tissue average assumed"},
+    "kidney": {"impedanceMRayl": 1.63, "attenuationDbCmMhz": 1.0, "scatter": 0.30, "from": "Z: S2 1.62, S3 1.64, S4 1.6; attenuation: S4 1.0"},
+    "renal_sinus": {"role": "fat, vessels and collecting system inside the kidney outline, treated as fat-like with strong scattering", "impedanceMRayl": 1.40, "attenuationDbCmMhz": 0.6, "scatter": 0.95, "from": "fat values (S1, S3, S4)"},
+    "vessel": {"role": "blood", "impedanceMRayl": 1.65, "attenuationDbCmMhz": 0.15, "scatter": 0.02, "from": "Z: S1 1.68, S2 1.62, S3 about 1.66, S4 1.6; attenuation: S1 0.2, S3 0.14, S4 0.15"},
+    "bowel": {"role": "bowel wall and content, soft-tissue-like", "impedanceMRayl": 1.63, "attenuationDbCmMhz": 0.54, "scatter": 0.40, "from": "soft tissue average, S1"},
+    "gas": {"role": "gas in bowel or lung", "impedanceMRayl": 0.0004, "attenuationDbCmMhz": 12, "scatter": 0.0, "from": "air: S1 0.0004 MRayl, S3 12 dB/cm/MHz"},
+    "bone": {"role": "cortical bone", "impedanceMRayl": 7.5, "attenuationDbCmMhz": 10, "scatter": 0.3, "from": "Z: S1 7.38, S3 about 7.8; attenuation: S3 10, S4 15 (so 10 is the low end)"},
+    "other_organ": {"role": "pancreas, adrenal and similar, soft-tissue-like", "impedanceMRayl": 1.63, "attenuationDbCmMhz": 0.54, "scatter": 0.50, "from": "soft tissue average, S1"},
+    "fluid": {"role": "fluid-filled organ (gallbladder, bladder)", "impedanceMRayl": 1.5, "attenuationDbCmMhz": 0.0022, "scatter": 0.01, "from": "water, S2/S4"}
+  },
+  "visualSettings": {"speckleGain": 0.0004, "specularExponent": 8, "note": "No source: chosen so that an interface between fat and muscle is clearly brighter than liver speckle and bone or gas is very bright. To be judged by a person."}
+}

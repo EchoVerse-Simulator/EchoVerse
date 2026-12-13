@@ -16,5 +16,8 @@ python -m unittest -v test_ct_spike
 ## Running it on the real data without any local download
 Use the workflow `ct-spike.yml` (added by the owner on github.com, manual run only): it downloads the zip on a GitHub runner, checks its md5 (`6b5524af4b15e6ba06ef2d700c0c73e0`), runs the tests and the script, and pushes **only the small outputs and the run log** to the throw-away branch `spike/ct-output` (never to `main`). It refuses to push any file over 20 MB. First real run and its findings: `docs/CT_SPIKE_RESULTS.md`.
 
+## Renderer prototype (part 2)
+`render_prototype.mjs` renders B-mode-like pictures from the class volume (`node render_prototype.mjs --dir <volume folder> --out <folder>` writes four PNG views and `timing.json`); `acoustic_params.json` holds the per-class constants with their sources and says which numbers have none. Tests: `node --test test_render_prototype.mjs` (12 tests on synthetic volumes). Results: `docs/CT_SPIKE_RESULTS.md`.
+
 ## Limits
 See the "Known limits" list in every `report.md`. In short: classes are an approximation (CT values plus labels), a table pad pressed against the back is not removed, no ultrasound physics is applied yet, and no person has judged plausibility.
