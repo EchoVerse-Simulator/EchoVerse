@@ -29,5 +29,33 @@ A 2025 scoping review of 80 studies (Applied Sciences 15(23):12535) sorts B-mode
 5. **Use real images only as quality targets** (comparison by the owner), never copied; calibration of brightness from permissively licensed images is possible later.
 6. **Not recommended now:** a neural network that makes CT look like ultrasound (risk of invented anatomy, model licences, size).
 
-## 5. Not verified
+## 5. Not verified (sections 1 to 4)
 The Dhaka dataset files were not downloaded (kidney long-axis quality, normal or abnormal labels, patient consent wording unread); TRUSTED terms not read; Wikimedia licences not surveyed; the three supplied images' sources and copyright not established; no clinical reviewer has judged anything.
+
+## 6. Whole-body view (added the same day, after the owner pointed out that sections 1 to 4 looked only at the kidney)
+Sections 1 to 4 concern the kidney because the spike was a kidney. This section covers the rest of the body. **Licences of the ultrasound datasets below are as reported in the supplementary licence table of an open 2026 paper that audited 53 public datasets on 14 Sep 2026 (arXiv 2609.19230, Tables S1 and S1b).** I read that table, not each source's own page, and the part I could read ended at CAMUS, so HC18, ACOUSLIC and others are unread. **Every licence must be re-read at its source before any use.**
+
+### 6.1 CT side (a probe that can be moved in 3D)
+TotalSegmentator v2 labels 117 structures on CT: organs (liver, spleen, kidneys, pancreas, gallbladder, stomach, bowel, bladder, adrenals, thyroid gland, prostate and more), lungs by lobe, vessels (aorta, venae cavae, portal and splenic vein, iliac vessels), bones (vertebrae, ribs, pelvis, long bones), muscles, and parts of the head. In the free `total` task the heart is **one** class; the heart chambers were moved to a subtask (`heartchambers_highres`) that the project places under an academic licence, together with `appendicular_bones`, `tissue_types` and `face`, so those are **not** assumed free for us. The dataset record itself is CC BY 4.0 (read on 7 and 11 Dec); whether the record's labels include the chamber classes was not checked.
+
+### 6.2 Region by region
+| Region | CT-derived 3D probe | Real ultrasound sources (licence as reported) | What I suggest |
+|---|---|---|---|
+| Abdomen: liver, gallbladder, spleen, pancreas, kidneys, aorta, IVC, bladder | Yes, all labelled | Dhaka abdominal set CC BY 4.0 (read on its record); AUL liver CC BY 4.0; Open Kidney set NC-SA (no) | CT for probe handling and anatomy; real images for texture and pathology |
+| Heart | Weak: one heart class, no motion, chambers in a restricted subtask | CardiacNet CC BY 4.0; CAMUS CC BY-NC-SA (no); EchoNet-Dynamic, EchoNet-Pediatric, RVENet research-use non-commercial (no); EchoCP and CardiacUDC CC BY-NC (no) | Real-image and clip interpretation; CardiacNet is the only candidate, unverified |
+| Lungs and pleura (point-of-care) | Lungs are labelled, but lung ultrasound is about artefacts (A-lines, B-lines, sliding) that a CT volume does not produce this way | LUSS (lung artefacts) CC BY 4.0; PPL (pulmonary lesions) CC BY 4.0 | Real-image interpretation |
+| Vessels | Aorta, IVC, iliacs labelled | Common carotid artery set CC BY 4.0 | CT plus real |
+| Thyroid and neck | Thyroid gland labelled | TN3K MIT; SegThy CC BY (tracked 3D thyroid volumes) | Both; tracked real 3D (reslicing real data) is the most realistic route and needs a licence check |
+| Muscle and musculoskeletal | Muscles and bones labelled | STMUS-NDA CC BY 4.0 | Both |
+| Obstetrics (fetal) | None (a CT is not done in pregnancy) | JNU-IFM CC BY 4.0; FASS (fetal abdominal structures) CC BY 4.0; HC18 unread | Real images only, with a clinical reviewer; ethically sensitive |
+| Breast | None | BrEaST, BUS-UC, BUSI-WHU CC BY 4.0; BUSI unclear (paper CC BY 4.0, data licence not stated there) | Real images only |
+| Pelvis, prostate, bladder | Bladder and prostate labelled | A prostate set listed as CC BY 4.0 (identity not verified) | CT plus real |
+| Trauma (free fluid) and nerve blocks | No | Nothing usable found (brachial plexus set non-commercial; nerve set under Kaggle rules) | Later |
+
+### 6.3 What this means for the design
+- **Three kinds of case, not one.** (A) a 3D scan from CT for any region the labels cover (probe handling, orientation, anatomy, size, shadows); (B) interpretation of real images or clips (echotexture, pathology, heart, lung, obstetrics, breast); (C) later, reslicing of real tracked 3D ultrasound where a permissive set exists.
+- **The CT pipeline is kidney-only today** (`ct_spike.py` boxes the right kidney). Generalising it to any structure or region is mostly parameters (target label, box, pose planner per region). Each region would be its own small volume (the kidney box is 55 KB at 2 mm). A whole torso at 3 mm is on the order of a megabyte by voxel count and the observed compression; that is an estimate, not a measurement. One CT scan does not cover every region, so subjects are picked per region.
+- **A named clinical reviewer** is needed for every case type before anything is shown as clinical, and especially for (B).
+
+## 7. Owner's answers, 13 Dec 2026
+(1) He will approach the TRUSTED authors himself and tell me the outcome. (2) He asked me to take the quality judgement of the real-versus-ours comparison (section 1): that judgement is mine and stands, but it is an engineering judgement, not a clinical sign-off. (3) The first release tag: not yet.
