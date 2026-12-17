@@ -13,7 +13,7 @@ CANARY = 'CANARY-PII-9f3a'
 def ellipsoid(X, Y, Z, c, r): return (((X - c[0]) / r[0]) ** 2 + ((Y - c[1]) / r[1]) ** 2 + ((Z - c[2]) / r[2]) ** 2) <= 1.0
 
 
-def make_subject(kidney_r):
+def make_subject(kidney_r, gallbladder=True):
     """World (RAS, mm): right kidney at x=+55, left at x=-55, both y=-40; liver +x; spleen -x; spine posterior; lungs superior. The affine FLIPS x and y."""
     shape = (160, 160, 100); sp = (1.5, 1.5, 3.0)
     aff = np.diag([-sp[0], -sp[1], sp[2], 1.0]); aff[:3, 3] = [120.0, 120.0, -150.0]      # array axes run towards the patient's left and posterior
@@ -34,6 +34,7 @@ def make_subject(kidney_r):
     put('vertebrae_L1', (0, -62, 0), (18, 12, 120), 500.0); put('lung_upper_lobe_right', (45, 0, 110), (30, 40, 30), -800.0); put('lung_upper_lobe_left', (-45, 0, 110), (30, 40, 30), -800.0)
     put('colon', (0, 40, -20), (25, 15, 40), 10.0); hu[ellipsoid(X, Y, Z, (0, 40, -20), (10, 8, 20))] = -600.0
     put('autochthon_right', (30, -58, 0), (15, 10, 100), 50.0)
+    if gallbladder: put('gallbladder', (75, 25, -42), (10, 12, 20), 5.0)      # at the inferior edge of the liver
     return aff, hu, labels
 
 
@@ -42,17 +43,17 @@ def nifti_gz(arr, aff, dtype):
     return gzip.compress(nib.Nifti1Image.to_bytes(img), 1)
 
 
-def make_zip(path, subjects):
+def make_zip(path, subjects, gallbladder=True):
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as z:
         z.writestr('Totalsegmentator_dataset_small_v201/meta.csv', f'image_id;age;gender;institute\ns0001;60;m;{CANARY}\n')
         for sid, kr in subjects:
-            aff, hu, labels = make_subject(kr); base = f'Totalsegmentator_dataset_small_v201/{sid}/'
+            aff, hu, labels = make_subject(kr, gallbladder); base = f'Totalsegmentator_dataset_small_v201/{sid}/'
             z.writestr(base + 'ct.nii.gz', nifti_gz(hu, aff, np.int16))
             for name, m in labels.items(): z.writestr(base + f'segmentations/{name}.nii.gz', nifti_gz(m, aff, np.uint8))
 
 
 def run_script(zip_path, out, *extra):
-    return subprocess.run([sys.executable, SCRIPT, '--zip', zip_path, '--out', out, *extra], capture_output=True, text=True)
+    return subprocess.run([sys.executable, SCRIPT, '--zip', zip_path, '--out', out, *(extra or ('--box-mm', '160,160,200', '--voxel-mm', '2.0'))], capture_output=True, text=True)   # the first tests pin the small 2 mm box
 
 
 class CtSpike(unittest.TestCase):
@@ -144,6 +145,46 @@ class CtSpike(unittest.TestCase):
         z = os.path.join(self.tmp.name, 'empty.zip')
         with zipfile.ZipFile(z, 'w') as f: f.writestr('readme.txt', 'x')
         r = run_script(z, os.path.join(self.tmp.name, 'emptyout')); self.assertNotEqual(r.returncode, 0)
+
+
+class Regions(unittest.TestCase):
+    """The pipeline is not kidney-only: a region says what to centre on, what must be present, which structures get landmarks and from which side to scan."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(); d = cls.tmp.name; sys.path.insert(0, HERE); import ct_spike; cls.cs = ct_spike
+        cls.zip = os.path.join(d, 'r.zip'); make_zip(cls.zip, [('s0002', (25, 20, 55))])
+        cls.saved = dict(ct_spike.REGIONS['liver_gallbladder']['required'])
+        ct_spike.REGIONS['liver_gallbladder']['required'] = {'liver': (100.0, 3000.0, False), 'gallbladder': (5.0, 200.0, True)}     # the fake liver is smaller than a real one
+        import argparse
+        cls.out = os.path.join(d, 'lg'); cls.rc = ct_spike.run(argparse.Namespace(zip=cls.zip, out=cls.out, subject=None, voxel_mm=None, box_mm=None, zip_md5_verified='n/a', region='liver_gallbladder'))
+        cls.meta = json.loads(rd(os.path.join(cls.out, 'volume.json')))
+
+    @classmethod
+    def tearDownClass(cls): cls.cs.REGIONS['liver_gallbladder']['required'] = cls.saved; cls.tmp.cleanup()
+
+    def test_the_liver_and_gallbladder_region_runs_with_its_own_defaults(self):
+        self.assertEqual(self.rc, 0); self.assertEqual(self.meta['region']['name'], 'liver_gallbladder'); self.assertEqual(self.meta['region']['approach'], 'anterior')
+        self.assertEqual(self.meta['shape_xyz'], [160, 160, 133]); self.assertEqual(self.meta['voxel_mm'], 1.5); self.assertEqual(self.meta['box_mm'], [240.0, 240.0, 200.0])
+
+    def test_the_gallbladder_is_found_at_the_centre_as_fluid_inside_the_liver(self):
+        raw = np.frombuffer(gzip.decompress(rd(os.path.join(self.out, 'volume.u8.gz'))), np.uint8); nx, ny, nz = self.meta['shape_xyz']; v = raw.reshape(nz, ny, nx)
+        names = {c['name']: c['id'] for c in self.meta['classes']}; zz, yy, xx = np.indices(v.shape)
+        fl = v == names['fluid']; self.assertGreater(int(fl.sum()), 500); c = np.array([xx[fl].mean(), yy[fl].mean(), zz[fl].mean()])
+        self.assertLess(abs(c[0] - 79.5), 6); self.assertLess(abs(c[1] - 79.5), 6); self.assertLess(abs(c[2] - 66), 6)         # the box is centred on the gallbladder
+        self.assertGreater(int((v == names['liver']).sum()), int(fl.sum()))
+
+    def test_landmarks_belong_to_the_regions_targets_only(self):
+        lm = json.loads(rd(os.path.join(self.out, 'landmarks.json'))); self.assertIn('gallbladder', lm); self.assertIn('liver', lm); self.assertNotIn('kidney_right', lm)
+        self.assertGreater(lm['liver']['volume_ml'], 100); self.assertLess(lm['gallbladder']['volume_ml'], 20)
+
+    def test_a_scan_without_a_gallbladder_is_refused_with_the_reason(self):
+        z = os.path.join(self.tmp.name, 'nogb.zip'); make_zip(z, [('s0002', (25, 20, 55))], gallbladder=False); o = os.path.join(self.tmp.name, 'nogbout')
+        r = subprocess.run([sys.executable, SCRIPT, '--zip', z, '--out', o, '--region', 'liver_gallbladder'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2); self.assertIn('missing label gallbladder', rd(os.path.join(o, 'report.md'), 'r'))
+
+    def test_the_kidney_region_keeps_its_own_filter_and_defaults(self):
+        self.assertEqual(self.cs.REGIONS['kidney_right']['voxel_mm'], 1.5); self.assertEqual(self.cs.REGIONS['kidney_right']['approach'], 'posterior')
+        self.assertIn('kidney_left', self.cs.REGIONS['kidney_right']['required'])
 
 
 if __name__ == '__main__': unittest.main()

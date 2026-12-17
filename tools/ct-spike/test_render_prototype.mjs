@@ -53,8 +53,8 @@ test('a fluid-filled sphere in liver is nearly echo-free (anechoic)', () => {
   assert.ok(inside < 0.02 * centre(f, k(f, 50), k(f, 54)) + 1e-12 || inside < 0.05 * around, `inside ${inside.toExponential(2)} around ${around.toExponential(2)}`);
 });
 
-test('a small strong reflector appears at the right place, on the right side, in the picture', () => {
-  const p = vol([120, 120, 130], (x, y, z) => (Math.abs(x - 80) < 2 && Math.abs(y - 60) < 3 && Math.abs(z - 60) < 2 ? 'bone' : 'liver'));      // 20 mm to the right (+x), 60 mm deep
+test('a strong reflector appears at the right place, on the right side, in the picture', () => {
+  const p = vol([120, 120, 130], (x, y, z) => (Math.abs(x - 80) < 10 && Math.abs(y - 60) < 10 && Math.abs(z - 60) < 2 ? 'bone' : 'liver'));      // a 20 mm bone plate centred 20 mm to the right (+x), 60 mm deep (interface normals are smoothed over 3 voxels, so a reflector must be larger than that)
   const o = { ...OPT, fovDeg: 50, pixelMm: 0.5 }, f = renderFrame(p, POSE, o), R = o.radiusMm, sag = R * (1 - Math.cos(o.fovDeg * Math.PI / 360)), halfW = (R + o.depthMm) * Math.sin(o.fovDeg * Math.PI / 360);
   let sx = 0, sy = 0, n = 0, top = 0; const y0 = Math.ceil((10 + sag) / o.pixelMm);                 // centre of the brightest pixels below 10 mm (the skin echo at the top is bright too)
   for (let y = y0; y < f.height; y++) for (let x = 0; x < f.width; x++) top = Math.max(top, f.image[y * f.width + x]);
@@ -80,6 +80,16 @@ test('pose planning keeps the beam perpendicular to the long axis, starts at the
   const o = pose.origin; assert.ok(Math.abs(o[0] - 50) > 30 || Math.abs(o[1] - 50) > 18, 'the probe face is at the body surface, not at the kidney');
 });
 
+test('the approach decides the side: posterior scans from the back, anterior from the front (same body, same structure)', () => {
+  const n = [100, 100, 100], c = [50, 50, 50];
+  const p = vol(n, (x, y, z) => { const inside = x > 15 && x < 85 && y > 15 && y < 85 && z > 5 && z < 95; if (!inside) return 'outside_body'; return Math.hypot(x - 50, y - 50, (z - 50) / 2) < 12 ? 'kidney' : 'soft_tissue'; });
+  const st = { axes_unit: [[0, 0, 1], [1, 0, 0], [0, 1, 0]], centroid_mm: c };
+  const post = choosePose(p, st, { approach: 'posterior' }), ant = choosePose(p, st, { approach: 'anterior' }), dflt = choosePose(p, st);
+  assert.ok(post.dir[1] > 0.5 && post.origin[1] < 50, `posterior: beam goes anteriorly from a probe at the back (dir ${post.dir.map(v => v.toFixed(2))}, origin y ${post.origin[1].toFixed(1)})`);
+  assert.ok(ant.dir[1] < -0.5 && ant.origin[1] > 50, `anterior: beam goes posteriorly from a probe at the front (dir ${ant.dir.map(v => v.toFixed(2))}, origin y ${ant.origin[1].toFixed(1)})`);
+  assert.deepEqual(dflt.dir, post.dir, 'posterior is the default (kidney)');
+});
+
 test('writePng writes a PNG whose pixels decode back to the picture', () => {
   const w = 7, h = 5, g = new Uint8Array(w * h).map((_, i) => i * 7); const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'png-')), 'a.png'); writePng(f, w, h, g);
   const d = fs.readFileSync(f); assert.deepEqual([...d.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -99,3 +109,13 @@ test('the constants table lists exactly the classes the pipeline writes, in the 
 });
 
 test('the defaults are the ones the timing report was made with', () => { assert.deepEqual([DEFAULTS.lines, DEFAULTS.stepMm, DEFAULTS.freqMHz], [128, 0.4, 3.5]); });
+
+test('speckle has a mean of 1 and an exponential intensity distribution (fully developed speckle), and is longer across the beam than along it', async () => {
+  const { speckleAt } = await import('./render_prototype.mjs'); let s = 0, s2 = 0; const n = 200000;
+  for (let i = 0; i < n; i++) { const v = speckleAt(i * 7.31 + 0.13, (i * 3.77) % 90 + 0.29, (i * 1.93) % 90 + 0.71); s += v; s2 += v * v; }
+  const mean = s / n, sd = Math.sqrt(s2 / n - mean * mean);
+  assert.ok(Math.abs(mean - 1) < 0.08, `mean ${mean.toFixed(3)}`); assert.ok(Math.abs(sd / mean - 1) < 0.12, `std/mean ${(sd / mean).toFixed(3)} (exponential: 1)`);
+  const { SPECKLE_CELL_MM: C } = await import('./render_prototype.mjs');
+  const corr = (dAxialMm, dLateralMm) => { let c = 0, a2 = 0; for (let i = 0; i < 20000; i++) { const x = i * 0.37, y = (i * 0.91) % 90, p = speckleAt(x, y, 5) - 1, q = speckleAt(x + dAxialMm / C.axial, y + dLateralMm / C.lateral, 5) - 1; c += p * q; a2 += p * p; } return c / a2; };
+  assert.ok(corr(0.45, 0) < 0.5 * corr(0, 0.45), `the same 0.45 mm shift must decorrelate speckle much more along the beam (${corr(0.45, 0).toFixed(2)}) than across it (${corr(0, 0.45).toFixed(2)})`);
+});
