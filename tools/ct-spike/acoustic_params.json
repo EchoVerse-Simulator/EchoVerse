@@ -25,5 +25,5 @@
     "other_organ": {"role": "pancreas, adrenal and similar, soft-tissue-like", "impedanceMRayl": 1.63, "attenuationDbCmMhz": 0.54, "scatter": 0.50, "from": "soft tissue average, S1"},
     "fluid": {"role": "fluid-filled organ (gallbladder, bladder)", "impedanceMRayl": 1.5, "attenuationDbCmMhz": 0.0022, "scatter": 0.01, "from": "water, S2/S4"}
   },
-  "visualSettings": {"speckleGain": 0.0004, "specularExponent": 8, "note": "No source: chosen so that an interface between fat and muscle is clearly brighter than liver speckle and bone or gas is very bright. To be judged by a person."}
+  "visualSettings": {"speckleGain": 0.00012, "specularExponent": 8, "note": "No source: chosen so that an interface between fat and muscle is clearly brighter than liver speckle and bone or gas is very bright (the speckle texture has a mean of 1, so 0.00012 keeps the calibration of the earlier 0.0004 with a mean of 0.296). To be judged by a person."}
 }
