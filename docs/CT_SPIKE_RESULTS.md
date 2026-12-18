@@ -21,6 +21,11 @@ Bean-shaped kidney, liver, lung, vessels, spine and muscle in plausible places. 
 
 **What is not established:** whether a doctor finds the pictures plausible (the owner was asked to judge); the brightness of each tissue (`scatter`) has **no source** and is a visual setting; the impedance and attenuation values come from secondary tables (Duck and Szabo through open articles and course notes) and were not checked against the primary references or the IT'IS database; no phone has run it; nothing here is clinical.
 
+## Part 3: renderer fixes, a second region, and a look at a real ultrasound dataset (14 Dec 2026)
+- **Renderer:** finer anisotropic speckle with the right statistics, smoothed interface normals, rays stop at the edge of the stored box (the white ragged wedge is gone), 55 degree sector. Side by side with the owner's real picture the texture is closer; the kidney is still deep (this subject, a 160 mm crop) and still has no pyramids, capsule or calyx detail, which the CT labels cannot give.
+- **Pipeline:** now generalised to regions (`kidney_right`, `liver_gallbladder`), each with its own centre, selection filter, landmarks and approach side; the default crop is 240 x 240 x 200 mm at 1.5 mm so the skin is inside the box. Tested on synthetic CT only; **not yet run on the real data** (needs the `data-spikes.yml` workflow).
+- **Dataset check:** `tools/dataset-check` looks inside the Dhaka abdominal ultrasound set (CC BY 4.0, read on its own page: 5,468 images from 563 patients, ten organ categories, radiologist-labelled normal and abnormal folders, patient-level diagnoses, and JSON files that locate burned-in text) and makes thumbnails at most 128 px high; not yet run on the real data.
+
 ## Not done, not known
 - A table pad lying against the back is not removed (see the tool's limits); the spleen is outside the box.
 - A named clinical reviewer would be needed before this is presented as anything but an educational approximation.
