@@ -1,0 +1,30 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   2014      0 --:--:-- --:--:-- --:--:--  2015
+  0  5415    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+Warning: Problem (retrying all errors). Will retry in 20 seconds. 5 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   9450      0 --:--:-- --:--:-- --:--:--  9550
+  0  5415    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+Warning: Problem (retrying all errors). Will retry in 20 seconds. 4 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   9130      0 --:--:-- --:--:-- --:--:--  9204
+  0  5417    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+Warning: Problem (retrying all errors). Will retry in 20 seconds. 3 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   9540      0 --:--:-- --:--:-- --:--:--  9550
+  0  5415    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+Warning: Problem (retrying all errors). Will retry in 20 seconds. 2 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   8153      0 --:--:-- --:--:-- --:--:--  8215
+  0  5415    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+Warning: Problem (retrying all errors). Will retry in 20 seconds. 1 retries 
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   764    0   764    0     0   9133      0 --:--:-- --:--:-- --:--:--  9204
+  0  5417    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
