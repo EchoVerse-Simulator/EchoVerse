@@ -1,0 +1,59 @@
+{
+ "dataset": {
+  "name": "TotalSegmentator dataset, small subset (102 subjects)",
+  "version": "2.0.1",
+  "doi": "10.5281/zenodo.10047263",
+  "url": "https://zenodo.org/records/10047263",
+  "file": "Totalsegmentator_dataset_small_v201.zip",
+  "md5": "6b5524af4b15e6ba06ef2d700c0c73e0",
+  "licence": "CC-BY-4.0",
+  "creator": "University Hospital Basel"
+ },
+ "subject": "s0011",
+ "created_utc": "2026-12-19T10:13:04Z",
+ "tool": {
+  "name": "ct_spike.py",
+  "version": "0.1.0",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "nibabel": "5.5.0",
+  "scipy": "1.18.1"
+ },
+ "zip_md5_verified_by_workflow": "yes (md5sum -c passed in this run)",
+ "selection_filter": {
+  "region": "kidney_right",
+  "required_ml_and_inside_scan": {
+   "kidney_right": [
+    70.0,
+    300.0,
+    true
+   ],
+   "kidney_left": [
+    70.0,
+    300.0,
+    true
+   ]
+  },
+  "ratio": [
+   "kidney_left",
+   "kidney_right"
+  ],
+  "note": "software sanity filter only; no claim of normality"
+ },
+ "parameters": {
+  "region": "kidney_right",
+  "box_mm": [
+   240.0,
+   240.0,
+   200.0
+  ],
+  "voxel_mm": 1.5,
+  "box_coverage_of_scan": 1.0
+ },
+ "outputs_sha256": {
+  "volume.u8.gz": "3fda1e641f4be9593043e0daa9f0d27f2dd3b834149517a5b9625eec78124a60",
+  "landmarks.json": "70d34c553f747d9fa6fd7c08dc575f42486f5ba5c6233225e1ecaf4310b0d2c5",
+  "volume.json": "3f19303310cc841ab2054db9a8ad51a90373387ed9c69f75aca3763c57971c61"
+ },
+ "metadata_copied_from_dataset": "none (no meta.csv field, no NIfTI header text)"
+}

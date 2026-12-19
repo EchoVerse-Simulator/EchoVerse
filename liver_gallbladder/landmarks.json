@@ -1,0 +1,85 @@
+{
+ "box_origin_mm_note": "All points are in mm from the corner of the volume box (x to the right, y anterior, z superior).",
+ "gallbladder": {
+  "volume_ml": 26.7,
+  "centroid_mm": [
+   120.0,
+   120.0,
+   100.0
+  ],
+  "axes_unit": [
+   [
+    -0.43,
+    -0.72,
+    0.54
+   ],
+   [
+    -0.57,
+    0.68,
+    0.46
+   ],
+   [
+    0.7,
+    0.1,
+    0.71
+   ]
+  ],
+  "extent_mm_along_axes": [
+   69.27,
+   33.18,
+   29.87
+  ],
+  "long_axis_pole_inferior_mm": [
+   136.83,
+   141.74,
+   87.65
+  ],
+  "long_axis_pole_superior_mm": [
+   106.83,
+   86.24,
+   117.65
+  ],
+  "note": "Measured on the segmentation mask of this CT model, in box coordinates (mm). Not a clinical reference value."
+ },
+ "liver": {
+  "volume_ml": 1956.8,
+  "centroid_mm": [
+   122.23,
+   84.54,
+   148.17
+  ],
+  "axes_unit": [
+   [
+    -0.71,
+    0.59,
+    0.37
+   ],
+   [
+    -0.17,
+    -0.66,
+    0.73
+   ],
+   [
+    0.68,
+    0.46,
+    0.57
+   ]
+  ],
+  "extent_mm_along_axes": [
+   236.25,
+   174.06,
+   152.87
+  ],
+  "long_axis_pole_inferior_mm": [
+   183.33,
+   8.24,
+   119.15
+  ],
+  "long_axis_pole_superior_mm": [
+   4.83,
+   156.74,
+   174.65
+  ],
+  "note": "Measured on the segmentation mask of this CT model, in box coordinates (mm). Not a clinical reference value."
+ }
+}

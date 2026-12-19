@@ -1,0 +1,56 @@
+{
+ "dataset": {
+  "name": "TotalSegmentator dataset, small subset (102 subjects)",
+  "version": "2.0.1",
+  "doi": "10.5281/zenodo.10047263",
+  "url": "https://zenodo.org/records/10047263",
+  "file": "Totalsegmentator_dataset_small_v201.zip",
+  "md5": "6b5524af4b15e6ba06ef2d700c0c73e0",
+  "licence": "CC-BY-4.0",
+  "creator": "University Hospital Basel"
+ },
+ "subject": "s0011",
+ "created_utc": "2026-12-19T10:14:08Z",
+ "tool": {
+  "name": "ct_spike.py",
+  "version": "0.1.0",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "nibabel": "5.5.0",
+  "scipy": "1.18.1"
+ },
+ "zip_md5_verified_by_workflow": "yes (md5sum -c passed in this run)",
+ "selection_filter": {
+  "region": "liver_gallbladder",
+  "required_ml_and_inside_scan": {
+   "liver": [
+    900.0,
+    2600.0,
+    false
+   ],
+   "gallbladder": [
+    10.0,
+    150.0,
+    true
+   ]
+  },
+  "ratio": null,
+  "note": "software sanity filter only; no claim of normality"
+ },
+ "parameters": {
+  "region": "liver_gallbladder",
+  "box_mm": [
+   240.0,
+   240.0,
+   200.0
+  ],
+  "voxel_mm": 1.5,
+  "box_coverage_of_scan": 1.0
+ },
+ "outputs_sha256": {
+  "volume.u8.gz": "bcd1dde6f7d1dec4fb2a3056393a7a1bbf661c331f98b2dec7a05e9694cf8b32",
+  "landmarks.json": "bc1fd883201ef6f2bacb70615182f5d4b159a2e6a65e121b65c8c52e26379a2c",
+  "volume.json": "0b8a3495d7cca9e927a2d2a1cd0c3d88df406db148826bbbb53d39a94bd85554"
+ },
+ "metadata_copied_from_dataset": "none (no meta.csv field, no NIfTI header text)"
+}

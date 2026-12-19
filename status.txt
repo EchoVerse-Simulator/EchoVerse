@@ -1,0 +1,4 @@
+kidney_right pipeline exit 0
+kidney_right render exit 0
+liver_gallbladder pipeline exit 0
+liver_gallbladder render exit 0

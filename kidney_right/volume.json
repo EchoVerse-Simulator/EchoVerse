@@ -1,0 +1,123 @@
+{
+ "format": "echoverse-ct-volume",
+ "formatVersion": 1,
+ "encoding": "gzip(uint8), flat index = x + nx*(y + ny*z)",
+ "shape_xyz": [
+  160,
+  160,
+  133
+ ],
+ "voxel_mm": 1.5,
+ "region": {
+  "name": "kidney_right",
+  "targets": [
+   "kidney_right",
+   "kidney_left"
+  ],
+  "centre": [
+   "kidney_right"
+  ],
+  "approach": "posterior"
+ },
+ "box_mm": [
+  240.0,
+  240.0,
+  200.0
+ ],
+ "axes": "x to the patient right, y anterior, z superior (RAS+)",
+ "classes": [
+  {
+   "id": 0,
+   "name": "outside_body",
+   "label": "Air outside the body"
+  },
+  {
+   "id": 1,
+   "name": "lung",
+   "label": "Lung"
+  },
+  {
+   "id": 2,
+   "name": "fat",
+   "label": "Fat"
+  },
+  {
+   "id": 3,
+   "name": "soft_tissue",
+   "label": "Other soft tissue"
+  },
+  {
+   "id": 4,
+   "name": "muscle",
+   "label": "Muscle"
+  },
+  {
+   "id": 5,
+   "name": "liver",
+   "label": "Liver"
+  },
+  {
+   "id": 6,
+   "name": "spleen",
+   "label": "Spleen"
+  },
+  {
+   "id": 7,
+   "name": "kidney",
+   "label": "Kidney tissue"
+  },
+  {
+   "id": 8,
+   "name": "renal_sinus",
+   "label": "Renal sinus region (inside the kidney outline, not kidney tissue)"
+  },
+  {
+   "id": 9,
+   "name": "vessel",
+   "label": "Blood vessel"
+  },
+  {
+   "id": 10,
+   "name": "bowel",
+   "label": "Bowel wall and content"
+  },
+  {
+   "id": 11,
+   "name": "gas",
+   "label": "Gas"
+  },
+  {
+   "id": 12,
+   "name": "bone",
+   "label": "Bone"
+  },
+  {
+   "id": 13,
+   "name": "other_organ",
+   "label": "Other organ"
+  },
+  {
+   "id": 14,
+   "name": "fluid",
+   "label": "Fluid-filled organ"
+  }
+ ],
+ "class_voxel_counts": {
+  "outside_body": 670905,
+  "lung": 33585,
+  "fat": 993632,
+  "soft_tissue": 468799,
+  "muscle": 273189,
+  "liver": 383993,
+  "spleen": 716,
+  "kidney": 54504,
+  "renal_sinus": 9288,
+  "vessel": 43749,
+  "bowel": 293474,
+  "gas": 20938,
+  "bone": 123531,
+  "other_organ": 26591,
+  "fluid": 7906
+ },
+ "educational_label": "Derived from CT (educational approximation). Not a real ultrasound image. No diagnosis is claimed."
+}

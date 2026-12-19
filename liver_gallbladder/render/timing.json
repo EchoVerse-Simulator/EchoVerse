@@ -1,0 +1,31 @@
+{
+ "pose": {
+  "skinDepthMm": 110.3,
+  "boneVoxelsOnPath": 0,
+  "lungVoxelsOnPath": 0
+ },
+ "configs": {
+  "default_128_lines_0p4mm": {
+   "pictureSize": "341x280",
+   "scanlines": 128,
+   "samplesPerLine": 403,
+   "medianMs": 16.9,
+   "p95Ms": 18,
+   "maxMs": 18.1
+  },
+  "light_64_lines_0p8mm": {
+   "pictureSize": "227x187",
+   "scanlines": 64,
+   "samplesPerLine": 202,
+   "medianMs": 5.9,
+   "p95Ms": 7.8,
+   "maxMs": 8.5
+  }
+ },
+ "depthMm": 161,
+ "environment": {
+  "node": "v22.23.5",
+  "cpus": 4,
+  "note": "pure JavaScript, no GPU, one thread; a phone web view runs the same engine family on different hardware"
+ }
+}
